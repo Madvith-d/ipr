@@ -2,7 +2,10 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive 330-question MCQ practice quiz for HU1006-1: Introduction to Intellectual Property Rights. Units 1, 2 & 3 — with bookmarks, streaks, sessions and scorecard." />
+  <meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)" />
   <title>IPR Quiz — HU1006-1 | Interactive Practice</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -100,6 +103,23 @@
     @keyframes screenPulse { 0% { opacity: 0; } 30% { opacity: 0.35; } 100% { opacity: 0; } }
     .screen-pulse { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, rgba(245, 158, 11, 0.35), transparent 60%); }
     .screen-pulse.go { animation: screenPulse 0.7s ease-out 1; }
+
+    /* ---------- Selection & focus ---------- */
+    ::selection { background: rgba(245, 158, 11, 0.35); }
+    .dark ::selection { background: rgba(245, 158, 11, 0.45); }
+    :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), 0 0 0 1px rgba(245, 158, 11, 0.9); border-radius: 0.75rem; }
+    .dark :focus-visible { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45), 0 0 0 1px rgba(251, 191, 36, 0.85); }
+
+    /* ---------- Hover affordances ---------- */
+    .option-btn.is-idle:hover { border-color: rgba(245, 158, 11, 0.7) !important; background: rgba(245, 158, 11, 0.08); }
+    .dark .option-btn.is-idle:hover { background: rgba(251, 191, 36, 0.08); }
+    .filter-btn:hover { background: rgba(148, 163, 184, 0.18); }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .blob { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#F6F7FB] text-slate-900 dark:bg-[#080B14] dark:text-slate-100 font-sans min-h-screen flex flex-col pb-24 lg:pb-8 antialiased">
@@ -1375,7 +1395,7 @@
           btnClasses += 'border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-slate-950 dark:text-amber-100';
           badgeClasses += 'bg-amber-400 text-slate-950 border-amber-600';
         } else {
-          btnClasses += 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50';
+          btnClasses += 'is-idle border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50';
           badgeClasses += 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
         }
 
@@ -2058,8 +2078,24 @@
         }
       }, { passive: true });
 
+      const MODALS = ['gridModal', 'sessionsModal', 'sessionDoneModal', 'shareModal', 'resultsModal', 'confirmModal'];
+      MODALS.forEach(id => {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      });
+
       document.addEventListener('keydown', (e) => {
         if (document.activeElement.tagName === 'INPUT') return;
+        if (e.key === 'Escape') {
+          MODALS.forEach(id => {
+            const modal = document.getElementById(id);
+            if (modal && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+          });
+          return;
+        }
         if (e.key === 'ArrowRight') goNext();
         if (e.key === 'ArrowLeft') goPrev();
         if (['1', '2', '3', '4'].includes(e.key) && currentList().length > 0) {
