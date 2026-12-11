@@ -1,0 +1,56 @@
+# Design System — Gate Board
+
+<!-- impeccable:design-schema 1 -->
+
+## World
+
+A departure-board world for the IPR question bank: flat ink-on-paper panels separated by hairline rules, every number and label set in tabular monospace, and one alert amber reserved for change and attention. State changes happen in place and stay lit. No gradients, no glass, no shadows-as-decoration, no celebration theater.
+
+## Platform
+
+Web — single self-contained `index.html`, Tailwind via CDN, dark mode via `.dark` class, works offline and from `file://`.
+
+## Tokens
+
+Light: ground `#E8E9E5`, panel `#FBFBFA`, panel-2 `#F1F2EE`, ink `#191C1E`, muted `#5A6165`, line `#DCDDD7`, hairline `#E7E8E3`, alert/selected amber `#B45309` on `#FBF3E4`, ok green `#1B7A4D` on `#E9F4ED`, error red `#B3361E` on `#FBEDE9`.
+
+Dark: ground `#101114`, panel `#17191C`, panel-2 `#1D2023`, ink `#E9EAE8`, muted `#9AA09F`, line `#2A2D31`, hairline `#232629`, alert/selected `#F0A930` on `#2A2113`, ok `#55C08A` on `#12261C`, error `#E4705B` on `#2B1712`.
+
+All tokens are CSS custom properties on `:root` / `.dark`; components never hardcode them.
+
+## Type
+
+- **Archivo** (400–800): questions, prose, button labels.
+- **Fragment Mono** (400): every number, ID, count, uppercase micro-label (`.lbl`, `.num`). `font-variant-numeric: tabular-nums` everywhere numbers change.
+
+Scale: question text 19–20px/700; panel headings 14–16px/700; micro-labels 10.5px mono uppercase, +0.09em tracking. Question measure capped at 70ch.
+
+## Surfaces
+
+- Panels: 1px line border, 12px radius (10px for options, 8px buttons, 6px keys/cells). Elevation is declared once — border only, no shadows.
+- Hairlines (`--hair`) divide sections inside panels; `--line` outlines panels.
+- Progress is a 3px strip that fills with ink (session strips fill amber).
+
+## Controls
+
+- Buttons: primary (ink fill), ghost (1px line), quiet (borderless), ok (green fill), err (red-tint). Mono uppercase micro-labels on data actions.
+- Chips (filters, unit/scope selectors): 1px line, mono uppercase; active inverts to ink; hover turns amber.
+- Segmented controls (mode, tabs): shared 1px border, active segment ink-filled (`.seg-on`).
+- Fields: panel-2 ground, 1px line, focus turns ink.
+- Option rows: full-width bordered rows with a 26px mono letter key; states `opt-sel` (amber), `opt-ok` (green), `opt-err` (red), `opt-dim` (55%).
+
+## Color jobs
+
+Amber is the alert/change color only: streaks, answered-in-filter counts, saved marks, session strips, live-session marks. Green and red carry correct/missed semantics only. Nothing else is colored.
+
+## The Board
+
+The signature surface: the 330-question bank as a grid of monospace cells (`.board-cell`) — ink-filled current, green-tinted correct, red-tinted missed, panel-tinted exam-answered, with a 5px amber dot for saved questions. Appears as the desktop sidebar and the mobile "BOARD" modal.
+
+## Motion
+
+One authored moment: the change-hold. An answered option row or a re-entered live session flashes amber for 900ms (exponential ease-out) and settles into its state — the gate-board "row changes and stays lit." Question and modal entrances are 260ms 7px rise-fades, options staggered 40ms. `prefers-reduced-motion` disables all of it.
+
+## Icons
+
+Authored inline SVG only, 1.8 stroke, `currentColor`, one consistent weight. No emoji as icons anywhere in the interface or toasts.

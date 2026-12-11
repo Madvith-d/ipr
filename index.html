@@ -4,207 +4,225 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Interactive 330-question MCQ practice quiz for HU1006-1: Introduction to Intellectual Property Rights. Units 1, 2 & 3 — with bookmarks, streaks, sessions and scorecard." />
-  <meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)" />
-  <title>IPR Quiz — HU1006-1 | Interactive Practice</title>
+  <meta name="theme-color" content="#E8E9E5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+  <title>IPR Question Bank — HU1006-1 | 330 MCQs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['Archivo', 'sans-serif'],
+            mono: ['"Fragment Mono"', 'monospace'],
           }
         }
       }
     };
   </script>
   <style>
-    /* ---------- Scrollbars ---------- */
+    :root {
+      --ground: #E8E9E5;
+      --panel: #FBFBFA;
+      --panel-2: #F1F2EE;
+      --ink: #191C1E;
+      --muted: #5A6165;
+      --line: #DCDDD7;
+      --hair: #E7E8E3;
+      --alert: #B45309;
+      --ok: #1B7A4D;
+      --ok-bg: #E9F4ED;
+      --err: #B3361E;
+      --err-bg: #FBEDE9;
+      --sel: #B45309;
+      --sel-bg: #FBF3E4;
+    }
+    .dark {
+      --ground: #101114;
+      --panel: #17191C;
+      --panel-2: #1D2023;
+      --ink: #E9EAE8;
+      --muted: #9AA09F;
+      --line: #2A2D31;
+      --hair: #232629;
+      --alert: #F0A930;
+      --ok: #55C08A;
+      --ok-bg: #12261C;
+      --err: #E4705B;
+      --err-bg: #2B1712;
+      --sel: #F0A930;
+      --sel-bg: #2A2113;
+    }
+    body { background: var(--ground); color: var(--ink); }
+    .panel { background: var(--panel); border: 1px solid var(--line); }
+    .panel-2 { background: var(--panel-2); }
+    .flush-t { border-top: none; }
+    .flush-b { border-bottom: none; }
+    .flush-x { border-left: none; border-right: none; }
+    .strip-flush { border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; }
+    .hair-t { border-top: 1px solid var(--hair); }
+    .hair-b { border-bottom: 1px solid var(--hair); }
+    .ink-line { border-color: var(--line); }
+    .t-muted { color: var(--muted); }
+    .t-alert { color: var(--alert); }
+    .t-ok { color: var(--ok); }
+    .t-err { color: var(--err); }
+
+    .lbl { font-family: 'Fragment Mono', monospace; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .num { font-family: 'Fragment Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 8px; font-weight: 600; font-size: 12px; transition: background-color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.38; pointer-events: none; }
+    .btn-primary { background: var(--ink); color: var(--panel); border: 1px solid var(--ink); }
+    .btn-primary:hover { background: var(--alert); border-color: var(--alert); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-quiet { background: transparent; color: var(--muted); border: 1px solid transparent; }
+    .btn-quiet:hover { color: var(--ink); background: var(--panel-2); }
+    .btn-ok { background: var(--ok); color: #FFFFFF; border: 1px solid var(--ok); }
+    .btn-ok:hover { filter: brightness(1.08); }
+    .btn-err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err); }
+    .btn-err:hover { filter: brightness(1.05); }
+
+    .chip { font-family: 'Fragment Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); color: var(--muted); background: transparent; transition: all 140ms ease; cursor: pointer; }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip-on { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+    .seg-on { background: var(--ink); color: var(--panel); }
+    .seg-on:hover { background: var(--alert); color: #101114; }
+    .chip-on:hover { background: var(--alert); border-color: var(--alert); color: #101114; }
+
+    .field { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 13px; transition: border-color 140ms ease; }
+    .field:focus { outline: none; border-color: var(--ink); }
+    .field::placeholder { color: var(--muted); }
+
+    .opt { display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left; padding: 0.8rem 0.9rem; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .opt:hover { border-color: var(--ink); }
+    .opt:active { transform: translateY(1px); }
+    .opt-key { font-family: 'Fragment Mono', monospace; font-size: 11px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); flex-shrink: 0; }
+    .opt-sel { border-color: var(--sel); background: var(--sel-bg); }
+    .opt-sel .opt-key { border-color: var(--sel); color: var(--sel); }
+    .opt-ok { border-color: var(--ok); background: var(--ok-bg); }
+    .opt-ok .opt-key { border-color: var(--ok); background: var(--ok); color: #FFFFFF; }
+    .opt-err { border-color: var(--err); background: var(--err-bg); }
+    .opt-err .opt-key { border-color: var(--err); background: var(--err); color: #FFFFFF; }
+    .opt-dim { opacity: 0.55; }
+
+    .board-cell { font-family: 'Fragment Mono', monospace; font-size: 11px; font-variant-numeric: tabular-nums; height: 34px; border: 1px solid var(--hair); border-radius: 6px; display: flex; align-items: center; justify-content: center; position: relative; background: var(--panel); color: var(--muted); cursor: pointer; transition: all 140ms ease; }
+    .board-cell:hover { border-color: var(--ink); color: var(--ink); }
+    .bc-current { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+    .bc-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .bc-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .bc-sel { background: var(--panel-2); border-color: var(--line); color: var(--ink); }
+    .bc-dot { position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 9999px; background: var(--sel); }
+
+    .strip { height: 3px; background: var(--panel-2); border: 1px solid var(--hair); border-radius: 9999px; overflow: hidden; }
+    .strip > div { height: 100%; background: var(--ink); transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .strip-strip > div { background: var(--sel); }
+    .dark .strip-strip > div { background: var(--sel); }
+
+    @keyframes rowIn { 0% { opacity: 0; transform: translateY(7px); } 100% { opacity: 1; transform: translateY(0); } }
+    .row-in { animation: rowIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .row-in-d1 { animation-delay: 40ms; } .row-in-d2 { animation-delay: 80ms; } .row-in-d3 { animation-delay: 120ms; }
+
+    @keyframes changeHold { 0% { background-color: var(--sel-bg); border-color: var(--sel); } 100% { background-color: var(--panel); border-color: var(--line); } }
+    .change-hold { animation: changeHold 900ms cubic-bezier(0.16, 1, 0.3, 1) 1; }
+
+    @keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, 10px); } 10% { opacity: 1; transform: translate(-50%, 0); } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+    .animate-toast { animation: toastIn 2.8s ease forwards; }
+
+    ::selection { background: var(--sel); color: #101114; }
+    :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--alert); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 9999px; }
 
-    /* ---------- Aurora background ---------- */
-    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.55; will-change: transform; }
-    .blob-1 { width: 44vmax; height: 44vmax; top: -12vmax; left: -10vmax; background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.55), transparent 65%); animation: blobFloat1 26s ease-in-out infinite; }
-    .blob-2 { width: 38vmax; height: 38vmax; top: 30%; right: -14vmax; background: radial-gradient(circle at 60% 40%, rgba(16, 185, 129, 0.5), transparent 65%); animation: blobFloat2 32s ease-in-out infinite; }
-    .blob-3 { width: 40vmax; height: 40vmax; bottom: -16vmax; left: 28%; background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.45), transparent 65%); animation: blobFloat3 38s ease-in-out infinite; }
-    .dark .blob { opacity: 0.4; }
-    @keyframes blobFloat1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(6vmax, 4vmax) scale(1.15); } }
-    @keyframes blobFloat2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-5vmax, 6vmax) scale(1.1); } }
-    @keyframes blobFloat3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-7vmax, -5vmax) scale(1.2); } }
+    .dark input[type="checkbox"] { accent-color: #F0A930; }
+    input[type="checkbox"] { accent-color: #B45309; }
 
-    /* ---------- Glass surfaces ---------- */
-    .glass { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(15, 23, 42, 0.08); }
-    .dark .glass { background: rgba(17, 24, 39, 0.66); border-color: rgba(148, 163, 184, 0.14); }
-
-    /* ---------- Entrance animations ---------- */
-    @keyframes popIn { 0% { opacity: 0; transform: translateY(10px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    .animate-pop { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    @keyframes cardIn {
-      0% { opacity: 0; transform: translateY(26px) rotateX(6deg) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
-    }
-    .q-enter { animation: cardIn 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) forwards; transform-origin: 50% 20%; }
-
-    @keyframes optionIn { 0% { opacity: 0; transform: translateX(-22px); } 100% { opacity: 1; transform: translateX(0); } }
-    .opt-in { animation: optionIn 0.4s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
-
-    @keyframes shake {
-      10%, 90% { transform: translateX(-2px); }
-      20%, 80% { transform: translateX(4px); }
-      30%, 50%, 70% { transform: translateX(-7px); }
-      40%, 60% { transform: translateX(7px); }
-    }
-    .animate-shake { animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
-
-    @keyframes pulseOk {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-    .animate-pulse-ok { animation: pulseOk 0.7s ease-out 1; }
-
-    @keyframes flamePop { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.35); } 100% { transform: scale(1); opacity: 1; } }
-    .flame-pop { animation: flamePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-
-    @keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, 18px); } 12% { opacity: 1; transform: translate(-50%, 0); } 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 14px); } }
-    .animate-toast { animation: toastIn 2.8s ease forwards; }
-
-    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-    .progress-shimmer {
-      background-image: linear-gradient(110deg, rgba(255,255,255,0) 33%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 66%);
-      background-size: 200% 100%;
-      animation: shimmer 2.2s linear infinite;
-    }
-
-    /* ---------- Sound + sessions buttons ---------- */
-    @keyframes soundWave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-    .sound-wave-bar { animation: soundWave 0.9s ease-in-out infinite; transform-origin: bottom; }
-
-    .chip-active { background: linear-gradient(135deg, #f59e0b, #f97316); color: #0f172a; border-color: transparent; box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.7); }
-
-    .btn-press { transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
-    .btn-press:hover { transform: translateY(-2px); }
-    .btn-press:active { transform: translateY(1px) scale(0.98); }
-
-    .stagger-child { opacity: 0; }
-
-    @keyframes screenPulse { 0% { opacity: 0; } 30% { opacity: 0.35; } 100% { opacity: 0; } }
-    .screen-pulse { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, rgba(245, 158, 11, 0.35), transparent 60%); }
-    .screen-pulse.go { animation: screenPulse 0.7s ease-out 1; }
-
-    /* ---------- Selection & focus ---------- */
-    ::selection { background: rgba(245, 158, 11, 0.35); }
-    .dark ::selection { background: rgba(245, 158, 11, 0.45); }
-    :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), 0 0 0 1px rgba(245, 158, 11, 0.9); border-radius: 0.75rem; }
-    .dark :focus-visible { box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45), 0 0 0 1px rgba(251, 191, 36, 0.85); }
-
-    /* ---------- Hover affordances ---------- */
-    .option-btn.is-idle:hover { border-color: rgba(245, 158, 11, 0.7) !important; background: rgba(245, 158, 11, 0.08); }
-    .dark .option-btn.is-idle:hover { background: rgba(251, 191, 36, 0.08); }
-    .filter-btn:hover { background: rgba(148, 163, 184, 0.18); }
-
-    /* ---------- Reduced motion ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-      .blob { animation: none !important; }
     }
   </style>
 </head>
-<body class="bg-[#F6F7FB] text-slate-900 dark:bg-[#080B14] dark:text-slate-100 font-sans min-h-screen flex flex-col pb-24 lg:pb-8 antialiased">
+<body class="font-sans min-h-screen flex flex-col pb-24 lg:pb-10 antialiased">
 
-  <!-- Ambient layers -->
-  <div class="aurora">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-  <div id="screenPulse" class="screen-pulse"></div>
-  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
-
-  <!-- Friend Challenge Banner -->
-  <div id="challengeBanner" class="hidden bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-slate-950 px-4 py-2.5 shadow-md relative z-40">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+  <!-- Challenge banner -->
+  <div id="challengeBanner" class="hidden w-full" style="background: var(--sel-bg); border-bottom: 1px solid var(--sel);">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <span class="text-base">🏆</span>
-        <span id="challengeBannerText">Challenge incoming: Beat their score!</span>
+        <svg class="w-4 h-4 shrink-0" style="color: var(--sel)" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 6H4.5a2.5 2.5 0 000 5H7"/></svg>
+        <span id="challengeBannerText" class="text-xs sm:text-sm font-semibold" style="color: var(--ink)">Challenge incoming</span>
       </div>
-      <button id="dismissChallengeBtn" class="px-2 py-0.5 rounded-md bg-slate-950 text-white text-xs font-bold hover:opacity-80">✕</button>
+      <button id="dismissChallengeBtn" class="btn btn-quiet px-2 py-0.5 num text-xs">DISMISS ✕</button>
     </div>
   </div>
 
-  <!-- Active Practice Session Banner -->
-  <div id="sessionBanner" class="hidden relative z-40 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="text-lg">🎯</span>
+  <!-- Session banner -->
+  <div id="sessionBanner" class="hidden w-full panel">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <svg class="w-4 h-4 shrink-0 t-alert" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.5" fill="currentColor"/></svg>
         <div class="min-w-0">
-          <div id="sessionBannerName" class="text-sm font-extrabold truncate">Session</div>
-          <div class="text-[11px] font-bold opacity-85 font-mono"><span id="sessionBannerProgress">0/0</span> answered • <span id="sessionBannerScore">0 correct</span></div>
+          <div id="sessionBannerName" class="text-sm font-bold truncate">Session</div>
+          <div class="lbl"><span id="sessionBannerProgress">0/0</span> ANSWERED · <span id="sessionBannerScore">0 CORRECT</span></div>
         </div>
       </div>
-      <button id="exitSessionBtn" class="btn-press shrink-0 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold">✕ End Session</button>
+      <button id="exitSessionBtn" class="btn btn-ghost shrink-0 px-3 py-1 num text-xs">END ✕</button>
     </div>
-    <div class="h-1 bg-white/20">
-      <div id="sessionBannerFill" class="h-full bg-white/90 rounded-r-full transition-all duration-500" style="width: 0%"></div>
+    <div class="strip strip-strip strip-flush">
+      <div id="sessionBannerFill" style="width: 0%"></div>
     </div>
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 glass border-b border-slate-900/10 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 font-mono font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 shrink-0">
-          IPR
+  <header class="sticky top-0 z-30 panel flush-t flush-x">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="num w-10 h-10 flex flex-col items-center justify-center shrink-0" style="background: var(--ink); color: var(--panel); border-radius: 8px;">
+          <span class="text-sm font-bold leading-none">330</span>
+          <span class="lbl" style="color: var(--alert)">MCQ</span>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">IPR Interactive Quiz</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">330 MCQs • Units 1, 2 &amp; 3</p>
+        <div class="min-w-0 hidden sm:block">
+          <h1 class="text-sm font-bold tracking-tight truncate" style="color: var(--ink)">IPR Question Bank</h1>
+          <p class="lbl truncate">HU1006-1 · UNITS 1–3</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="headerScoreBtn" title="View Scorecard" class="btn-press flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass font-mono text-xs font-bold">
-          <span class="text-emerald-600 dark:text-emerald-400" id="statCorrect">✓0</span>
-          <span class="text-slate-300 dark:text-slate-600">|</span>
-          <span class="text-rose-600 dark:text-rose-400" id="statWrong">✕0</span>
-          <span id="streakBadge" class="hidden sm:inline-flex items-center text-amber-600 dark:text-amber-400 ml-1">🔥0</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="headerScoreBtn" title="View scorecard" class="btn btn-ghost px-2.5 py-1.5 num text-xs">
+          <svg class="w-3.5 h-3.5 t-ok" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span id="statCorrect">0</span>
+          <span class="t-muted">/</span>
+          <svg class="w-3.5 h-3.5 t-err" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          <span id="statWrong">0</span>
+          <span id="streakBadge" class="hidden num text-xs t-alert">STREAK 0</span>
         </button>
 
-        <button id="openSessionsBtn" class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-extrabold bg-indigo-500 hover:bg-indigo-400 text-white shadow-lg shadow-indigo-500/30">
-          <span>🎯</span>
-          <span class="hidden sm:inline">Sessions</span>
+        <button id="openSessionsBtn" class="btn btn-ghost px-2.5 py-1.5 num text-xs" title="Practice sessions">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9h18M3 15h18M7 4v16M17 4v16"/></svg>
+          <span class="hidden sm:inline">SESSIONS</span>
         </button>
 
-        <button id="openShareModalBtn" class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-500/30">
-          <span>↗</span>
-          <span class="hidden sm:inline">Share</span>
+        <button id="openShareModalBtn" class="btn btn-ghost px-2.5 py-1.5 num text-xs" title="Share">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4l4 4M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>
+          <span class="hidden sm:inline">SHARE</span>
         </button>
 
-        <button id="soundToggle" aria-label="Toggle Sound" title="Toggle sound effects" class="btn-press p-2 rounded-xl glass hover:border-amber-400 transition">
-          <span id="soundOnIcon" class="flex items-end gap-[2px] h-4">
-            <span class="sound-wave-bar w-[3px] h-4 bg-amber-500 rounded-sm"></span>
-            <span class="sound-wave-bar w-[3px] h-4 bg-amber-500 rounded-sm" style="animation-delay:0.15s"></span>
-            <span class="sound-wave-bar w-[3px] h-4 bg-amber-500 rounded-sm" style="animation-delay:0.3s"></span>
-            <span class="sound-wave-bar w-[3px] h-4 bg-amber-500 rounded-sm" style="animation-delay:0.45s"></span>
-          </span>
-          <span id="soundOffIcon" class="hidden text-slate-400 text-sm font-bold">🔇</span>
+        <button id="soundToggle" aria-label="Toggle sound" title="Toggle sound" class="btn btn-ghost px-2 py-1.5">
+          <svg id="soundOnIcon" class="w-4 h-4 t-alert" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
+          <svg id="soundOffIcon" class="hidden w-4 h-4 t-muted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6"/></svg>
         </button>
 
-        <button id="themeToggle" aria-label="Toggle Theme" class="btn-press p-2 rounded-xl glass">
-          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <button id="themeToggle" aria-label="Toggle theme" class="btn btn-ghost px-2 py-1.5">
+          <svg class="w-4 h-4 hidden dark:block t-alert" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path stroke-linecap="round" d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
         </button>
       </div>
     </div>
@@ -212,354 +230,356 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 pb-6">
 
-    <!-- Unit filter chips (study mode only) -->
+    <!-- Filters -->
     <div id="studyFiltersRow" class="flex items-center gap-2 mb-3">
-      <div id="unitTabs" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-        <button data-filter="all" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">All 330</button>
-        <button data-filter="1" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">Unit 1 (100)</button>
-        <button data-filter="2" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">Unit 2 (130)</button>
-        <button data-filter="3" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">Unit 3 (100)</button>
-        <button data-filter="bookmarked" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">★ Saved <span id="savedCountBadge">(0)</span></button>
-        <button data-filter="missed" class="filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold">✕ Missed <span id="missedCountBadge">(0)</span></button>
+      <div id="unitTabs" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <button data-filter="all" class="filter-btn chip shrink-0 px-3 py-1.5">ALL 330</button>
+        <button data-filter="1" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 1 · 100</button>
+        <button data-filter="2" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 2 · 130</button>
+        <button data-filter="3" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 3 · 100</button>
+        <button data-filter="bookmarked" class="filter-btn chip shrink-0 px-3 py-1.5">SAVED <span id="savedCountBadge" class="num">0</span></button>
+        <button data-filter="missed" class="filter-btn chip shrink-0 px-3 py-1.5">MISSED <span id="missedCountBadge" class="num">0</span></button>
       </div>
-      <button id="toggleToolsBtn" aria-label="Search and Settings" class="btn-press shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold glass">
-        <span>⚙️</span><span class="hidden sm:inline">Tools &amp; Search</span>
+      <button id="toggleToolsBtn" class="btn btn-ghost shrink-0 px-2.5 py-1.5 num text-xs">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.2-4.2"/></svg>
+        <span class="hidden sm:inline">TOOLS</span>
       </button>
     </div>
 
     <!-- Tools drawer -->
-    <section id="toolsDrawer" class="hidden mb-4 glass rounded-2xl p-4 animate-pop">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    <section id="toolsDrawer" class="hidden mb-4 panel rounded-xl p-4 row-in">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Search Keyword or #Number</label>
+          <label class="lbl block mb-1.5" for="searchInput">SEARCH KEYWORD OR #NUMBER</label>
           <div class="relative">
-            <input type="text" id="searchInput" placeholder="e.g. TRIPS, Patent, or #145..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-amber-500 transition" />
-            <span class="w-4 h-4 text-slate-400 absolute left-3 top-2.5">🔍</span>
+            <input type="text" id="searchInput" placeholder="e.g. TRIPS, Patent, or #145" class="field w-full pl-8 pr-3 py-2" />
+            <svg class="w-3.5 h-3.5 absolute left-2.5 top-2.5 t-muted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.2-4.2"/></svg>
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Custom Question Range (1–330)</label>
+          <label class="lbl block mb-1.5" for="rangeStart">CUSTOM RANGE (1–330)</label>
           <div class="flex items-center gap-2">
-            <input type="number" id="rangeStart" min="1" max="330" placeholder="1" class="w-20 px-2.5 py-2 text-xs sm:text-sm rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-center font-mono font-bold" />
-            <span class="text-xs font-bold text-slate-400">to</span>
-            <input type="number" id="rangeEnd" min="1" max="330" placeholder="330" class="w-20 px-2.5 py-2 text-xs sm:text-sm rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-center font-mono font-bold" />
-            <button id="applyRangeBtn" class="btn-press px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs font-extrabold">Apply</button>
+            <input type="number" id="rangeStart" min="1" max="330" placeholder="1" class="field w-20 px-2.5 py-2 text-center num" />
+            <span class="lbl">TO</span>
+            <input type="number" id="rangeEnd" min="1" max="330" placeholder="330" class="field w-20 px-2.5 py-2 text-center num" />
+            <button id="applyRangeBtn" class="btn btn-primary px-3.5 py-2 num text-xs">APPLY</button>
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Mode &amp; Randomizer</label>
+          <label class="lbl block mb-1.5">MODE &amp; RANDOMIZER</label>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700">
-              <button id="modePracticeBtn" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">Practice</button>
-              <button id="modeExamBtn" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition">Exam</button>
+            <div class="inline-flex rounded-lg overflow-hidden border" style="border-color: var(--line)">
+              <button id="modePracticeBtn" class="px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors">PRACTICE</button>
+              <button id="modeExamBtn" class="px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors">EXAM</button>
             </div>
-            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">
-              <input type="checkbox" id="shuffleOptionsToggle" checked class="rounded text-amber-500 focus:ring-amber-500" />
-              <span>Shuffle Opts</span>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 chip cursor-pointer rounded-lg">
+              <input type="checkbox" id="shuffleOptionsToggle" checked />
+              <span>SHUFFLE OPTS</span>
             </label>
-            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">
-              <input type="checkbox" id="shuffleQuestionsToggle" class="rounded text-amber-500 focus:ring-amber-500" />
-              <span>Shuffle Qs</span>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 chip cursor-pointer rounded-lg">
+              <input type="checkbox" id="shuffleQuestionsToggle" />
+              <span>SHUFFLE QS</span>
             </label>
           </div>
         </div>
       </div>
-      <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">💡 Swipe left/right on the card to switch questions on mobile</span>
+      <div class="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2 hair-t">
+        <span class="lbl">SWIPE THE CARD LEFT / RIGHT ON MOBILE · KEYS 1–4 ANSWER · ←/→ NAVIGATE</span>
         <div class="flex items-center gap-2">
-          <button id="viewResultsBtn" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-white">Scorecard &amp; Review</button>
-          <button id="resetProgressBtn" class="btn-press px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25">Reset All</button>
+          <button id="viewResultsBtn" class="btn btn-ok px-3 py-1.5 num text-xs">SCORECARD</button>
+          <button id="resetProgressBtn" class="btn btn-err px-3 py-1.5 num text-xs">RESET ALL</button>
         </div>
       </div>
     </section>
 
     <!-- Main layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-8 space-y-3.5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-8 space-y-3">
 
-        <!-- Progress -->
-        <div class="glass rounded-2xl px-4 py-3">
-          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-            <span id="progressLabel" class="font-mono text-slate-700 dark:text-slate-300">Question 1 / 330</span>
-            <span id="answeredLabel" class="font-mono text-amber-600 dark:text-amber-400">0 Answered</span>
+        <!-- Progress strip -->
+        <div class="panel rounded-xl px-4 py-3">
+          <div class="flex items-center justify-between mb-2">
+            <span id="progressLabel" class="num text-xs">Q 1 / 330</span>
+            <span id="answeredLabel" class="lbl t-alert">0 ANSWERED</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="progressBarFill" class="relative h-full bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%">
-              <div class="absolute inset-0 progress-shimmer rounded-full"></div>
-            </div>
+          <div class="strip">
+            <div id="progressBarFill" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Question card -->
-        <article id="quizCard" class="glass rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30 transition-all select-none sm:select-auto">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2">
-              <span id="questionNumberBadge" class="font-mono px-3 py-1 rounded-xl bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 text-xs sm:text-sm font-extrabold">#001</span>
-              <span id="unitBadge" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-extrabold border border-slate-200 dark:border-slate-700">Unit 1</span>
-              <span id="sessionChip" class="hidden px-3 py-1 rounded-xl bg-indigo-500 text-white text-xs font-extrabold">🎯 Session</span>
+        <article id="quizCard" class="panel rounded-xl select-none sm:select-auto">
+          <div class="flex items-center justify-between gap-2 px-5 pt-4 pb-3 hair-b">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="questionNumberBadge" class="num px-2.5 py-1 text-xs" style="background: var(--ink); color: var(--panel); border-radius: 6px;">#001</span>
+              <span id="unitBadge" class="chip px-2.5 py-1">UNIT 1</span>
+              <span id="sessionChip" class="hidden chip chip-on px-2.5 py-1">SESSION</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="clearAnswerBtn" class="btn-press px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">Clear</button>
-              <button id="bookmarkBtn" class="btn-press inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-xs font-extrabold">
-                <span id="bookmarkIcon">☆</span>
-                <span id="bookmarkText" class="hidden sm:inline">Save</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="clearAnswerBtn" class="btn btn-quiet px-2.5 py-1.5 num text-xs">CLEAR</button>
+              <button id="bookmarkBtn" class="btn btn-ghost px-2.5 py-1.5 num text-xs gap-1.5">
+                <svg id="bookmarkIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg>
+                <span id="bookmarkText" class="hidden sm:inline">SAVE</span>
               </button>
             </div>
           </div>
 
-          <h2 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug sm:leading-relaxed mb-6">Loading question...</h2>
+          <div class="px-5 py-5">
+            <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug mb-5" style="max-width: 70ch">Loading question…</h2>
+            <div id="optionsContainer" class="space-y-2.5"></div>
+            <div id="feedbackBanner" class="hidden mt-4 px-3.5 py-2.5 rounded-lg border text-xs font-semibold row-in"></div>
+          </div>
 
-          <div id="optionsContainer" class="space-y-3"></div>
-
-          <div id="feedbackBanner" class="hidden mt-5 p-4 rounded-2xl border-2 text-xs sm:text-sm font-bold animate-pop"></div>
-
-          <div class="hidden lg:flex mt-8 pt-5 border-t border-slate-100 dark:border-slate-800 items-center justify-between gap-3">
-            <button id="prevBtnDesktop" class="btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none">← Previous</button>
-            <button id="openScorecardDesktop" class="btn-press px-4 py-2.5 rounded-xl text-xs font-extrabold glass">📊 View Scorecard</button>
-            <button id="nextBtnDesktop" class="btn-press inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-lg shadow-amber-500/40 disabled:opacity-40 disabled:pointer-events-none">Next Question →</button>
+          <div class="hidden lg:flex px-5 py-3.5 hair-t items-center justify-between gap-3">
+            <button id="prevBtnDesktop" class="btn btn-ghost px-4 py-2 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+              PREVIOUS
+            </button>
+            <button id="openScorecardDesktop" class="btn btn-quiet px-3 py-2 num text-xs">SCORECARD</button>
+            <button id="nextBtnDesktop" class="btn btn-primary px-5 py-2 text-sm">NEXT
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </article>
 
         <!-- Empty state -->
-        <div id="emptyState" class="hidden glass rounded-3xl p-8 text-center animate-pop">
-          <div class="text-3xl mb-2">🔍</div>
-          <p class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-1">No matching questions found</p>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Reset your filters or switch back to All 330 questions.</p>
-          <button id="resetFiltersBtn" class="btn-press px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/40">Reset Filters</button>
+        <div id="emptyState" class="hidden panel rounded-xl p-8 text-center row-in">
+          <p class="num text-2xl mb-2 t-muted">— 0 —</p>
+          <p class="text-base font-bold mb-1">No matching questions</p>
+          <p class="text-sm t-muted mb-5">Reset the filters to return to the full 330-question bank.</p>
+          <button id="resetFiltersBtn" class="btn btn-primary px-5 py-2.5 text-sm">RESET FILTERS</button>
         </div>
       </div>
 
-      <!-- Sidebar -->
-      <aside class="hidden lg:block lg:col-span-4 glass rounded-3xl p-5 sticky top-20">
+      <!-- Sidebar: the question board -->
+      <aside class="hidden lg:block lg:col-span-4 panel rounded-xl p-4 sticky top-20">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Quick Jump Grid</h3>
-          <span class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400" id="desktopGridCount">330 Qs</span>
+          <h3 class="lbl">QUESTION BOARD</h3>
+          <span class="num text-xs t-muted" id="desktopGridCount">330</span>
         </div>
-        <div class="grid grid-cols-2 gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Current</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Missed</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Saved</div>
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 lbl mb-3 pb-3 hair-b">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--ink)"></span> CURRENT</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--ok-bg); border: 1px solid var(--ok)"></span> CORRECT</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--err-bg); border: 1px solid var(--err)"></span> MISSED</div>
+          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full inline-block" style="background: var(--sel)"></span> SAVED</div>
         </div>
         <div id="desktopNavigatorGrid" class="grid grid-cols-6 gap-1.5 max-h-[54vh] overflow-y-auto pr-1"></div>
       </aside>
     </div>
 
-    <footer class="mt-8 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <span>HU1006-1: Introduction to Intellectual Property Rights • Units 1, 2 &amp; 3</span>
-      <span class="font-mono font-bold">330 questions • offline-ready</span>
+    <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
+      <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
+      <span>330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
 
   <!-- Mobile bottom bar -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-900/10 dark:border-slate-800 px-3 py-2.5 shadow-lg">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-2">
-      <button id="prevBtnMobile" class="btn-press flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold text-xs disabled:opacity-40">← Prev</button>
-      <button id="openGridModalMobile" class="btn-press flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold text-xs">⊞ Grid</button>
-      <button id="openScorecardMobile" class="btn-press flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-extrabold text-xs">📊 Score</button>
-      <button id="nextBtnMobile" class="btn-press flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs disabled:opacity-40 shadow-lg shadow-amber-500/30">Next →</button>
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 panel flush-b flush-x">
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-2 px-3 py-2.5">
+      <button id="prevBtnMobile" class="btn btn-ghost py-2 text-xs">← PREV</button>
+      <button id="openGridModalMobile" class="btn btn-ghost py-2 text-xs">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+        BOARD
+      </button>
+      <button id="openScorecardMobile" class="btn btn-ghost py-2 text-xs">SCORE</button>
+      <button id="nextBtnMobile" class="btn btn-primary py-2 text-xs">NEXT →</button>
     </div>
   </nav>
 
-  <!-- Grid modal -->
-  <div id="gridModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[82vh] flex flex-col overflow-hidden animate-pop">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+  <!-- Board modal -->
+  <div id="gridModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel w-full sm:max-w-lg rounded-t-xl sm:rounded-xl max-h-[82vh] flex flex-col overflow-hidden row-in">
+      <div class="px-4 py-3.5 hair-b flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Jump to Question</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Tap any number to jump directly</p>
+          <h3 class="text-sm font-bold">QUESTION BOARD</h3>
+          <p class="lbl">TAP ANY NUMBER TO JUMP</p>
         </div>
-        <button id="closeGridModalBtn" class="btn-press w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-600 dark:text-slate-300">✕</button>
+        <button id="closeGridModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
-      <div id="mobileNavigatorGrid" class="p-4 grid grid-cols-6 sm:grid-cols-8 gap-2 overflow-y-auto"></div>
+      <div id="mobileNavigatorGrid" class="p-4 grid grid-cols-6 sm:grid-cols-8 gap-1.5 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- ================= SESSIONS MODAL ================= -->
-  <div id="sessionsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-[#111827] w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-900 dark:border-slate-700 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
-      <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between">
+  <!-- Sessions modal -->
+  <div id="sessionsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel w-full sm:max-w-2xl rounded-t-xl sm:rounded-xl max-h-[90vh] flex flex-col overflow-hidden row-in">
+      <div class="px-5 py-4 hair-b flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold">🎯 Practice Sessions</h3>
-          <p class="text-xs font-bold opacity-85">Build custom drills — pick units, question counts or ranges. Saved on this device.</p>
+          <h3 class="text-base font-bold">PRACTICE SESSIONS</h3>
+          <p class="lbl">CUSTOM DRILLS · SAVED ON THIS DEVICE</p>
         </div>
-        <button id="closeSessionsModalBtn" class="btn-press w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold">✕</button>
+        <button id="closeSessionsModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
 
       <div class="px-5 pt-4">
-        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700 w-full">
-          <button id="sessionsTabCreate" class="flex-1 px-3 py-2 rounded-lg text-xs font-extrabold transition">➕ New Session</button>
-          <button id="sessionsTabList" class="flex-1 px-3 py-2 rounded-lg text-xs font-extrabold transition">📚 My Sessions <span id="sessionsCountBadge" class="opacity-70 font-mono">(0)</span></button>
+        <div class="inline-flex rounded-lg overflow-hidden border w-full" style="border-color: var(--line)">
+          <button id="sessionsTabCreate" class="flex-1 px-3 py-2 num text-xs uppercase tracking-wide transition-colors">+ NEW SESSION</button>
+          <button id="sessionsTabList" class="flex-1 px-3 py-2 num text-xs uppercase tracking-wide transition-colors">MY SESSIONS <span id="sessionsCountBadge" class="t-muted">0</span></button>
         </div>
       </div>
 
       <!-- Create form -->
       <div id="sessionCreatePanel" class="p-5 overflow-y-auto space-y-4">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Session Name</label>
-          <input type="text" id="sessionNameInput" placeholder="e.g. Unit 2 Rapid Drill, Patent Basics..." class="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-indigo-500" />
+          <label class="lbl block mb-1.5" for="sessionNameInput">SESSION NAME</label>
+          <input type="text" id="sessionNameInput" placeholder="e.g. Unit 2 rapid drill, patent basics…" class="field w-full px-3 py-2.5" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Select Units</label>
+          <label class="lbl block mb-1.5">SELECT UNITS</label>
           <div id="sessionUnitChips" class="flex flex-wrap gap-2">
-            <button type="button" data-unit="1" class="unit-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">Unit 1</button>
-            <button type="button" data-unit="2" class="unit-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">Unit 2</button>
-            <button type="button" data-unit="3" class="unit-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">Unit 3</button>
+            <button type="button" data-unit="1" class="unit-chip px-3.5 py-2 rounded-lg">UNIT 1</button>
+            <button type="button" data-unit="2" class="unit-chip px-3.5 py-2 rounded-lg">UNIT 2</button>
+            <button type="button" data-unit="3" class="unit-chip px-3.5 py-2 rounded-lg">UNIT 3</button>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1.5" id="sessionPoolInfo">Pool: 0 questions</p>
+          <p class="lbl mt-1.5" id="sessionPoolInfo">POOL: 0 QUESTIONS</p>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Questions</label>
+          <label class="lbl block mb-1.5">QUESTIONS</label>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-scope="all" class="scope-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">All in pool</button>
-            <button type="button" data-scope="count" class="scope-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">🎲 Random N</button>
-            <button type="button" data-scope="range" class="scope-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700">📥 Range</button>
+            <button type="button" data-scope="all" class="scope-chip px-3.5 py-2 rounded-lg">ALL IN POOL</button>
+            <button type="button" data-scope="count" class="scope-chip px-3.5 py-2 rounded-lg">RANDOM N</button>
+            <button type="button" data-scope="range" class="scope-chip px-3.5 py-2 rounded-lg">RANGE</button>
           </div>
 
           <div id="scopeCountBox" class="hidden mt-2.5 flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">How many questions?</span>
-            <input type="number" id="sessionCountInput" min="1" max="330" value="20" class="w-20 px-2.5 py-2 text-xs rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-center font-mono font-bold" />
+            <span class="lbl">HOW MANY?</span>
+            <input type="number" id="sessionCountInput" min="1" max="330" value="20" class="field w-20 px-2.5 py-2 text-center num" />
           </div>
 
           <div id="scopeRangeBox" class="hidden mt-2.5 flex items-center gap-2">
-            <input type="number" id="sessionRangeStart" min="1" max="330" placeholder="From" class="w-24 px-2.5 py-2 text-xs rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-center font-mono font-bold" />
-            <span class="text-xs font-bold text-slate-400">to</span>
-            <input type="number" id="sessionRangeEnd" min="1" max="330" placeholder="To" class="w-24 px-2.5 py-2 text-xs rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-center font-mono font-bold" />
-            <span class="text-[11px] text-slate-400">within selected units</span>
+            <input type="number" id="sessionRangeStart" min="1" max="330" placeholder="FROM" class="field w-24 px-2.5 py-2 text-center num" />
+            <span class="lbl">TO</span>
+            <input type="number" id="sessionRangeEnd" min="1" max="330" placeholder="TO" class="field w-24 px-2.5 py-2 text-center num" />
+            <span class="lbl">WITHIN UNITS</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700">
-            <button id="sessionModePracticeBtn" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">Practice (instant feedback)</button>
-            <button id="sessionModeExamBtn" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition">Exam (no feedback)</button>
+          <div class="inline-flex rounded-lg overflow-hidden border" style="border-color: var(--line)">
+            <button id="sessionModePracticeBtn" class="px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors">PRACTICE</button>
+            <button id="sessionModeExamBtn" class="px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors">EXAM</button>
           </div>
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">
-            <input type="checkbox" id="sessionShuffleToggle" checked class="rounded text-indigo-500 focus:ring-indigo-500" />
-            <span>Shuffle questions</span>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 chip cursor-pointer rounded-lg">
+            <input type="checkbox" id="sessionShuffleToggle" checked />
+            <span>SHUFFLE</span>
           </label>
         </div>
 
-        <button id="createSessionBtn" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/40">
-          🚀 Create &amp; Start Session
-        </button>
+        <button id="createSessionBtn" class="btn btn-primary w-full py-3 num text-sm tracking-wide">CREATE &amp; START SESSION</button>
       </div>
 
       <!-- Saved sessions list -->
       <div id="sessionListPanel" class="hidden p-5 overflow-y-auto">
-        <div id="sessionsListContainer" class="space-y-3"></div>
+        <div id="sessionsListContainer" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
 
   <!-- Session complete modal -->
-  <div id="sessionDoneModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-[#111827] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-900 dark:border-slate-700 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
-      <div class="px-6 py-6 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white text-center">
-        <div class="text-4xl mb-1">🎉</div>
-        <h3 class="text-xl font-extrabold">Session Complete!</h3>
-        <p id="sessionDoneName" class="text-xs font-bold opacity-90 mt-0.5">Session</p>
-        <div class="mt-3 flex items-center justify-center gap-2 font-mono text-2xl font-extrabold">
-          <span id="sessionDoneScore">0/0</span>
-          <span class="text-sm opacity-80 self-end pb-1">(<span id="sessionDonePct">0%</span>)</span>
+  <div id="sessionDoneModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel w-full sm:max-w-lg rounded-t-xl sm:rounded-xl max-h-[90vh] flex flex-col overflow-hidden row-in">
+      <div class="px-6 py-6 text-center hair-b">
+        <p class="lbl mb-1">SESSION COMPLETE</p>
+        <h3 id="sessionDoneName" class="text-base font-bold">Session</h3>
+        <div class="mt-3 flex items-end justify-center gap-2 num">
+          <span id="sessionDoneScore" class="text-3xl">0/0</span>
+          <span id="sessionDonePct" class="text-sm t-muted pb-1">0%</span>
         </div>
       </div>
       <div class="p-5 overflow-y-auto space-y-4">
-        <p id="sessionDoneMsg" class="text-center text-sm font-bold text-slate-600 dark:text-slate-300">Nice work!</p>
+        <p id="sessionDoneMsg" class="text-center text-sm font-semibold t-muted">Nice work.</p>
         <div id="sessionDoneReview" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
         <div class="flex gap-2">
-          <button id="sessionDoneRetryMissedBtn" class="btn-press flex-1 py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold">🔁 Retry Missed</button>
-          <button id="sessionDoneCloseBtn" class="btn-press flex-1 py-3 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs font-extrabold">Back to Study</button>
+          <button id="sessionDoneRetryMissedBtn" class="btn btn-err flex-1 py-2.5 text-xs">RETRY MISSED</button>
+          <button id="sessionDoneCloseBtn" class="btn btn-primary flex-1 py-2.5 text-xs">BACK TO STUDY</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Share modal -->
-  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-[#111827] w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-900 dark:border-slate-700 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-emerald-500 text-white">
+  <div id="shareModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel w-full sm:max-w-lg rounded-t-xl sm:rounded-xl max-h-[90vh] flex flex-col overflow-hidden row-in">
+      <div class="px-5 py-4 hair-b flex items-center justify-between">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold">Share Quiz with Friends</h3>
-          <p class="text-xs font-bold opacity-85">HU1006-1 IPR 330-MCQ Quiz</p>
+          <h3 class="text-base font-bold">SHARE THE QUIZ</h3>
+          <p class="lbl">HU1006-1 IPR · 330 MCQs</p>
         </div>
-        <button id="closeShareModalBtn" class="btn-press w-8 h-8 rounded-xl bg-slate-950/25 hover:bg-slate-950/40 font-bold">✕</button>
+        <button id="closeShareModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-5">
         <div class="space-y-2.5">
-          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">1. Direct Quiz Link</label>
+          <label class="lbl block" for="shareUrlInput">1 · DIRECT QUIZ LINK</label>
           <div class="flex items-center gap-2">
-            <input type="text" id="shareUrlInput" readonly class="flex-1 px-3 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-mono text-xs text-slate-700 dark:text-slate-300" />
-            <button id="copyBaseLinkBtn" class="btn-press px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs font-extrabold shrink-0">Copy Link</button>
+            <input type="text" id="shareUrlInput" readonly class="field flex-1 px-3 py-2.5 num text-xs" />
+            <button id="copyBaseLinkBtn" class="btn btn-primary px-4 py-2.5 num text-xs shrink-0">COPY</button>
           </div>
-          <button id="nativeShareBtn" class="btn-press w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/30">
-            <span>📲 Send via WhatsApp / Telegram / Apps</span>
-          </button>
+          <button id="nativeShareBtn" class="btn btn-ok w-full py-3 text-sm">SEND VIA WHATSAPP / TELEGRAM / APPS</button>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border-2 border-slate-200 dark:border-slate-800 space-y-3">
+        <div class="panel-2 rounded-lg p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">2. Challenge Your Friends 🏆</span>
-            <span id="currentScorePreview" class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300">Score: 0/0</span>
+            <span class="lbl t-alert">2 · CHALLENGE A FRIEND</span>
+            <span id="currentScorePreview" class="num text-xs t-muted">SCORE: 0/0</span>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400">Enter your name to generate a custom link that shows your score banner when friends open it!</p>
+          <p class="text-xs t-muted leading-relaxed">Enter your name to generate a custom link that shows your score banner when friends open it.</p>
           <div class="flex items-center gap-2">
-            <input type="text" id="challengerNameInput" placeholder="Your Name" class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold" />
-            <button id="shareChallengeBtn" class="btn-press px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shrink-0">Share Challenge</button>
+            <input type="text" id="challengerNameInput" placeholder="Your name" class="field flex-1 px-3 py-2" />
+            <button id="shareChallengeBtn" class="btn btn-primary px-4 py-2 num text-xs shrink-0">SHARE</button>
           </div>
         </div>
-        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800/60 space-y-2.5">
-          <div class="text-xs font-extrabold text-slate-900 dark:text-amber-300">3. Running locally on your device?</div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-            If your URL starts with <code class="font-mono">file://</code> or is a temporary preview, download the single <code class="font-mono">.html</code> file below and send it directly in your WhatsApp/Telegram group — friends can open it with 1 tap on any phone, or drop it on <strong>tiiny.host</strong> / <strong>app.netlify.com/drop</strong> for a permanent public link!
+        <div class="panel-2 rounded-lg p-4 space-y-2.5">
+          <div class="lbl t-alert">3 · RUNNING LOCALLY ON YOUR DEVICE?</div>
+          <p class="text-xs t-muted leading-relaxed">
+            If your URL starts with <span class="num">file://</span> or is a temporary preview, download the single
+            <span class="num">.html</span> file below and send it directly in your WhatsApp/Telegram group — friends can open
+            it with one tap on any phone, or drop it on <strong>tiiny.host</strong> or <strong>app.netlify.com/drop</strong> for a permanent link.
           </p>
-          <button id="downloadHtmlBtn" class="btn-press w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-900 dark:border-slate-600 text-xs font-extrabold flex items-center justify-center gap-2">
-            <span>⬇️ Download Standalone Quiz (.HTML)</span>
-          </button>
+          <button id="downloadHtmlBtn" class="btn btn-ghost w-full py-2.5 num text-xs">DOWNLOAD STANDALONE QUIZ (.HTML)</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Scorecard modal -->
-  <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-[#111827] w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl border-t-2 sm:border-2 border-slate-900 dark:border-slate-700 max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-pop">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+  <div id="resultsModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel w-full sm:max-w-2xl rounded-t-xl sm:rounded-xl max-h-[90vh] flex flex-col overflow-hidden row-in">
+      <div class="px-5 py-4 hair-b flex items-center justify-between">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Performance Scorecard</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">HU1006-1 IPR Quiz</p>
+          <h2 class="text-base font-bold">PERFORMANCE SCORECARD</h2>
+          <p class="lbl">HU1006-1 IPR QUIZ</p>
         </div>
-        <button id="closeModalBtn" class="btn-press w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-slate-500">✕</button>
+        <button id="closeModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-5">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-center">
-            <div class="text-[11px] font-bold text-slate-500">Attempted</div>
-            <div id="resAttempted" class="font-mono text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 count-up" data-final="0">0/330</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="panel-2 rounded-lg p-3 text-center">
+            <div class="lbl">ATTEMPTED</div>
+            <div id="resAttempted" class="num text-xl font-bold mt-0.5">0/330</div>
           </div>
-          <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
-            <div class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Correct</div>
-            <div id="resCorrect" class="font-mono text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
+          <div class="rounded-lg p-3 text-center" style="background: var(--ok-bg); border: 1px solid var(--ok)">
+            <div class="lbl t-ok">CORRECT</div>
+            <div id="resCorrect" class="num text-xl font-bold t-ok mt-0.5">0</div>
           </div>
-          <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-center">
-            <div class="text-[11px] font-bold text-rose-700 dark:text-rose-400">Missed</div>
-            <div id="resWrong" class="font-mono text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5">0</div>
+          <div class="rounded-lg p-3 text-center" style="background: var(--err-bg); border: 1px solid var(--err)">
+            <div class="lbl t-err">MISSED</div>
+            <div id="resWrong" class="num text-xl font-bold t-err mt-0.5">0</div>
           </div>
-          <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-center">
-            <div class="text-[11px] font-bold text-amber-800 dark:text-amber-400">Accuracy</div>
-            <div id="resPercent" class="font-mono text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0%</div>
+          <div class="rounded-lg p-3 text-center" style="background: var(--sel-bg); border: 1px solid var(--sel)">
+            <div class="lbl t-alert">ACCURACY</div>
+            <div id="resPercent" class="num text-xl font-bold t-alert mt-0.5">0%</div>
           </div>
         </div>
         <div class="space-y-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Unit Breakdown</h3>
+          <h3 class="lbl">UNIT BREAKDOWN</h3>
           <div id="unitBreakdownContainer" class="space-y-2"></div>
         </div>
-        <button id="shareFromScorecardBtn" class="btn-press w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/30">🏆 Challenge Friends with This Score</button>
+        <button id="shareFromScorecardBtn" class="btn btn-ok w-full py-3 text-xs">CHALLENGE FRIENDS WITH THIS SCORE</button>
         <div>
           <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Attempted Review</h3>
-            <button id="practiceMissedFromModalBtn" class="btn-press px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">Retry Missed</button>
+            <h3 class="lbl">ATTEMPTED REVIEW</h3>
+            <button id="practiceMissedFromModalBtn" class="btn btn-err px-3 py-1.5 num text-xs">RETRY MISSED</button>
           </div>
           <div id="reviewListContainer" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
         </div>
@@ -568,20 +588,19 @@
   </div>
 
   <!-- Confirm modal -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#111827] rounded-3xl border-2 border-slate-900 dark:border-slate-700 max-w-sm w-full p-6 animate-pop">
-      <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-1.5">Reset All Quiz Progress?</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">This clears all answered questions, streaks, bookmarks and saved sessions.</p>
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel rounded-xl max-w-sm w-full p-6 row-in">
+      <h3 class="text-base font-bold mb-1.5">Reset all quiz progress?</h3>
+      <p class="text-xs t-muted mb-5 leading-relaxed">This clears every answered question, streaks, bookmarks and saved sessions on this device.</p>
       <div class="flex justify-end gap-2">
-        <button id="cancelResetBtn" class="btn-press px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800">Cancel</button>
-        <button id="confirmResetBtn" class="btn-press px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white">Yes, Reset</button>
+        <button id="cancelResetBtn" class="btn btn-ghost px-4 py-2 text-xs">CANCEL</button>
+        <button id="confirmResetBtn" class="btn btn-err px-4 py-2 text-xs">YES, RESET</button>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toastNotification" class="hidden fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 text-xs font-extrabold shadow-xl whitespace-nowrap"></div>
-
+  <div id="toastNotification" class="hidden fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 px-4 py-2 num text-xs" style="background: var(--ink); color: var(--panel); border-radius: 8px; white-space: nowrap"></div>
   <script>
     /**
      * Complete 330-Question Bank for HU1006-1: Introduction to Intellectual Property Rights
@@ -1033,53 +1052,7 @@
       }
     };
 
-    // ================= CONFETTI & FX =================
-    function triggerConfetti(opts = {}) {
-      const { originX = 0.5, originY = 0.45, count = 45, power = 1, colors = ['#F59E0B', '#10B981', '#6366F1', '#EC4899', '#38BDF8'] } = opts;
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const particles = Array.from({ length: count }, () => ({
-        x: canvas.width * originX + (Math.random() - 0.5) * 120,
-        y: canvas.height * originY,
-        vx: (Math.random() - 0.5) * 14 * power,
-        vy: -Math.random() * 11 * power - 4,
-        size: Math.random() * 7 + 4,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 1
-      }));
-      let frame = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.alpha -= 0.022;
-          if (p.alpha > 0) {
-            ctx.globalAlpha = p.alpha;
-            ctx.fillStyle = p.color;
-            ctx.fillRect(p.x, p.y, p.size, p.size);
-          }
-        });
-        frame++;
-        if (frame < 55) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      requestAnimationFrame(draw);
-    }
-
-    function triggerConfettiCannons() {
-      triggerConfetti({ originX: 0.12, originY: 0.75, count: 55, power: 1.4 });
-      triggerConfetti({ originX: 0.88, originY: 0.75, count: 55, power: 1.4 });
-      setTimeout(() => triggerConfetti({ originX: 0.5, originY: 0.35, count: 60, power: 1.2 }), 350);
-    }
-
-    function screenPulse() {
-      const el = document.getElementById('screenPulse');
-      el.classList.remove('go');
-      void el.offsetWidth;
-      el.classList.add('go');
-    }
-
+    // ================= IN-PLACE CHANGE FX =================
     // ================= HELPERS =================
     function escapeHtml(str) {
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1174,7 +1147,7 @@
         if (q && currentSession.answers[id] !== undefined && currentSession.answers[id] === q[4]) correct++;
       });
       document.getElementById('sessionBannerProgress').textContent = `${answered}/${total}`;
-      document.getElementById('sessionBannerScore').textContent = `${correct} correct`;
+      document.getElementById('sessionBannerScore').textContent = `${correct} CORRECT`;
       document.getElementById('sessionBannerFill').style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
     }
 
@@ -1186,7 +1159,7 @@
         s.orderMap = {};
         s.index = 0;
         s.completed = false;
-        showToast('🔄 Session restarted');
+        showToast('Session restarted');
       }
       state.activeSessionId = id;
       currentSession = s;
@@ -1210,8 +1183,6 @@
       currentSession.completed = true;
       saveState();
       SoundFX.finish();
-      triggerConfettiCannons();
-      screenPulse();
       openSessionDoneModal();
     }
 
@@ -1273,21 +1244,16 @@
         if (ans !== undefined) { if (ans === q[4]) correct++; else wrong++; }
       });
 
-      document.getElementById('statCorrect').textContent = `✓${correct}`;
-      document.getElementById('statWrong').textContent = `✕${wrong}`;
-      document.getElementById('savedCountBadge').textContent = `(${state.bookmarks.length})`;
-      document.getElementById('missedCountBadge').textContent = `(${wrong})`;
-      document.getElementById('sessionsCountBadge').textContent = `(${state.sessions.length})`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('savedCountBadge').textContent = state.bookmarks.length;
+      document.getElementById('missedCountBadge').textContent = wrong;
+      document.getElementById('sessionsCountBadge').textContent = state.sessions.length;
 
       const streakEl = document.getElementById('streakBadge');
       if (state.streak >= 2) {
-        const newTxt = `🔥${state.streak}`;
-        if (streakEl.textContent !== newTxt) {
-          streakEl.textContent = newTxt;
-          streakEl.classList.remove('hidden', 'flame-pop');
-          void streakEl.offsetWidth;
-          streakEl.classList.add('flame-pop');
-        }
+        streakEl.textContent = `STREAK ${state.streak}`;
+        streakEl.classList.remove('hidden');
       } else {
         streakEl.classList.add('hidden');
       }
@@ -1295,18 +1261,18 @@
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const isActive = btn.dataset.filter === state.filter && !currentSession;
         btn.className = isActive
-          ? 'filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold chip-active'
-          : 'filter-btn btn-press shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold glass text-slate-700 dark:text-slate-300';
+          ? 'filter-btn chip chip-on shrink-0 px-3 py-1.5'
+          : 'filter-btn chip shrink-0 px-3 py-1.5';
       });
 
       const practiceBtn = document.getElementById('modePracticeBtn');
       const examBtn = document.getElementById('modeExamBtn');
       if (state.mode === 'practice') {
-        practiceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition';
-        examBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        practiceBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide seg-on transition-colors';
+        examBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       } else {
-        examBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition';
-        practiceBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        examBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide seg-on transition-colors';
+        practiceBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       }
 
       updateSessionBanner();
@@ -1321,7 +1287,7 @@
       if (list.length === 0) {
         quizCard.classList.add('hidden');
         emptyState.classList.remove('hidden');
-        document.getElementById('progressLabel').textContent = '0 Questions';
+        document.getElementById('progressLabel').textContent = 'Q 0 / 0';
         document.getElementById('progressBarFill').style.width = '0%';
         renderGrids();
         return;
@@ -1340,16 +1306,16 @@
 
       const answeredInList = list.filter(item => answersMap[item[0]] !== undefined).length;
       const pct = Math.round(((idx + 1) / list.length) * 100);
-      document.getElementById('progressLabel').textContent = `Question ${idx + 1} / ${list.length}`;
+      document.getElementById('progressLabel').textContent = `Q ${idx + 1} / ${list.length}`;
       document.getElementById('answeredLabel').textContent = `${answeredInList} Answered`;
       document.getElementById('progressBarFill').style.width = `${pct}%`;
 
       document.getElementById('questionNumberBadge').textContent = `#${String(id).padStart(3, '0')}`;
       document.getElementById('unitBadge').textContent = `Unit ${unit}`;
 
-      quizCard.classList.remove('q-enter');
+      quizCard.classList.remove('row-in');
       void quizCard.offsetWidth;
-      quizCard.classList.add('q-enter');
+      quizCard.classList.add('row-in');
 
       document.getElementById('questionText').textContent = text;
 
@@ -1357,13 +1323,13 @@
       const bookmarkIcon = document.getElementById('bookmarkIcon');
       const bookmarkText = document.getElementById('bookmarkText');
       if (isBookmarked) {
-        bookmarkBtn.className = 'btn-press inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-300 text-slate-950 text-xs font-extrabold';
-        bookmarkIcon.textContent = '★';
-        bookmarkText.textContent = 'Saved';
+        bookmarkBtn.className = 'btn btn-ghost px-2.5 py-1.5 num text-xs gap-1.5 t-alert';
+        bookmarkIcon.setAttribute('fill', 'currentColor');
+        bookmarkText.textContent = 'SAVED';
       } else {
-        bookmarkBtn.className = 'btn-press inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-xs font-extrabold text-slate-600 dark:text-slate-300';
-        bookmarkIcon.textContent = '☆';
-        bookmarkText.textContent = 'Save';
+        bookmarkBtn.className = 'btn btn-ghost px-2.5 py-1.5 num text-xs gap-1.5';
+        bookmarkIcon.setAttribute('fill', 'none');
+        bookmarkText.textContent = 'SAVE';
       }
 
       const optionOrder = getOptionOrder(id);
@@ -1377,26 +1343,17 @@
         const isCorrectOption = origIdx === correctOrigIdx;
         const showFeedback = isModePractice() && userOrigIdx !== undefined;
 
-        let btnClasses = 'option-btn btn-press w-full min-h-[54px] text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3.5 opt-in ';
-        let badgeClasses = 'font-mono w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 border ';
+        let btnClasses = 'option-btn opt w-full row-in';
+        if (visualIdx === 1) btnClasses += ' row-in-d1';
+        if (visualIdx === 2) btnClasses += ' row-in-d2';
+        if (visualIdx === 3) btnClasses += ' row-in-d3';
 
         if (showFeedback) {
-          if (isCorrectOption) {
-            btnClasses += 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100';
-            badgeClasses += 'bg-emerald-500 text-slate-950 border-emerald-700';
-          } else if (isSelected && !isCorrectOption) {
-            btnClasses += 'border-rose-600 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
-            badgeClasses += 'bg-rose-500 text-white border-rose-700';
-          } else {
-            btnClasses += 'border-slate-200 dark:border-slate-800 opacity-60';
-            badgeClasses += 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-transparent';
-          }
+          if (isCorrectOption) btnClasses += ' opt-ok';
+          else if (isSelected && !isCorrectOption) btnClasses += ' opt-err';
+          else btnClasses += ' opt-dim';
         } else if (isSelected) {
-          btnClasses += 'border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-slate-950 dark:text-amber-100';
-          badgeClasses += 'bg-amber-400 text-slate-950 border-amber-600';
-        } else {
-          btnClasses += 'is-idle border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50';
-          badgeClasses += 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+          btnClasses += ' opt-sel';
         }
 
         const btn = document.createElement('button');
@@ -1404,16 +1361,16 @@
         btn.className = btnClasses;
         btn.style.animationDelay = `${visualIdx * 60}ms`;
         btn.innerHTML = `
-          <span class="${badgeClasses}">${labels[visualIdx]}</span>
-          <span class="flex-1 text-sm sm:text-base font-semibold leading-snug">${escapeHtml(optText)}</span>
-          ${showFeedback && isCorrectOption ? '<span class="text-emerald-600 dark:text-emerald-400 font-extrabold text-lg shrink-0">✓</span>' : ''}
-          ${showFeedback && isSelected && !isCorrectOption ? '<span class="text-rose-600 dark:text-rose-400 font-extrabold text-lg shrink-0">✕</span>' : ''}
+          <span class="opt-key">${labels[visualIdx]}</span>
+          <span class="flex-1 text-sm sm:text-base font-medium leading-snug">${escapeHtml(optText)}</span>
+          ${showFeedback && isCorrectOption ? '<span class="num t-ok text-sm shrink-0">✓</span>' : ''}
+          ${showFeedback && isSelected && !isCorrectOption ? '<span class="num t-err text-sm shrink-0">✕</span>' : ''}
         `;
         btn.addEventListener('click', () => handleOptionSelect(id, origIdx, correctOrigIdx));
         optionsContainer.appendChild(btn);
 
-        if (showFeedback && isCorrectOption && isSelected) {
-          btn.classList.add('animate-pulse-ok');
+        if (showFeedback && isSelected) {
+          btn.classList.add('change-hold');
         }
       });
 
@@ -1421,11 +1378,13 @@
       if (isModePractice() && userOrigIdx !== undefined) {
         feedbackBanner.classList.remove('hidden');
         if (userOrigIdx === correctOrigIdx) {
-          feedbackBanner.className = 'mt-5 p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold animate-pop';
-          feedbackBanner.innerHTML = `✓ Correct! <span class="font-semibold">${escapeHtml(options[correctOrigIdx])}</span>`;
+          feedbackBanner.className = 'mt-4 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold row-in t-ok';
+          feedbackBanner.style.cssText = 'border: 1px solid var(--ok); background: var(--ok-bg)';
+          feedbackBanner.innerHTML = `✓ CORRECT — <span>${escapeHtml(options[correctOrigIdx])}</span>`;
         } else {
-          feedbackBanner.className = 'mt-5 p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 text-xs sm:text-sm font-bold animate-pop';
-          feedbackBanner.innerHTML = `✕ Correct Answer: <span class="underline">${escapeHtml(options[correctOrigIdx])}</span>`;
+          feedbackBanner.className = 'mt-4 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold row-in t-err';
+          feedbackBanner.style.cssText = 'border: 1px solid var(--err); background: var(--err-bg)';
+          feedbackBanner.innerHTML = `✕ ANSWER: <span>${escapeHtml(options[correctOrigIdx])}</span>`;
         }
       } else {
         feedbackBanner.classList.add('hidden');
@@ -1453,19 +1412,13 @@
           state.streak++;
           SoundFX.correct();
           if (state.streak > 0 && state.streak % 5 === 0) {
-            triggerConfetti({ originX: 0.5, originY: 0.4, count: 55, power: 1.15 });
-            screenPulse();
             SoundFX.streak();
-            showToast(`🔥 ${state.streak} in a row! Keep going!`);
+            showToast(`${state.streak} in a row — keep going`);
           }
         } else {
           state.streak = 0;
           if (isModePractice()) {
             SoundFX.wrong();
-            const card = document.getElementById('quizCard');
-            card.classList.remove('animate-shake');
-            void card.offsetWidth;
-            card.classList.add('animate-shake');
           } else {
             SoundFX.click();
           }
@@ -1492,7 +1445,7 @@
     // ================= GRIDS =================
     function renderGrids() {
       const list = currentList();
-      document.getElementById('desktopGridCount').textContent = `${list.length} Qs`;
+      document.getElementById('desktopGridCount').textContent = `${list.length}`;
       const targets = [
         document.getElementById('desktopNavigatorGrid'),
         document.getElementById('mobileNavigatorGrid')
@@ -1511,19 +1464,17 @@
           const isCurrent = idx === currentIndex();
           const isBookmarked = bookmarksSet.includes(id);
 
-          let cls = 'font-mono h-9 rounded-xl text-xs font-extrabold flex items-center justify-center relative transition border ';
+          let cls = 'board-cell';
           if (isCurrent) {
-            cls += 'bg-amber-400 text-slate-950 border-amber-600 ring-2 ring-amber-400/50';
+            cls += ' bc-current';
           } else if (userAns !== undefined) {
             if (!isModePractice()) {
-              cls += 'bg-indigo-500 text-white border-indigo-600';
+              cls += ' bc-sel';
             } else if (userAns === correctIdx) {
-              cls += 'bg-emerald-500 text-slate-950 border-emerald-600';
+              cls += ' bc-ok';
             } else {
-              cls += 'bg-rose-500 text-white border-rose-600';
+              cls += ' bc-err';
             }
-          } else {
-            cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
           }
 
           const pill = document.createElement('button');
@@ -1532,7 +1483,7 @@
           pill.textContent = id;
           if (isBookmarked) {
             const dot = document.createElement('span');
-            dot.className = 'w-2 h-2 rounded-full bg-amber-400 border border-slate-900 absolute -top-0.5 -right-0.5';
+            dot.className = 'bc-dot';
             pill.appendChild(dot);
           }
           pill.addEventListener('click', () => {
@@ -1595,31 +1546,30 @@
         const st = unitStats[u];
         const uPct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
         breakdownEl.innerHTML += `
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-            <div class="flex justify-between text-xs font-bold mb-1">
+          <div class="panel-2 rounded-lg p-3">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
               <span>${st.name}</span>
-              <span class="font-mono">${st.correct}/${st.attempted} (${uPct}%)</span>
+              <span class="num">${st.correct}/${st.attempted} (${uPct}%)</span>
             </div>
-            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-700" style="width: ${uPct}%"></div>
+            <div class="strip">
+              <div style="width: ${uPct}%"></div>
             </div>
           </div>
         `;
       });
-
       const reviewEl = document.getElementById('reviewListContainer');
       if (attemptedItems.length === 0) {
-        reviewEl.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Answer some questions first to review them here!</p>';
+        reviewEl.innerHTML = '<p class="text-xs t-muted py-4 text-center">Answer some questions first to review them here.</p>';
       } else {
         reviewEl.innerHTML = attemptedItems.map(item => `
-          <div class="p-3 rounded-xl border text-xs ${item.isRight ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/30' : 'border-rose-200 bg-rose-50/60 dark:border-rose-900 dark:bg-rose-950/30'}">
-            <div class="flex items-center justify-between font-extrabold mb-1">
-              <span class="font-mono">Q#${item.id} • Unit ${item.unit}</span>
-              <span class="${item.isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${item.isRight ? '✓ Correct' : '✕ Missed'}</span>
+          <div class="rounded-lg border p-3 text-xs ${item.isRight ? 't-ok' : 't-err'}" style="${item.isRight ? 'border-color: var(--ok); background: var(--ok-bg)' : 'border-color: var(--err); background: var(--err-bg)'}">
+            <div class="flex items-center justify-between font-bold mb-1">
+              <span class="num">Q#${item.id} · UNIT ${item.unit}</span>
+              <span class="num">${item.isRight ? '✓ CORRECT' : '✕ MISSED'}</span>
             </div>
-            <p class="text-slate-900 dark:text-slate-100 font-semibold mb-1">${escapeHtml(item.text)}</p>
-            <p class="text-slate-600 dark:text-slate-400">Your pick: <span class="font-bold">${escapeHtml(item.userAnsText)}</span></p>
-            ${!item.isRight ? `<p class="text-emerald-700 dark:text-emerald-400 mt-0.5">Answer: <span class="font-bold">${escapeHtml(item.correctAnsText)}</span></p>` : ''}
+            <p class="font-medium mb-1" style="color: var(--ink)">${escapeHtml(item.text)}</p>
+            <p class="t-muted">Your pick: <span class="font-bold">${escapeHtml(item.userAnsText)}</span></p>
+            ${!item.isRight ? `<p class="t-ok">Answer: <span class="font-bold">${escapeHtml(item.correctAnsText)}</span></p>` : ''}
           </div>
         `).join('');
       }
@@ -1640,11 +1590,11 @@
       document.getElementById('sessionCreatePanel').classList.toggle('hidden', !isCreate);
       document.getElementById('sessionListPanel').classList.toggle('hidden', isCreate);
       document.getElementById('sessionsTabCreate').className = isCreate
-        ? 'flex-1 px-3 py-2 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition'
-        : 'flex-1 px-3 py-2 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        ? 'flex-1 px-3 py-2 num text-xs uppercase tracking-wide seg-on transition-colors'
+        : 'flex-1 px-3 py-2 num text-xs uppercase tracking-wide transition-colors';
       document.getElementById('sessionsTabList').className = !isCreate
-        ? 'flex-1 px-3 py-2 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition'
-        : 'flex-1 px-3 py-2 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        ? 'flex-1 px-3 py-2 num text-xs uppercase tracking-wide seg-on transition-colors'
+        : 'flex-1 px-3 py-2 num text-xs uppercase tracking-wide transition-colors';
     }
 
     function sessionPoolFor(units) {
@@ -1655,14 +1605,14 @@
       document.querySelectorAll('.unit-chip').forEach(chip => {
         const on = sessionDraft.units.includes(Number(chip.dataset.unit));
         chip.className = on
-          ? 'unit-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold chip-active'
-          : 'unit-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          ? 'unit-chip chip chip-on px-3.5 py-2 rounded-lg'
+          : 'unit-chip chip px-3.5 py-2 rounded-lg';
       });
       document.querySelectorAll('.scope-chip').forEach(chip => {
         const on = sessionDraft.scope === chip.dataset.scope;
         chip.className = on
-          ? 'scope-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold chip-active'
-          : 'scope-chip btn-press px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          ? 'scope-chip chip chip-on px-3.5 py-2 rounded-lg'
+          : 'scope-chip chip px-3.5 py-2 rounded-lg';
       });
       document.getElementById('scopeCountBox').classList.toggle('hidden', sessionDraft.scope !== 'count');
       document.getElementById('scopeRangeBox').classList.toggle('hidden', sessionDraft.scope !== 'range');
@@ -1670,15 +1620,15 @@
       const pBtn = document.getElementById('sessionModePracticeBtn');
       const eBtn = document.getElementById('sessionModeExamBtn');
       if (sessionDraft.mode === 'practice') {
-        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition';
-        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        pBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide seg-on transition-colors';
+        eBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       } else {
-        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-300 dark:bg-amber-400 dark:text-slate-950 transition';
-        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-400 transition';
+        eBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide seg-on transition-colors';
+        pBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       }
 
       const pool = sessionPoolFor(sessionDraft.units);
-      document.getElementById('sessionPoolInfo').textContent = `Pool: ${pool.length} questions across selected units`;
+      document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS`;
     }
 
     function buildSessionQuestionIds() {
@@ -1714,13 +1664,13 @@
     function createSession() {
       SoundFX.init();
       if (sessionDraft.units.length === 0) {
-        showToast('⚠️ Select at least one unit');
+        showToast('Select at least one unit');
         SoundFX.wrong();
         return;
       }
       const ids = buildSessionQuestionIds();
       if (ids.length === 0) {
-        showToast('⚠️ No questions match that selection');
+        showToast('No questions match that selection');
         SoundFX.wrong();
         return;
       }
@@ -1751,9 +1701,8 @@
       SoundFX.pop();
       document.getElementById('sessionsModal').classList.add('hidden');
       document.getElementById('sessionNameInput').value = '';
-      showToast(`🎯 "${name}" — ${ids.length} questions. Go!`);
+      showToast(`"${name}" — ${ids.length} questions. Go!`);
       enterSession(session.id);
-      triggerConfetti({ originX: 0.5, originY: 0.3, count: 25, power: 0.8 });
     }
 
     function renderSessionsList() {
@@ -1761,9 +1710,9 @@
       if (state.sessions.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10">
-            <div class="text-3xl mb-2">🎯</div>
-            <p class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">No sessions yet</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Create your first custom practice session from the <b>New Session</b> tab. Sessions are saved on this device, even after you close the page.</p>
+            <p class="num text-2xl mb-2 t-muted">— 0 —</p>
+            <p class="text-sm font-bold mb-1">No sessions yet</p>
+            <p class="text-xs t-muted">Create your first custom drill in the <b>New Session</b> tab. Sessions are saved on this device, even after you close the page.</p>
           </div>`;
         return;
       }
@@ -1778,28 +1727,28 @@
         const pct = total ? Math.round((answered / total) * 100) : 0;
         const isActive = s.id === state.activeSessionId;
         return `
-          <div class="p-4 rounded-2xl border-2 ${isActive ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60'} animate-pop">
+          <div class="panel-2 rounded-lg p-4 ${isActive ? 'change-hold' : ''}" style="${isActive ? 'border: 1px solid var(--sel)' : 'border: 1px solid var(--line)'}">
             <div class="flex items-start justify-between gap-3 mb-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(s.name)}</span>
-                  ${s.completed ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold">DONE</span>' : ''}
-                  ${isActive ? '<span class="px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[10px] font-extrabold">LIVE</span>' : ''}
+                  <span class="text-sm font-bold truncate">${escapeHtml(s.name)}</span>
+                  ${s.completed ? '<span class="chip chip-on px-2 py-0.5">DONE</span>' : ''}
+                  ${isActive ? '<span class="chip px-2 py-0.5 t-alert" style="border-color: var(--sel)">LIVE</span>' : ''}
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-bold mt-0.5">
-                  ${s.units.map(u => `U${u}`).join(' ')} • ${s.mode === 'practice' ? 'Practice' : 'Exam'} • ${total} Qs
-                  ${s.scope === 'count' ? ` (random ${s.count})` : s.scope === 'range' ? ` (Q${s.rangeStart}–${s.rangeEnd})` : ' (all)'}
+                <p class="lbl mt-1">
+                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS
+                  ${s.scope === 'count' ? ` (RANDOM ${s.count})` : s.scope === 'range' ? ` (Q${s.rangeStart}–${s.rangeEnd})` : ' (ALL)'}
                 </p>
               </div>
-              <span class="font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400 shrink-0">${answered}/${total}</span>
+              <span class="num text-xs t-muted shrink-0">${answered}/${total}</span>
             </div>
-            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-3">
-              <div class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="strip mb-3">
+              <div style="width: ${pct}%"></div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button data-action="start" data-id="${s.id}" class="btn-press px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">${answered > 0 && !s.completed ? '▶ Resume' : '▶ Start'}</button>
-              ${missed > 0 ? `<button data-action="retry" data-id="${s.id}" class="btn-press px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-extrabold">🔁 Retry ${missed} missed</button>` : ''}
-              <button data-action="delete" data-id="${s.id}" class="btn-press px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-extrabold ml-auto">🗑</button>
+              <button data-action="start" data-id="${s.id}" class="btn btn-primary px-3.5 py-1.5 text-xs">${answered > 0 && !s.completed ? 'RESUME' : 'START'}</button>
+              ${missed > 0 ? `<button data-action="retry" data-id="${s.id}" class="btn btn-err px-3 py-1.5 text-xs">RETRY ${missed} MISSED</button>` : ''}
+              <button data-action="delete" data-id="${s.id}" class="btn btn-quiet px-3 py-1.5 text-xs ml-auto">DELETE</button>
             </div>
           </div>`;
       }).join('');
@@ -1823,7 +1772,7 @@
             s.completed = false;
             saveState();
             document.getElementById('sessionsModal').classList.add('hidden');
-            showToast(`🔁 Retrying ${missed.length} missed questions`);
+            showToast(`Retrying ${missed.length} missed questions`);
             enterSession(id);
           } else if (btn.dataset.action === 'delete') {
             state.sessions = state.sessions.filter(x => x.id !== id);
@@ -1860,16 +1809,16 @@
       countUp(document.getElementById('sessionDoneScore'), 0);
       document.getElementById('sessionDoneScore').textContent = `${correct}/${total}`;
       document.getElementById('sessionDonePct').textContent = `${pct}%`;
-      let msg = pct === 100 ? '🏆 Flawless! Every single one correct!' : pct >= 80 ? '🌟 Excellent work — nearly there!' : pct >= 50 ? '💪 Solid effort — review the misses and go again!' : '📚 Keep grinding — retry the missed ones!';
+      let msg = pct === 100 ? 'Flawless — every single one correct.' : pct >= 80 ? 'Excellent work — nearly there.' : pct >= 50 ? 'Solid effort — review the misses and go again.' : 'Keep grinding — retry the missed ones.';
       document.getElementById('sessionDoneMsg').textContent = msg;
       document.getElementById('sessionDoneReview').innerHTML = reviewItems.map(item => `
-        <div class="p-3 rounded-xl border text-xs ${item.isRight ? 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/30' : 'border-rose-200 bg-rose-50/60 dark:border-rose-900 dark:bg-rose-950/30'}">
-          <div class="flex items-center justify-between font-extrabold mb-1">
-            <span class="font-mono">Q#${item.id}</span>
-            <span class="${item.isRight ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${item.isRight ? '✓ Correct' : item.answered ? '✕ Missed' : '— Skipped'}</span>
+        <div class="rounded-lg border p-3 text-xs ${item.isRight ? 't-ok' : 't-err'}" style="${item.isRight ? 'border-color: var(--ok); background: var(--ok-bg)' : 'border-color: var(--err); background: var(--err-bg)'}">
+          <div class="flex items-center justify-between font-bold mb-1">
+            <span class="num">Q#${item.id}</span>
+            <span class="num">${item.isRight ? '✓ CORRECT' : item.answered ? '✕ MISSED' : '— SKIPPED'}</span>
           </div>
-          <p class="text-slate-900 dark:text-slate-100 font-semibold mb-1">${escapeHtml(item.text)}</p>
-          ${!item.isRight ? `<p class="text-emerald-700 dark:text-emerald-400">Answer: <span class="font-bold">${escapeHtml(item.correctAnsText)}</span></p>` : ''}
+          <p class="font-medium mb-1" style="color: var(--ink)">${escapeHtml(item.text)}</p>
+          ${!item.isRight ? `<p class="t-ok">Answer: <span class="font-bold">${escapeHtml(item.correctAnsText)}</span></p>` : ''}
         </div>`).join('');
       document.getElementById('sessionDoneRetryMissedBtn').disabled = sessionMissedIds(s).length === 0;
       document.getElementById('sessionDoneModal').classList.remove('hidden');
@@ -1919,7 +1868,7 @@
           if (err && err.name === 'AbortError') return;
         }
       }
-      copyTextToClipboard(`${shareText} ${shareUrl}`, '📋 Quiz link copied! Ready to paste to friends.');
+      copyTextToClipboard(`${shareText} ${shareUrl}`, 'Quiz link copied — ready to paste');
     }
 
     function downloadStandaloneHtml() {
@@ -1933,7 +1882,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('⬇️ Downloaded standalone HTML quiz!');
+      showToast('Standalone HTML downloaded');
     }
 
     // ================= EVENTS =================
@@ -1950,7 +1899,7 @@
         if (state.soundEnabled) { SoundFX.init(); SoundFX.toggle(); }
         applySoundUI();
         saveState();
-        showToast(state.soundEnabled ? '🔊 Sound effects on' : '🔇 Sound effects off');
+        showToast(state.soundEnabled ? 'Sound on' : 'Sound off');
       });
 
       document.getElementById('dismissChallengeBtn').addEventListener('click', () => {
@@ -2035,7 +1984,7 @@
         } else {
           state.bookmarks.push(qId);
           SoundFX.pop();
-          showToast('★ Question Saved');
+          showToast('Question saved');
         }
         saveState();
         updateStatsUI();
@@ -2176,7 +2125,7 @@
         document.getElementById('shareModal').classList.add('hidden');
       });
       document.getElementById('copyBaseLinkBtn').addEventListener('click', () => {
-        copyTextToClipboard(getCleanBaseUrl(), '📋 Quiz link copied! Ready to send to friends.');
+        copyTextToClipboard(getCleanBaseUrl(), 'Quiz link copied — ready to send');
       });
       document.getElementById('nativeShareBtn').addEventListener('click', () => {
         shareViaWebOrClipboard(getCleanBaseUrl(), 'Test yourself on all 330 HU1006-1 IPR questions (Units 1, 2 & 3)!');
@@ -2195,8 +2144,8 @@
         if (attempted > 0) challengeUrl.searchParams.set('score', `${correct}/${attempted}`);
         if (['1', '2', '3'].includes(state.filter)) challengeUrl.searchParams.set('unit', state.filter);
         const msg = attempted > 0
-          ? `🏆 ${name} scored ${correct}/${attempted} on the HU1006-1 IPR Quiz! Can you beat it?`
-          : `🚀 ${name} challenged you to the HU1006-1 IPR 330-Question Quiz!`;
+          ? `${name} scored ${correct}/${attempted} on the HU1006-1 IPR Quiz! Can you beat it?`
+          : `${name} challenged you to the HU1006-1 IPR 330-Question Quiz!`;
         shareViaWebOrClipboard(challengeUrl.toString(), msg);
       });
       document.getElementById('downloadHtmlBtn').addEventListener('click', downloadStandaloneHtml);
