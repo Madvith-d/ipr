@@ -1089,28 +1089,14 @@
       },
       swipe(dir = 'next') {
         if (!state.soundEnabled || !this.ctx) return;
-        const ctx = this.ctx;
-        const dur = 0.22;
-        const t0 = ctx.currentTime;
-        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.5);
+        const lo = 659.25, hi = 880;
+        if (dir === 'next') {
+          this.tone(lo, 0, 0.08, 'triangle', 0.10);
+          this.tone(hi, 0.075, 0.13, 'triangle', 0.11);
+        } else {
+          this.tone(hi, 0, 0.08, 'triangle', 0.10);
+          this.tone(lo, 0.075, 0.13, 'triangle', 0.11);
         }
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.playbackRate.value = dir === 'prev' ? 0.82 : 1.05;
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.Q.value = 0.8;
-        bp.frequency.setValueAtTime(dir === 'prev' ? 1300 : 1800, t0);
-        bp.frequency.exponentialRampToValueAtTime(dir === 'prev' ? 260 : 340, t0 + dur);
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
-        src.start(t0); src.stop(t0 + dur + 0.02);
       },
       finish() {
         const seq = [392, 523.25, 659.25, 783.99, 1046.5];
@@ -2326,7 +2312,12 @@
         const ghost = card.cloneNode(true);
         ghost.removeAttribute('id');
         ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        ghost.classList.remove('card-in', 'relative', 'z-10');
         ghost.classList.add('card-ghost', dir === 'next' ? 'fly-left' : 'fly-right');
+        ghost.style.position = 'absolute';
+        ghost.style.inset = '0';
+        ghost.style.zIndex = '30';
+        ghost.style.pointerEvents = 'none';
         stack.appendChild(ghost);
         setTimeout(() => ghost.remove(), 420);
       }
