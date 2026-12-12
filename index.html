@@ -439,6 +439,11 @@
             <button type="button" data-unit="2" class="unit-chip px-3.5 py-2 rounded-lg">UNIT 2</button>
             <button type="button" data-unit="3" class="unit-chip px-3.5 py-2 rounded-lg">UNIT 3</button>
           </div>
+          <div class="mt-3">
+            <label class="lbl block mb-1.5">QUESTION TYPES</label>
+            <button type="button" id="datesOnlyChip" class="px-3.5 py-2 rounded-lg">DATES ONLY</button>
+            <p class="lbl mt-1.5">Drill year-and-date questions — every option is a date.</p>
+          </div>
           <p class="lbl mt-1.5" id="sessionPoolInfo">POOL: 0 QUESTIONS</p>
         </div>
 
@@ -978,7 +983,7 @@
     let toastTimer = null;
     let currentSession = null;
 
-    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true };
+    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true, datesOnly: false };
 
     function loadState() {
       try {
@@ -1609,8 +1614,24 @@
         : 'flex-1 px-3 py-2 num text-xs uppercase tracking-wide transition-colors';
     }
 
+    function isDateLikeOption(text) {
+      const t = String(text).trim().toLowerCase();
+      if (!t) return false;
+      if (/^\d{3,4}\s*(ad|ce|bc)?$/.test(t)) return true;
+      if (/^[\d\s\/\-.,]+$/.test(t) && /\d/.test(t)) return true;
+      const months = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+      const noMonths = t.replace(new RegExp('\\b' + months + '\\b', 'g'), '#');
+      if (noMonths !== t && /^[\d\s\/\-.,#]+$/.test(noMonths) && /\d/.test(noMonths)) return true;
+      return false;
+    }
+
+    function isDatesOnlyQuestion(q) {
+      const opts = q[3];
+      return opts.length > 0 && opts.every(isDateLikeOption);
+    }
+
     function sessionPoolFor(units) {
-      return QUESTION_BANK.filter(q => units.includes(q[1]));
+      return QUESTION_BANK.filter(q => units.includes(q[1]) && (!sessionDraft.datesOnly || isDatesOnlyQuestion(q)));
     }
 
     function updateDraftUI() {
@@ -1639,8 +1660,12 @@
         pBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       }
 
+      const datesChip = document.getElementById('datesOnlyChip');
+      datesChip.className = sessionDraft.datesOnly
+        ? 'chip chip-on px-3.5 py-2 rounded-lg'
+        : 'chip px-3.5 py-2 rounded-lg';
       const pool = sessionPoolFor(sessionDraft.units);
-      document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS`;
+      document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS${sessionDraft.datesOnly ? ' · DATES ONLY' : ''}`;
     }
 
     function buildSessionQuestionIds() {
@@ -1670,7 +1695,7 @@
     function defaultSessionName() {
       const unitsLabel = sessionDraft.units.length === 3 ? 'All Units' : sessionDraft.units.map(u => `U${u}`).join('+');
       const scopeLabel = sessionDraft.scope === 'count' ? 'Quick Drill' : sessionDraft.scope === 'range' ? 'Range Drill' : 'Full Run';
-      return `${unitsLabel} ${scopeLabel}`;
+      return `${unitsLabel} ${sessionDraft.datesOnly ? 'Dates ' : ''}${scopeLabel}`;
     }
 
     function createSession() {
@@ -1694,6 +1719,7 @@
         id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
         name,
         units: [...sessionDraft.units],
+        datesOnly: sessionDraft.datesOnly,
         scope: sessionDraft.scope,
         count: sessionDraft.scope === 'count' ? ids.length : null,
         rangeStart: rs,
@@ -1748,7 +1774,7 @@
                   ${isActive ? '<span class="chip px-2 py-0.5 t-alert" style="border-color: var(--sel)">LIVE</span>' : ''}
                 </div>
                 <p class="lbl mt-1">
-                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS
+                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS${s.datesOnly ? ' · DATES' : ''}
                   ${s.scope === 'count' ? ` (RANDOM ${s.count})` : s.scope === 'range' ? ` (Q${s.rangeStart}–${s.rangeEnd})` : ' (ALL)'}
                 </p>
               </div>
@@ -2091,6 +2117,11 @@
           else sessionDraft.units.push(u);
           updateDraftUI();
         });
+      });
+      document.getElementById('datesOnlyChip').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.click();
+        sessionDraft.datesOnly = !sessionDraft.datesOnly;
+        updateDraftUI();
       });
       document.querySelectorAll('.scope-chip').forEach(chip => {
         chip.addEventListener('click', () => {
