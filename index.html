@@ -100,7 +100,8 @@
     .field:focus { outline: none; border-color: var(--ink); }
     .field::placeholder { color: var(--muted); }
 
-    .opt { display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left; padding: 0.8rem 0.9rem; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .opt { display: flex; align-items: center; gap: 0.85rem; width: 100%; min-height: 48px; text-align: left; padding: 0.85rem 0.95rem; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .opt-key { width: 28px; height: 28px; font-size: 12px; }
     .opt:hover { border-color: var(--ink); }
     .opt:active { transform: translateY(1px); }
     .opt-key { font-family: 'Fragment Mono', monospace; font-size: 11px; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); flex-shrink: 0; }
@@ -118,6 +119,8 @@
     .bc-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .bc-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
     .bc-sel { background: var(--panel-2); border-color: var(--line); color: var(--ink); }
+    .bc-saved { border-color: var(--sel); background: var(--sel-bg); color: var(--sel); }
+    .bc-current.bc-saved { background: var(--ink); color: var(--panel); border-color: var(--sel); }
     .bc-dot { position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 9999px; background: var(--sel); }
 
     .strip { height: 3px; background: var(--panel-2); border: 1px solid var(--hair); border-radius: 9999px; overflow: hidden; }
@@ -145,6 +148,9 @@
 
     .dark input[type="checkbox"] { accent-color: #F0A930; }
     input[type="checkbox"] { accent-color: #B45309; }
+
+    .nav-safe { padding-bottom: max(0.625rem, env(safe-area-inset-bottom)); }
+    .tap-44 { min-height: 44px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -215,12 +221,12 @@
           <span class="hidden sm:inline">SHARE</span>
         </button>
 
-        <button id="soundToggle" aria-label="Toggle sound" title="Toggle sound" class="btn btn-ghost px-2 py-1.5">
+        <button id="soundToggle" aria-label="Toggle sound" title="Toggle sound" class="btn btn-ghost px-2.5 py-2.5">
           <svg id="soundOnIcon" class="w-4 h-4 t-alert" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg>
           <svg id="soundOffIcon" class="hidden w-4 h-4 t-muted" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 9l-6 6M16 9l6 6"/></svg>
         </button>
 
-        <button id="themeToggle" aria-label="Toggle theme" class="btn btn-ghost px-2 py-1.5">
+        <button id="themeToggle" aria-label="Toggle theme" class="btn btn-ghost px-2.5 py-2.5">
           <svg class="w-4 h-4 hidden dark:block t-alert" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path stroke-linecap="round" d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
         </button>
@@ -232,7 +238,7 @@
 
     <!-- Filters -->
     <div id="studyFiltersRow" class="flex items-center gap-2 mb-3">
-      <div id="unitTabs" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+      <div id="unitTabs" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 pr-2">
         <button data-filter="all" class="filter-btn chip shrink-0 px-3 py-1.5">ALL 330</button>
         <button data-filter="1" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 1 · 100</button>
         <button data-filter="2" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 2 · 130</button>
@@ -324,7 +330,7 @@
             </div>
           </div>
 
-          <div class="px-5 py-5">
+          <div class="px-4 sm:px-5 py-5">
             <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug mb-5" style="max-width: 70ch">Loading question…</h2>
             <div id="optionsContainer" class="space-y-2.5"></div>
             <div id="feedbackBanner" class="hidden mt-4 px-3.5 py-2.5 rounded-lg border text-xs font-semibold row-in"></div>
@@ -361,7 +367,7 @@
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--ink)"></span> CURRENT</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--ok-bg); border: 1px solid var(--ok)"></span> CORRECT</div>
           <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--err-bg); border: 1px solid var(--err)"></span> MISSED</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full inline-block" style="background: var(--sel)"></span> SAVED</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: var(--sel-bg); border: 1px solid var(--sel)"></span> SAVED</div>
         </div>
         <div id="desktopNavigatorGrid" class="grid grid-cols-6 gap-1.5 max-h-[54vh] overflow-y-auto pr-1"></div>
       </aside>
@@ -374,15 +380,16 @@
   </main>
 
   <!-- Mobile bottom bar -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 panel flush-b flush-x">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-2 px-3 py-2.5">
-      <button id="prevBtnMobile" class="btn btn-ghost py-2 text-xs">← PREV</button>
-      <button id="openGridModalMobile" class="btn btn-ghost py-2 text-xs">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 panel flush-b flush-x nav-safe">
+    <div class="strip strip-strip strip-flush mx-0" aria-hidden="true"><div id="mobileProgressFill" style="width: 0%"></div></div>
+    <div class="max-w-lg mx-auto grid grid-cols-4 gap-2 px-3 pt-2">
+      <button id="prevBtnMobile" class="btn btn-ghost tap-44 text-xs">← PREV</button>
+      <button id="openGridModalMobile" class="btn btn-ghost tap-44 text-xs">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
         BOARD
       </button>
-      <button id="openScorecardMobile" class="btn btn-ghost py-2 text-xs">SCORE</button>
-      <button id="nextBtnMobile" class="btn btn-primary py-2 text-xs">NEXT →</button>
+      <button id="openScorecardMobile" class="btn btn-ghost tap-44 text-xs">SCORE</button>
+      <button id="nextBtnMobile" class="btn btn-primary tap-44 text-xs">NEXT →</button>
     </div>
   </nav>
 
@@ -600,7 +607,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toastNotification" class="hidden fixed bottom-20 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 px-4 py-2 num text-xs" style="background: var(--ink); color: var(--panel); border-radius: 8px; white-space: nowrap"></div>
+  <div id="toastNotification" class="hidden fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 px-4 py-2 num text-xs" style="background: var(--ink); color: var(--panel); border-radius: 8px; white-space: nowrap"></div>
   <script>
     /**
      * Complete 330-Question Bank for HU1006-1: Introduction to Intellectual Property Rights
@@ -1289,6 +1296,8 @@
         emptyState.classList.remove('hidden');
         document.getElementById('progressLabel').textContent = 'Q 0 / 0';
         document.getElementById('progressBarFill').style.width = '0%';
+        const mobileFill = document.getElementById('mobileProgressFill');
+        if (mobileFill) mobileFill.style.width = '0%';
         renderGrids();
         return;
       }
@@ -1305,10 +1314,12 @@
       const isBookmarked = state.bookmarks.includes(id);
 
       const answeredInList = list.filter(item => answersMap[item[0]] !== undefined).length;
-      const pct = Math.round(((idx + 1) / list.length) * 100);
+      const frac = ((idx + 1) / list.length) * 100;
       document.getElementById('progressLabel').textContent = `Q ${idx + 1} / ${list.length}`;
-      document.getElementById('answeredLabel').textContent = `${answeredInList} Answered`;
-      document.getElementById('progressBarFill').style.width = `${pct}%`;
+      document.getElementById('answeredLabel').textContent = `${answeredInList} ANSWERED`;
+      document.getElementById('progressBarFill').style.width = `${frac}%`;
+      const mobileFill = document.getElementById('mobileProgressFill');
+      if (mobileFill) mobileFill.style.width = `${frac}%`;
 
       document.getElementById('questionNumberBadge').textContent = `#${String(id).padStart(3, '0')}`;
       document.getElementById('unitBadge').textContent = `Unit ${unit}`;
@@ -1362,7 +1373,7 @@
         btn.style.animationDelay = `${visualIdx * 60}ms`;
         btn.innerHTML = `
           <span class="opt-key">${labels[visualIdx]}</span>
-          <span class="flex-1 text-sm sm:text-base font-medium leading-snug">${escapeHtml(optText)}</span>
+          <span class="flex-1 text-[15px] sm:text-base font-medium leading-snug">${escapeHtml(optText)}</span>
           ${showFeedback && isCorrectOption ? '<span class="num t-ok text-sm shrink-0">✓</span>' : ''}
           ${showFeedback && isSelected && !isCorrectOption ? '<span class="num t-err text-sm shrink-0">✕</span>' : ''}
         `;
@@ -1465,6 +1476,7 @@
           const isBookmarked = bookmarksSet.includes(id);
 
           let cls = 'board-cell';
+          if (isBookmarked) cls += ' bc-saved';
           if (isCurrent) {
             cls += ' bc-current';
           } else if (userAns !== undefined) {
