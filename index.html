@@ -1683,6 +1683,12 @@
       const months = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
       const noMonths = t.replace(new RegExp('\\b' + months + '\\b', 'g'), '#');
       if (noMonths !== t && /^[\d\s\/\-.,#]+$/.test(noMonths) && /\d/.test(noMonths)) return true;
+      if (/(?:^|\D)(?:19|20)\d{2}(?:\D|$)/.test(t)) {
+        const lawWords = 'act|acts|amendment|amendments|the|of|it|and|trade|marks|trademark|trademarks|patent|patents|copyright|designs|design|rule|rules|geographical|indications|convention|treaty|agreement|protocol|policy|ordinance|gazette|notification|india|indian';
+        const lawRe = new RegExp('^(?:' + lawWords + ')$');
+        const words = t.split(/[\d.,()%'\s]+/).filter(Boolean);
+        if (words.length > 0 && words.every(w => lawRe.test(w))) return true;
+      }
       return false;
     }
 
@@ -1698,7 +1704,7 @@
       const words = t.split(/[\d.,()%'\s]+/).filter(Boolean);
       if (words.length === 0) return true;
       const units = 'year|years|month|months|week|weeks|day|days|hour|hours|minute|minutes|second|seconds|percent|percentage|rupees|rupee|rs|inr|lakh|lakhs|crore|crores|million|billion|thousand|member|members|countries|country|copies|copy|times|time';
-      const fillers = 'up|to|the|of|and|plus|after|from|date|publication|author|authors|life|death|renewable|non|then|expires|expire|expires|section|rule|article|clause|schedule|term|period|within|maximum|minimum|least|most|more|less|than|above|below|none';
+      const fillers = 'up|to|the|of|and|plus|after|from|date|publication|author|authors|life|death|renewable|non|then|expires|expire|expires|section|rule|article|clause|schedule|term|period|within|maximum|minimum|least|most|more|less|than|above|below|none|form|forms|request|no';
       const wordRe = new RegExp('^(?:' + units + '|' + fillers + ')$');
       return words.every(w => wordRe.test(w));
     }
