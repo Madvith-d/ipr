@@ -156,9 +156,11 @@
     .swipe-chev-r { animation: swipeChev 1.7s ease-in-out infinite; animation-delay: 0.85s; }
 
     /* ---------- Card deck ---------- */
-    .stack-layer { position: absolute; left: 0; right: 0; top: 10px; bottom: -10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-    .stack-2 { top: 20px; bottom: -20px; background: var(--panel-2); border-color: var(--hair); }
+    .stack-layer { position: absolute; left: -6px; right: -6px; top: 10px; bottom: -10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
+    .stack-2 { left: -12px; right: -12px; top: 20px; bottom: -20px; background: var(--panel-2); opacity: 0.65; border-color: var(--line); }
     .stack-empty .stack-layer { display: none; }
+    #quizCard { box-shadow: 0 18px 32px -20px rgba(0, 0, 0, 0.55); }
+    .dark #quizCard { box-shadow: 0 18px 32px -18px rgba(0, 0, 0, 0.75); }
     .card-ghost { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
     @keyframes flyOutLeft { to { transform: translateX(-118%) rotate(-4deg); opacity: 0; } }
     @keyframes flyOutRight { to { transform: translateX(118%) rotate(4deg); opacity: 0; } }
