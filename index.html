@@ -406,7 +406,7 @@
 
     <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
       <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
-      <span id="usageBadge" class="num hidden"><span id="activePart" class="hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ACTIVE</span><span id="usageSep" class="hidden"> · </span><span id="visitsPart" class="hidden"><span id="totalVisits">0</span> VISITS</span></span>
+      <span id="usageBadge" class="hidden"><img id="visitCounterImg" alt="Visit counter" title="Total site visits" style="height: 20px; vertical-align: middle; display: inline-block; border-radius: 4px;" /></span>
       <span>330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
@@ -2348,55 +2348,14 @@
       swipeHintTimer = setTimeout(dismissSwipeHint, 5000);
     }
 
-    // ================= USAGE COUNTER (CounterAPI, optional) =================
-    const USAGE = { ns: 'madvith-ipr-quiz', key: 'hu1006-1' };
-    async function caFetch(path) {
-      const res = await fetch('https://counterapi.com/api/' + path);
-      if (!res.ok) throw new Error('counter api ' + res.status);
-      return res.json();
-    }
-
+    // ================= VISIT COUNTER (hits.seeyoufarm, no signup) =================
     function startUsageTracking() {
-      const badge = document.getElementById('usageBadge');
-      if (!badge || badge.dataset.started) return;
-      badge.dataset.started = '1';
-      let stopped = false;
-      const ping = () => caFetch(`${USAGE.ns}/ping/${USAGE.key}?trackOnly=true`).catch(() => {});
-      const countVisit = () => {
-        try {
-          if (sessionStorage.getItem('ipr_visit_counted')) return Promise.resolve();
-          sessionStorage.setItem('ipr_visit_counted', '1');
-          return caFetch(`${USAGE.ns}/visit/${USAGE.key}`).catch(() => null);
-        } catch (e) { return Promise.resolve(); }
-      };
-      let lastVisitValue = null;
-      const warn = (what, e) => { try { console.warn('[usage-badge] ' + what + ' failed:', e && e.message); } catch (x) {} };
-      const refresh = async () => {
-        let visits = null, active = null;
-        try {
-          visits = (await caFetch(`${USAGE.ns}/visit/${USAGE.key}?readOnly=true`)).value;
-        } catch (e) { warn('visits', e); }
-        if (visits === null) visits = lastVisitValue;
-        try {
-          active = (await caFetch(`${USAGE.ns}/ping/${USAGE.key}?timeline=15m&unique=true&readOnly=true`)).value;
-        } catch (e) { warn('active', e); }
-        const showVisits = visits !== null && !isNaN(Number(visits));
-        const showActive = active !== null && !isNaN(Number(active));
-        document.getElementById('visitsPart').classList.toggle('hidden', !showVisits);
-        document.getElementById('activePart').classList.toggle('hidden', !showActive);
-        document.getElementById('usageSep').classList.toggle('hidden', !(showVisits && showActive));
-        if (showVisits) document.getElementById('totalVisits').textContent = Number(visits).toLocaleString();
-        if (showActive) document.getElementById('onlineNow').textContent = Number(active).toLocaleString();
-        badge.classList.toggle('hidden', !(showVisits || showActive));
-      };
-      countVisit().then(d => {
-        if (d && d.value !== undefined) lastVisitValue = d.value;
-        refresh();
-      });
-      ping();
-      setInterval(() => { if (!stopped && document.visibilityState === 'visible') ping(); }, 45000);
-      setInterval(() => { if (!stopped) refresh(); }, 60000);
-      document.addEventListener('pagehide', () => { stopped = true; });
+      const wrap = document.getElementById('usageBadge');
+      const img = document.getElementById('visitCounterImg');
+      if (!wrap || !img) return;
+      img.onload = () => wrap.classList.remove('hidden');
+      img.onerror = () => wrap.classList.add('hidden');
+      img.src = 'https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=madvith-ipr-hu1006-visits&count_bg=%23191C1E&title_bg=%23191C1E&title_fg=%23E9EAE8&edge_flat=true';
     }
 
     // ================= BOOT =================
