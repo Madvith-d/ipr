@@ -474,7 +474,8 @@
           <div class="mt-3">
             <label class="lbl block mb-1.5">QUESTION TYPES</label>
             <button type="button" id="datesOnlyChip" class="px-3.5 py-2 rounded-lg">DATES ONLY</button>
-            <p class="lbl mt-1.5">Drill year-and-date questions — every option is a date.</p>
+            <button type="button" id="numbersOnlyChip" class="px-3.5 py-2 rounded-lg">NUMBERS</button>
+            <p class="lbl mt-1.5">DATES ONLY: every option is a date. NUMBERS: every option is a number or quantity — terms, periods, percentages, fines — with no dates.</p>
           </div>
           <p class="lbl mt-1.5" id="sessionPoolInfo">POOL: 0 QUESTIONS</p>
         </div>
@@ -1016,7 +1017,7 @@
     let toastTimer = null;
     let currentSession = null;
 
-    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true, datesOnly: false };
+    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true, datesOnly: false, numbersOnly: false };
 
     function loadState() {
       try {
@@ -1674,8 +1675,30 @@
       return opts.length > 0 && opts.every(isDateLikeOption);
     }
 
+    function isNumberLikeOption(text) {
+      const t = String(text).trim().toLowerCase();
+      if (!t || !/\d/.test(t)) return false;
+      if (isDateLikeOption(t)) return false;
+      const stripped = t.replace(/[\d.,\s%]+/g, ' ').trim();
+      if (!stripped) return true;
+      const units = 'year|years|month|months|week|weeks|day|days|hour|hours|minute|minutes|second|seconds|percent|percentage|rupees|rupee|rs|inr|lakh|lakhs|crore|crores|million|billion|thousand|member|members|countries|country|copies|copy|times|time';
+      const unitRe = new RegExp('^(?:' + units + ')$');
+      return stripped.split(/\s+/).every(w => unitRe.test(w));
+    }
+
+    function isNumbersOnlyQuestion(q) {
+      const opts = q[3];
+      return opts.length > 0 && opts.every(isNumberLikeOption);
+    }
+
     function sessionPoolFor(units) {
-      return QUESTION_BANK.filter(q => units.includes(q[1]) && (!sessionDraft.datesOnly || isDatesOnlyQuestion(q)));
+      return QUESTION_BANK.filter(q => {
+        if (!units.includes(q[1])) return false;
+        if (sessionDraft.datesOnly && sessionDraft.numbersOnly) return isDatesOnlyQuestion(q) || isNumbersOnlyQuestion(q);
+        if (sessionDraft.datesOnly) return isDatesOnlyQuestion(q);
+        if (sessionDraft.numbersOnly) return isNumbersOnlyQuestion(q);
+        return true;
+      });
     }
 
     function updateDraftUI() {
@@ -1704,12 +1727,17 @@
         pBtn.className = 'px-3 py-1.5 num text-xs uppercase tracking-wide transition-colors';
       }
 
-      const datesChip = document.getElementById('datesOnlyChip');
-      datesChip.className = sessionDraft.datesOnly
+      document.getElementById('datesOnlyChip').className = sessionDraft.datesOnly
+        ? 'chip chip-on px-3.5 py-2 rounded-lg'
+        : 'chip px-3.5 py-2 rounded-lg';
+      document.getElementById('numbersOnlyChip').className = sessionDraft.numbersOnly
         ? 'chip chip-on px-3.5 py-2 rounded-lg'
         : 'chip px-3.5 py-2 rounded-lg';
       const pool = sessionPoolFor(sessionDraft.units);
-      document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS${sessionDraft.datesOnly ? ' · DATES ONLY' : ''}`;
+      const kindLabel = sessionDraft.datesOnly && sessionDraft.numbersOnly ? ' · DATES + NUMBERS'
+        : sessionDraft.datesOnly ? ' · DATES ONLY'
+        : sessionDraft.numbersOnly ? ' · NUMBERS' : '';
+      document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS${kindLabel}`;
     }
 
     function buildSessionQuestionIds() {
@@ -1739,7 +1767,8 @@
     function defaultSessionName() {
       const unitsLabel = sessionDraft.units.length === 3 ? 'All Units' : sessionDraft.units.map(u => `U${u}`).join('+');
       const scopeLabel = sessionDraft.scope === 'count' ? 'Quick Drill' : sessionDraft.scope === 'range' ? 'Range Drill' : 'Full Run';
-      return `${unitsLabel} ${sessionDraft.datesOnly ? 'Dates ' : ''}${scopeLabel}`;
+      const kind = sessionDraft.datesOnly ? 'Dates ' : sessionDraft.numbersOnly ? 'Numbers ' : '';
+      return `${unitsLabel} ${kind}${scopeLabel}`;
     }
 
     function createSession() {
@@ -1764,6 +1793,7 @@
         name,
         units: [...sessionDraft.units],
         datesOnly: sessionDraft.datesOnly,
+        numbersOnly: sessionDraft.numbersOnly,
         scope: sessionDraft.scope,
         count: sessionDraft.scope === 'count' ? ids.length : null,
         rangeStart: rs,
@@ -1818,7 +1848,7 @@
                   ${isActive ? '<span class="chip px-2 py-0.5 t-alert" style="border-color: var(--sel)">LIVE</span>' : ''}
                 </div>
                 <p class="lbl mt-1">
-                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS${s.datesOnly ? ' · DATES' : ''}
+                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS${s.datesOnly ? ' · DATES' : ''}${s.numbersOnly ? ' · NUMBERS' : ''}
                   ${s.scope === 'count' ? ` (RANDOM ${s.count})` : s.scope === 'range' ? ` (Q${s.rangeStart}–${s.rangeEnd})` : ' (ALL)'}
                 </p>
               </div>
@@ -2164,6 +2194,13 @@
       document.getElementById('datesOnlyChip').addEventListener('click', () => {
         SoundFX.init(); SoundFX.click();
         sessionDraft.datesOnly = !sessionDraft.datesOnly;
+        if (sessionDraft.datesOnly) sessionDraft.numbersOnly = false;
+        updateDraftUI();
+      });
+      document.getElementById('numbersOnlyChip').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.click();
+        sessionDraft.numbersOnly = !sessionDraft.numbersOnly;
+        if (sessionDraft.numbersOnly) sessionDraft.datesOnly = false;
         updateDraftUI();
       });
       document.querySelectorAll('.scope-chip').forEach(chip => {
