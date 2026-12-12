@@ -45,7 +45,11 @@ Amber is the alert/change color only: streaks, answered-in-filter counts, saved 
 
 ## The Board
 
-The signature surface: the 330-question bank as a grid of monospace cells (`.board-cell`) — ink-filled current, green-tinted correct, red-tinted missed, panel-tinted exam-answered, with a 5px amber dot for saved questions. Appears as the desktop sidebar and the mobile "BOARD" modal.
+The signature surface: the 330-question bank as a grid of monospace cells (`.board-cell`) — ink-filled current, green-tinted correct, red-tinted missed, panel-tinted exam-answered, and amber-boxed saved (`.bc-saved`: amber border + tint + corner dot, kept visible on the ink-filled current cell). Appears as the desktop sidebar and the mobile "BOARD" modal.
+
+## Mobile
+
+Bottom bar carries a full-width amber progress strip above 44px-minimum nav buttons, padded by `env(safe-area-inset-bottom)`. Option rows are 48px minimum with 15px text on phones and 28px letter keys. Header icon targets are 40px. The filter rail scrolls horizontally with end padding so the last chip is never clipped.
 
 ## Motion
 
