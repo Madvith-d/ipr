@@ -406,7 +406,7 @@
 
     <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
       <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
-      <span id="usageBadge" class="hidden"><img id="visitCounterImg" alt="Visit counter" title="Total site visits" style="height: 20px; vertical-align: middle; display: inline-block; border-radius: 4px;" /></span>
+      <span id="usageBadge" class="num hidden"><span id="activePart" class="hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ONLINE</span><span id="usageSep" class="hidden"> · </span><span id="visitsPart" class="hidden"><span id="totalVisits">0</span> VISITS</span></span>
       <span>330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
@@ -2348,14 +2348,84 @@
       swipeHintTimer = setTimeout(dismissSwipeHint, 5000);
     }
 
-    // ================= VISIT COUNTER (hits.seeyoufarm, no signup) =================
+    // ================= USAGE BADGE (Firebase: live online + visits) =================
+    // Create a free Firebase project (console.firebase.google.com), enable a
+    // Realtime Database in test mode, and paste your config values here.
+    var FIREBASE_CONFIG = {
+      apiKey: '',
+      databaseURL: '',
+      projectId: ''
+    };
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
     function startUsageTracking() {
-      const wrap = document.getElementById('usageBadge');
-      const img = document.getElementById('visitCounterImg');
-      if (!wrap || !img) return;
-      img.onload = () => wrap.classList.remove('hidden');
-      img.onerror = () => wrap.classList.add('hidden');
-      img.src = 'https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=madvith-ipr-hu1006-visits&count_bg=%23191C1E&title_bg=%23191C1E&title_fg=%23E9EAE8&edge_flat=true';
+      const badge = document.getElementById('usageBadge');
+      if (!badge || badge.dataset.started || !FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.databaseURL) return;
+      badge.dataset.started = '1';
+      loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+        .then(() => loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'))
+        .then(() => {
+          firebase.initializeApp(FIREBASE_CONFIG);
+          const db = firebase.database();
+
+          let lastOnline = NaN, lastVisits = NaN;
+          const show = () => {
+            const showActive = Number.isFinite(lastOnline);
+            const showVisits = Number.isFinite(lastVisits);
+            document.getElementById('activePart').classList.toggle('hidden', !showActive);
+            document.getElementById('visitsPart').classList.toggle('hidden', !showVisits);
+            document.getElementById('usageSep').classList.toggle('hidden', !(showActive && showVisits));
+            if (showActive) document.getElementById('onlineNow').textContent = lastOnline.toLocaleString();
+            if (showVisits) document.getElementById('totalVisits').textContent = lastVisits.toLocaleString();
+            badge.classList.toggle('hidden', !(showActive || showVisits));
+          };
+
+          // live presence: heartbeat entry removed on disconnect
+          let clientId = null;
+          try { clientId = localStorage.getItem('ipr_client_id'); } catch (e) {}
+          if (!clientId) {
+            clientId = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+            try { localStorage.setItem('ipr_client_id', clientId); } catch (e) {}
+          }
+          const myRef = db.ref('presence/' + clientId);
+          const beat = () => myRef.set({ ts: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+          beat();
+          myRef.onDisconnect().remove();
+          setInterval(() => { if (document.visibilityState === 'visible') beat(); }, 45000);
+
+          db.ref('presence').on('value', snap => {
+            const now = Date.now();
+            let online = 0;
+            snap.forEach(child => {
+              const ts = child.val() && child.val().ts;
+              if (ts && now - ts < 5 * 60 * 1000) online++;
+            });
+            lastOnline = online;
+            show();
+          }, () => { lastOnline = NaN; show(); });
+
+          // visits: increment once per session, display live total
+          db.ref('visits/count').on('value', snap => {
+            lastVisits = Number(snap.val()) || 0;
+            show();
+          }, () => { lastVisits = NaN; show(); });
+          try {
+            if (!sessionStorage.getItem('ipr_visit_counted')) {
+              sessionStorage.setItem('ipr_visit_counted', '1');
+              db.ref('visits/count').transaction(c => (c || 0) + 1);
+            }
+          } catch (e) {}
+        })
+        .catch(e => { try { console.warn('[usage-badge] firebase setup failed:', e && e.message); } catch (x) {} });
     }
 
     // ================= BOOT =================
