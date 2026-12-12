@@ -313,6 +313,9 @@
         <span class="lbl">SWIPE THE CARD LEFT / RIGHT ON MOBILE · KEYS 1–4 ANSWER · ←/→ NAVIGATE</span>
         <div class="flex items-center gap-2">
           <button id="viewResultsBtn" class="btn btn-ok px-3 py-1.5 num text-xs">SCORECARD</button>
+          <button id="exportDataBtn" class="btn btn-ghost px-3 py-1.5 num text-xs">EXPORT DATA</button>
+          <button id="importDataBtn" class="btn btn-ghost px-3 py-1.5 num text-xs">IMPORT DATA</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
           <button id="resetProgressBtn" class="btn btn-err px-3 py-1.5 num text-xs">RESET ALL</button>
         </div>
       </div>
@@ -640,6 +643,19 @@
       <div class="flex justify-end gap-2">
         <button id="cancelResetBtn" class="btn btn-ghost px-4 py-2 text-xs">CANCEL</button>
         <button id="confirmResetBtn" class="btn btn-err px-4 py-2 text-xs">YES, RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import confirm modal -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(16,17,20,0.66)">
+    <div class="panel rounded-xl max-w-sm w-full p-6 row-in">
+      <h3 class="text-base font-bold mb-1.5">Import this data?</h3>
+      <p id="importSummary" class="text-xs t-muted mb-1.5 leading-relaxed"></p>
+      <p class="text-xs t-err mb-5 leading-relaxed">This replaces the progress currently saved on this device.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelImportBtn" class="btn btn-ghost px-4 py-2 text-xs">CANCEL</button>
+        <button id="confirmImportBtn" class="btn btn-primary px-4 py-2 text-xs">IMPORT</button>
       </div>
     </div>
   </div>
@@ -1997,6 +2013,102 @@
       showToast('Standalone HTML downloaded');
     }
 
+    // ================= EXPORT / IMPORT =================
+    const EXPORT_MARKER = 'ipr-quiz-hu1006';
+
+    function exportData() {
+      const payload = {
+        app: EXPORT_MARKER,
+        schema: 1,
+        exportedAt: new Date().toISOString(),
+        state: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const d = new Date();
+      a.download = `ipr-progress-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Progress exported — send the file to your other device');
+    }
+
+    function sanitizeImportedState(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const s = raw.app === EXPORT_MARKER && raw.state ? raw.state : (raw.answers ? raw : null);
+      if (!s || typeof s.answers !== 'object') return null;
+      const clean = { ...state };
+      clean.answers = {};
+      Object.keys(s.answers).forEach(k => {
+        const v = Number(s.answers[k]);
+        if (/^\d+$/.test(k) && v >= 0 && v <= 3) clean.answers[k] = v;
+      });
+      clean.bookmarks = Array.isArray(s.bookmarks)
+        ? s.bookmarks.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 330)
+        : [];
+      clean.optionOrderMap = typeof s.optionOrderMap === 'object' && s.optionOrderMap ? s.optionOrderMap : {};
+      clean.sessions = Array.isArray(s.sessions) ? s.sessions.filter(x => x && Array.isArray(x.questionIds)) : [];
+      clean.activeSessionId = typeof s.activeSessionId === 'string' ? s.activeSessionId : null;
+      clean.streak = Number.isInteger(s.streak) ? s.streak : 0;
+      clean.filter = ['all', '1', '2', '3', 'bookmarked', 'missed'].includes(s.filter) ? s.filter : 'all';
+      clean.mode = s.mode === 'exam' ? 'exam' : 'practice';
+      clean.shuffleOptions = s.shuffleOptions !== false;
+      clean.shuffleQuestions = s.shuffleQuestions === true;
+      clean.searchQuery = typeof s.searchQuery === 'string' ? s.searchQuery : '';
+      clean.rangeStart = Number.isInteger(s.rangeStart) ? s.rangeStart : 1;
+      clean.rangeEnd = Number.isInteger(s.rangeEnd) ? s.rangeEnd : 330;
+      clean.currentIndex = Number.isInteger(s.currentIndex) ? s.currentIndex : 0;
+      clean.darkMode = s.darkMode === true;
+      clean.soundEnabled = s.soundEnabled !== false;
+      clean.swipeHintSeen = s.swipeHintSeen === true;
+      return clean;
+    }
+
+    function applyImportedState(clean) {
+      state = clean;
+      currentSession = getActiveSession();
+      saveState();
+      applyTheme();
+      applySoundUI();
+      rebuildFilteredQuestions();
+      updateStatsUI();
+      updateSessionBanner();
+      renderQuestion();
+    }
+
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let parsed = null;
+        try { parsed = JSON.parse(reader.result); } catch (e) { parsed = null; }
+        const clean = sanitizeImportedState(parsed);
+        if (!clean) {
+          SoundFX.wrong();
+          showToast('Not a valid IPR quiz data file');
+          return;
+        }
+        const answered = Object.keys(clean.answers).length;
+        const running = clean.sessions.length;
+        document.getElementById('importSummary').textContent =
+          `${answered} answered questions · ${clean.bookmarks.length} saved · ${running} session${running === 1 ? '' : 's'} · exported ${parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString() : 'unknown date'}`;
+        const confirmBtn = document.getElementById('confirmImportBtn');
+        const old = confirmBtn.cloneNode(true);
+        confirmBtn.parentNode.replaceChild(old, confirmBtn);
+        old.addEventListener('click', () => {
+          applyImportedState(clean);
+          document.getElementById('importModal').classList.add('hidden');
+          SoundFX.pop();
+          showToast(`Data imported — ${answered} answers restored`);
+        });
+        document.getElementById('importModal').classList.remove('hidden');
+      };
+      reader.readAsText(file);
+    }
+
     // ================= EVENTS =================
     function bindEvents() {
       document.getElementById('themeToggle').addEventListener('click', () => {
@@ -2138,7 +2250,7 @@
         }
       }, { passive: true });
 
-      const MODALS = ['gridModal', 'sessionsModal', 'sessionDoneModal', 'shareModal', 'resultsModal', 'confirmModal'];
+      const MODALS = ['gridModal', 'sessionsModal', 'sessionDoneModal', 'shareModal', 'resultsModal', 'confirmModal', 'importModal'];
       MODALS.forEach(id => {
         const modal = document.getElementById(id);
         if (!modal) return;
@@ -2311,6 +2423,21 @@
         renderQuestion();
       });
 
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.click();
+        exportData();
+      });
+      document.getElementById('importDataBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.click();
+        document.getElementById('importFileInput').value = '';
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        handleImportFile(e.target.files && e.target.files[0]);
+      });
+      document.getElementById('cancelImportBtn').addEventListener('click', () => {
+        document.getElementById('importModal').classList.add('hidden');
+      });
       document.getElementById('resetProgressBtn').addEventListener('click', () => {
         document.getElementById('confirmModal').classList.remove('hidden');
       });
