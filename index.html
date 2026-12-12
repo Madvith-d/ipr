@@ -149,6 +149,12 @@
     .dark input[type="checkbox"] { accent-color: #F0A930; }
     input[type="checkbox"] { accent-color: #B45309; }
 
+    @keyframes swipeDrift { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
+    .swipe-finger { animation: swipeDrift 1.7s ease-in-out infinite; }
+    @keyframes swipeChev { 0%, 45%, 100% { opacity: 0.25; } 25% { opacity: 1; } 70% { opacity: 1; } }
+    .swipe-chev-l { animation: swipeChev 1.7s ease-in-out infinite; }
+    .swipe-chev-r { animation: swipeChev 1.7s ease-in-out infinite; animation-delay: 0.85s; }
+
     .nav-safe { padding-bottom: max(0.625rem, env(safe-area-inset-bottom)); }
     .tap-44 { min-height: 44px; }
 
@@ -314,7 +320,7 @@
         </div>
 
         <!-- Question card -->
-        <article id="quizCard" class="panel rounded-xl select-none sm:select-auto">
+        <article id="quizCard" class="panel rounded-xl select-none sm:select-auto relative overflow-hidden">
           <div class="flex items-center justify-between gap-2 px-5 pt-4 pb-3 hair-b">
             <div class="flex items-center gap-2 min-w-0">
               <span id="questionNumberBadge" class="num px-2.5 py-1 text-xs" style="background: var(--ink); color: var(--panel); border-radius: 6px;">#001</span>
@@ -334,6 +340,13 @@
             <h2 id="questionText" class="text-lg sm:text-xl font-bold leading-snug mb-5" style="max-width: 70ch">Loading question…</h2>
             <div id="optionsContainer" class="space-y-2.5"></div>
             <div id="feedbackBanner" class="hidden mt-4 px-3.5 py-2.5 rounded-lg border text-xs font-semibold row-in"></div>
+          </div>
+
+          <div id="swipeHint" class="hidden absolute left-1/2 -translate-x-1/2 bottom-3 z-10 flex items-center gap-2.5 px-3.5 py-2 num text-xs whitespace-nowrap" style="background: var(--ink); color: var(--panel); border-radius: 9999px; pointer-events: none;">
+            <svg class="w-3.5 h-3.5 swipe-chev-l" style="color: var(--alert)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+            <span class="swipe-finger w-2.5 h-2.5 rounded-full inline-block" style="background: var(--alert)"></span>
+            <svg class="w-3.5 h-3.5 swipe-chev-r" style="color: var(--alert)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>SWIPE THE CARD TO CHANGE QUESTIONS</span>
           </div>
 
           <div class="hidden lg:flex px-5 py-3.5 hair-t items-center justify-between gap-3">
@@ -976,7 +989,8 @@
       darkMode: false,
       soundEnabled: true,
       sessions: [],
-      activeSessionId: null
+      activeSessionId: null,
+      swipeHintSeen: false
     };
 
     let filteredQuestions = [];
@@ -2061,7 +2075,10 @@
         const dx = e.changedTouches[0].screenX - touchStartX;
         const dy = e.changedTouches[0].screenY - touchStartY;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          dismissSwipeHint();
           if (dx < 0) goNext(); else goPrev();
+        } else if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+          dismissSwipeHint();
         }
       }, { passive: true });
 
@@ -2258,6 +2275,25 @@
       document.addEventListener('pointerdown', () => SoundFX.init(), { once: true });
     }
 
+    // ================= SWIPE HINT (first visit, touch only) =================
+    let swipeHintTimer = null;
+    function dismissSwipeHint() {
+      const hint = document.getElementById('swipeHint');
+      if (!hint || hint.classList.contains('hidden')) return;
+      hint.classList.add('hidden');
+      clearTimeout(swipeHintTimer);
+      state.swipeHintSeen = true;
+      saveState();
+    }
+
+    function maybeShowSwipeHint() {
+      const hint = document.getElementById('swipeHint');
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!hint || state.swipeHintSeen || !coarse) return;
+      hint.classList.remove('hidden');
+      swipeHintTimer = setTimeout(dismissSwipeHint, 5000);
+    }
+
     // ================= BOOT =================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
@@ -2272,6 +2308,7 @@
         updateSessionBanner();
       }
       renderQuestion();
+      maybeShowSwipeHint();
     });
   </script>
 </body>
