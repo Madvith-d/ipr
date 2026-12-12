@@ -406,7 +406,7 @@
 
     <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
       <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
-      <span id="usageBadge" class="num hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ACTIVE · <span id="totalVisits">0</span> VISITS</span>
+      <span id="usageBadge" class="num hidden"><span id="activePart" class="hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ACTIVE</span><span id="usageSep" class="hidden"> · </span><span id="visitsPart" class="hidden"><span id="totalVisits">0</span> VISITS</span></span>
       <span>330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
@@ -2358,33 +2358,45 @@
 
     function startUsageTracking() {
       const badge = document.getElementById('usageBadge');
-      if (!badge) return;
+      if (!badge || badge.dataset.started) return;
+      badge.dataset.started = '1';
       let stopped = false;
       const ping = () => caFetch(`${USAGE.ns}/ping/${USAGE.key}?trackOnly=true`).catch(() => {});
       const countVisit = () => {
         try {
           if (sessionStorage.getItem('ipr_visit_counted')) return Promise.resolve();
           sessionStorage.setItem('ipr_visit_counted', '1');
-          return caFetch(`${USAGE.ns}/visit/${USAGE.key}`).catch(() => {});
+          return caFetch(`${USAGE.ns}/visit/${USAGE.key}`).catch(() => null);
         } catch (e) { return Promise.resolve(); }
       };
+      let lastVisitValue = null;
+      const warn = (what, e) => { try { console.warn('[usage-badge] ' + what + ' failed:', e && e.message); } catch (x) {} };
       const refresh = async () => {
+        let visits = null, active = null;
         try {
-          const [total, online] = await Promise.all([
-            caFetch(`${USAGE.ns}/visit/${USAGE.key}?readOnly=true`),
-            caFetch(`${USAGE.ns}/ping/${USAGE.key}?timeline=15m&unique=true&readOnly=true`)
-          ]);
-          document.getElementById('totalVisits').textContent = Number(total.value).toLocaleString();
-          document.getElementById('onlineNow').textContent = Number(online.value).toLocaleString();
-          badge.classList.remove('hidden');
-        } catch (e) { /* offline or blocked: badge stays hidden */ }
+          visits = (await caFetch(`${USAGE.ns}/visit/${USAGE.key}?readOnly=true`)).value;
+        } catch (e) { warn('visits', e); }
+        if (visits === null) visits = lastVisitValue;
+        try {
+          active = (await caFetch(`${USAGE.ns}/ping/${USAGE.key}?timeline=15m&unique=true&readOnly=true`)).value;
+        } catch (e) { warn('active', e); }
+        const showVisits = visits !== null && !isNaN(Number(visits));
+        const showActive = active !== null && !isNaN(Number(active));
+        document.getElementById('visitsPart').classList.toggle('hidden', !showVisits);
+        document.getElementById('activePart').classList.toggle('hidden', !showActive);
+        document.getElementById('usageSep').classList.toggle('hidden', !(showVisits && showActive));
+        if (showVisits) document.getElementById('totalVisits').textContent = Number(visits).toLocaleString();
+        if (showActive) document.getElementById('onlineNow').textContent = Number(active).toLocaleString();
+        badge.classList.toggle('hidden', !(showVisits || showActive));
       };
-      countVisit();
+      countVisit().then(d => {
+        if (d && d.value !== undefined) lastVisitValue = d.value;
+        refresh();
+      });
       ping();
       setInterval(() => { if (!stopped && document.visibilityState === 'visible') ping(); }, 45000);
       setInterval(() => { if (!stopped) refresh(); }, 60000);
       document.addEventListener('pagehide', () => { stopped = true; });
-      refresh();
     }
 
     // ================= BOOT =================
