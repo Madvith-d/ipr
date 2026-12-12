@@ -155,6 +155,18 @@
     .swipe-chev-l { animation: swipeChev 1.7s ease-in-out infinite; }
     .swipe-chev-r { animation: swipeChev 1.7s ease-in-out infinite; animation-delay: 0.85s; }
 
+    /* ---------- Card deck ---------- */
+    .stack-layer { position: absolute; left: 0; right: 0; top: 10px; bottom: -10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    .stack-2 { top: 20px; bottom: -20px; background: var(--panel-2); border-color: var(--hair); }
+    .stack-empty .stack-layer { display: none; }
+    .card-ghost { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+    @keyframes flyOutLeft { to { transform: translateX(-118%) rotate(-4deg); opacity: 0; } }
+    @keyframes flyOutRight { to { transform: translateX(118%) rotate(4deg); opacity: 0; } }
+    .fly-left { animation: flyOutLeft 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .fly-right { animation: flyOutRight 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes cardForward { 0% { transform: translateY(16px) scale(0.985); opacity: 0.55; } 100% { transform: none; opacity: 1; } }
+    .card-in { animation: cardForward 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
     .nav-safe { padding-bottom: max(0.625rem, env(safe-area-inset-bottom)); }
     .tap-44 { min-height: 44px; }
 
@@ -319,8 +331,11 @@
           </div>
         </div>
 
-        <!-- Question card -->
-        <article id="quizCard" class="panel rounded-xl select-none sm:select-auto relative overflow-hidden">
+        <!-- Question card stack -->
+        <div id="cardStack" class="relative mb-4">
+        <div class="stack-layer stack-1" aria-hidden="true"></div>
+        <div class="stack-layer stack-2" aria-hidden="true"></div>
+        <article id="quizCard" class="panel rounded-xl select-none sm:select-auto relative overflow-hidden z-10">
           <div class="flex items-center justify-between gap-2 px-5 pt-4 pb-3 hair-b">
             <div class="flex items-center gap-2 min-w-0">
               <span id="questionNumberBadge" class="num px-2.5 py-1 text-xs" style="background: var(--ink); color: var(--panel); border-radius: 6px;">#001</span>
@@ -360,6 +375,7 @@
             </button>
           </div>
         </article>
+        </div>
 
         <!-- Empty state -->
         <div id="emptyState" class="hidden panel rounded-xl p-8 text-center row-in">
@@ -1071,6 +1087,31 @@
       streak() {
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i * 0.06, 0.16, 'triangle', 0.12));
       },
+      swipe(dir = 'next') {
+        if (!state.soundEnabled || !this.ctx) return;
+        const ctx = this.ctx;
+        const dur = 0.22;
+        const t0 = ctx.currentTime;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 1.5);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = dir === 'prev' ? 0.82 : 1.05;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 0.8;
+        bp.frequency.setValueAtTime(dir === 'prev' ? 1300 : 1800, t0);
+        bp.frequency.exponentialRampToValueAtTime(dir === 'prev' ? 260 : 340, t0 + dur);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start(t0); src.stop(t0 + dur + 0.02);
+      },
       finish() {
         const seq = [392, 523.25, 659.25, 783.99, 1046.5];
         seq.forEach((f, i) => this.tone(f, i * 0.11, 0.3, 'sine', 0.13));
@@ -1312,6 +1353,7 @@
 
       if (list.length === 0) {
         quizCard.classList.add('hidden');
+        document.getElementById('cardStack').classList.add('stack-empty');
         emptyState.classList.remove('hidden');
         document.getElementById('progressLabel').textContent = 'Q 0 / 0';
         document.getElementById('progressBarFill').style.width = '0%';
@@ -1322,6 +1364,7 @@
       }
 
       quizCard.classList.remove('hidden');
+      document.getElementById('cardStack').classList.remove('stack-empty');
       emptyState.classList.add('hidden');
 
       const idx = Math.min(currentIndex(), list.length - 1);
@@ -1343,9 +1386,9 @@
       document.getElementById('questionNumberBadge').textContent = `#${String(id).padStart(3, '0')}`;
       document.getElementById('unitBadge').textContent = `Unit ${unit}`;
 
-      quizCard.classList.remove('row-in');
+      quizCard.classList.remove('card-in');
       void quizCard.offsetWidth;
-      quizCard.classList.add('row-in');
+      quizCard.classList.add('card-in');
 
       document.getElementById('questionText').textContent = text;
 
@@ -1518,9 +1561,7 @@
             pill.appendChild(dot);
           }
           pill.addEventListener('click', () => {
-            setIndex(idx);
-            saveState();
-            renderQuestion();
+            flyToCard(idx > currentIndex() ? 'next' : 'prev', idx);
             document.getElementById('gridModal').classList.add('hidden');
           });
           grid.appendChild(pill);
@@ -2053,12 +2094,8 @@
         renderQuestion();
       });
 
-      const goPrev = () => {
-        if (currentIndex() > 0) { setIndex(currentIndex() - 1); saveState(); renderQuestion(); }
-      };
-      const goNext = () => {
-        if (currentIndex() < currentList().length - 1) { setIndex(currentIndex() + 1); saveState(); renderQuestion(); }
-      };
+      const goPrev = () => flyToCard('prev');
+      const goNext = () => flyToCard('next');
 
       document.getElementById('prevBtnDesktop').addEventListener('click', goPrev);
       document.getElementById('nextBtnDesktop').addEventListener('click', goNext);
@@ -2273,6 +2310,29 @@
       });
 
       document.addEventListener('pointerdown', () => SoundFX.init(), { once: true });
+    }
+
+    // ================= CARD DECK TRANSITION =================
+    function flyToCard(dir, targetIdx) {
+      const list = currentList();
+      let target = targetIdx !== undefined ? targetIdx : (dir === 'next' ? currentIndex() + 1 : currentIndex() - 1);
+      if (target < 0 || target >= list.length) return;
+      SoundFX.init(); SoundFX.swipe(dir);
+      const stack = document.getElementById('cardStack');
+      const card = document.getElementById('quizCard');
+      if (stack && card && !card.classList.contains('hidden')) {
+        const ghosts = stack.querySelectorAll('.card-ghost');
+        if (ghosts.length > 2) ghosts[0].remove();
+        const ghost = card.cloneNode(true);
+        ghost.removeAttribute('id');
+        ghost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        ghost.classList.add('card-ghost', dir === 'next' ? 'fly-left' : 'fly-right');
+        stack.appendChild(ghost);
+        setTimeout(() => ghost.remove(), 420);
+      }
+      setIndex(target);
+      saveState();
+      renderQuestion();
     }
 
     // ================= SWIPE HINT (first visit, touch only) =================

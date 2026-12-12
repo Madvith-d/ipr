@@ -53,7 +53,7 @@ Bottom bar carries a full-width amber progress strip above 44px-minimum nav butt
 
 ## Motion
 
-One authored moment: the change-hold. An answered option row or a re-entered live session flashes amber for 900ms (exponential ease-out) and settles into its state — the gate-board "row changes and stays lit." Question and modal entrances are 260ms 7px rise-fades, options staggered 40ms. `prefers-reduced-motion` disables all of it.
+Two authored moments. First, the change-hold: an answered option row or a re-entered live session flashes amber for 900ms (exponential ease-out) and settles into its state — the gate-board "row changes and stays lit." Second, the card deck: the question card sits on two offset panel layers; on next/prev/swipe/board-jump a ghost of the current card flies out (320ms, 118% horizontal travel with a 4° tilt, left for next, right for prev) while the real card comes forward from the stack (260ms rise-and-scale from 16px below). A dedicated bandpass-filtered noise whoosh (`SoundFX.swipe`) plays per transition, pitched down for prev. Modal entrances are 260ms rise-fades, options staggered 40ms. `prefers-reduced-motion` disables all of it.
 
 ## Icons
 
