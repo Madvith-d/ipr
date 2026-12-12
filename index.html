@@ -1688,23 +1688,24 @@
 
     function isDatesOnlyQuestion(q) {
       const opts = q[3];
-      return opts.length > 0 && opts.every(isDateLikeOption);
+      return opts.length > 0 && opts.filter(isDateLikeOption).length >= Math.max(3, opts.length - 1);
     }
 
     function isNumberLikeOption(text) {
       const t = String(text).trim().toLowerCase();
       if (!t || !/\d/.test(t)) return false;
       if (isDateLikeOption(t)) return false;
-      const stripped = t.replace(/[\d.,\s%]+/g, ' ').trim();
-      if (!stripped) return true;
+      const words = t.split(/[\d.,()%'\s]+/).filter(Boolean);
+      if (words.length === 0) return true;
       const units = 'year|years|month|months|week|weeks|day|days|hour|hours|minute|minutes|second|seconds|percent|percentage|rupees|rupee|rs|inr|lakh|lakhs|crore|crores|million|billion|thousand|member|members|countries|country|copies|copy|times|time';
-      const unitRe = new RegExp('^(?:' + units + ')$');
-      return stripped.split(/\s+/).every(w => unitRe.test(w));
+      const fillers = 'up|to|the|of|and|plus|after|from|date|publication|author|authors|life|death|renewable|non|then|expires|expire|expires|section|rule|article|clause|schedule|term|period|within|maximum|minimum|least|most|more|less|than|above|below|none';
+      const wordRe = new RegExp('^(?:' + units + '|' + fillers + ')$');
+      return words.every(w => wordRe.test(w));
     }
 
     function isNumbersOnlyQuestion(q) {
       const opts = q[3];
-      return opts.length > 0 && opts.every(isNumberLikeOption);
+      return opts.length > 0 && opts.filter(isNumberLikeOption).length >= Math.max(3, opts.length - 1);
     }
 
     function sessionPoolFor(units) {
