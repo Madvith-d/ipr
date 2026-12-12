@@ -406,6 +406,7 @@
 
     <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
       <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
+      <span id="usageBadge" class="num hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ACTIVE · <span id="totalVisits">0</span> VISITS</span>
       <span>330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
@@ -2347,6 +2348,45 @@
       swipeHintTimer = setTimeout(dismissSwipeHint, 5000);
     }
 
+    // ================= USAGE COUNTER (CounterAPI, optional) =================
+    const USAGE = { ns: 'madvith-ipr-quiz', key: 'hu1006-1' };
+    async function caFetch(path) {
+      const res = await fetch('https://counterapi.com/api/' + path);
+      if (!res.ok) throw new Error('counter api ' + res.status);
+      return res.json();
+    }
+
+    function startUsageTracking() {
+      const badge = document.getElementById('usageBadge');
+      if (!badge) return;
+      let stopped = false;
+      const ping = () => caFetch(`${USAGE.ns}/ping/${USAGE.key}?trackOnly=true`).catch(() => {});
+      const countVisit = () => {
+        try {
+          if (sessionStorage.getItem('ipr_visit_counted')) return Promise.resolve();
+          sessionStorage.setItem('ipr_visit_counted', '1');
+          return caFetch(`${USAGE.ns}/visit/${USAGE.key}`).catch(() => {});
+        } catch (e) { return Promise.resolve(); }
+      };
+      const refresh = async () => {
+        try {
+          const [total, online] = await Promise.all([
+            caFetch(`${USAGE.ns}/visit/${USAGE.key}?readOnly=true`),
+            caFetch(`${USAGE.ns}/ping/${USAGE.key}?timeline=15m&unique=true&readOnly=true`)
+          ]);
+          document.getElementById('totalVisits').textContent = Number(total.value).toLocaleString();
+          document.getElementById('onlineNow').textContent = Number(online.value).toLocaleString();
+          badge.classList.remove('hidden');
+        } catch (e) { /* offline or blocked: badge stays hidden */ }
+      };
+      countVisit();
+      ping();
+      setInterval(() => { if (!stopped && document.visibilityState === 'visible') ping(); }, 45000);
+      setInterval(() => { if (!stopped) refresh(); }, 60000);
+      document.addEventListener('pagehide', () => { stopped = true; });
+      refresh();
+    }
+
     // ================= BOOT =================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
@@ -2362,6 +2402,7 @@
       }
       renderQuestion();
       maybeShowSwipeHint();
+      startUsageTracking();
     });
   </script>
 </body>
