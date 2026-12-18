@@ -4,7 +4,7 @@
 
 ## World
 
-A departure-board world for the IPR question bank: flat ink-on-paper panels separated by hairline rules, every number and label set in tabular monospace, and one alert amber reserved for change and attention. State changes happen in place and stay lit. No gradients, no glass, no shadows-as-decoration, no celebration theater.
+A departure-board world for the SCR question bank: flat ink-on-paper panels separated by hairline rules, every number and label set in tabular monospace, and one alert amber reserved for change and attention. State changes happen in place and stay lit. No gradients, no glass, no shadows-as-decoration, no celebration theater.
 
 ## Platform
 
@@ -45,7 +45,7 @@ Amber is the alert/change color only: streaks, answered-in-filter counts, saved 
 
 ## The Board
 
-The signature surface: the 330-question bank as a grid of monospace cells (`.board-cell`) — ink-filled current, green-tinted correct, red-tinted missed, panel-tinted exam-answered, and amber-boxed saved (`.bc-saved`: amber border + tint + corner dot, kept visible on the ink-filled current cell). Appears as the desktop sidebar and the mobile "BOARD" modal.
+The signature surface: the 242-question bank as a grid of monospace cells (`.board-cell`) — ink-filled current, green-tinted correct, red-tinted missed, panel-tinted exam-answered, and amber-boxed saved (`.bc-saved`: amber border + tint + corner dot, kept visible on the ink-filled current cell). Appears as the desktop sidebar and the mobile "BOARD" modal.
 
 ## Mobile
 
