@@ -212,12 +212,12 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="num w-10 h-10 flex flex-col items-center justify-center shrink-0" style="background: var(--ink); color: var(--panel); border-radius: 8px;">
-          <span class="text-sm font-bold leading-none">330</span>
+          <span id="subjectCount" class="text-sm font-bold leading-none">330</span>
           <span class="lbl" style="color: var(--alert)">MCQ</span>
         </div>
         <div class="min-w-0 hidden sm:block">
-          <h1 class="text-sm font-bold tracking-tight truncate" style="color: var(--ink)">IPR Question Bank</h1>
-          <p class="lbl truncate">HU1006-1 · UNITS 1–3</p>
+          <h1 id="headerTitle" class="text-sm font-bold tracking-tight truncate" style="color: var(--ink)">IPR Question Bank</h1>
+          <p id="headerSubtitle" class="lbl truncate">HU1006-1 · UNITS 1–3</p>
         </div>
       </div>
 
@@ -229,6 +229,11 @@
           <svg class="w-3.5 h-3.5 t-err" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
           <span id="statWrong">0</span>
           <span id="streakBadge" class="hidden num text-xs t-alert">STREAK 0</span>
+        </button>
+
+        <button id="switchSubjectBtn" class="btn btn-ghost px-2.5 py-1.5 num text-xs" title="Switch subject">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h11m0 0l-3-3m3 3l-3 3M16 17H5m0 0l3 3m-3-3l3-3"/></svg>
+          <span class="hidden sm:inline">SWITCH</span>
         </button>
 
         <button id="openSessionsBtn" class="btn btn-ghost px-2.5 py-1.5 num text-xs" title="Practice sessions">
@@ -258,14 +263,7 @@
 
     <!-- Filters -->
     <div id="studyFiltersRow" class="flex items-center gap-2 mb-3">
-      <div id="unitTabs" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 pr-2">
-        <button data-filter="all" class="filter-btn chip shrink-0 px-3 py-1.5">ALL 330</button>
-        <button data-filter="1" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 1 · 100</button>
-        <button data-filter="2" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 2 · 130</button>
-        <button data-filter="3" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT 3 · 100</button>
-        <button data-filter="bookmarked" class="filter-btn chip shrink-0 px-3 py-1.5">SAVED <span id="savedCountBadge" class="num">0</span></button>
-        <button data-filter="missed" class="filter-btn chip shrink-0 px-3 py-1.5">MISSED <span id="missedCountBadge" class="num">0</span></button>
-      </div>
+      <div id="unitTabs" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 pr-2"></div>
       <button id="toggleToolsBtn" class="btn btn-ghost shrink-0 px-2.5 py-1.5 num text-xs">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.2-4.2"/></svg>
         <span class="hidden sm:inline">TOOLS</span>
@@ -283,7 +281,7 @@
           </div>
         </div>
         <div>
-          <label class="lbl block mb-1.5" for="rangeStart">CUSTOM RANGE (1–330)</label>
+          <label id="rangeLabel" class="lbl block mb-1.5" for="rangeStart">CUSTOM RANGE (1–330)</label>
           <div class="flex items-center gap-2">
             <input type="number" id="rangeStart" min="1" max="330" placeholder="1" class="field w-20 px-2.5 py-2 text-center num" />
             <span class="lbl">TO</span>
@@ -386,7 +384,7 @@
         <div id="emptyState" class="hidden panel rounded-xl p-8 text-center row-in">
           <p class="num text-2xl mb-2 t-muted">— 0 —</p>
           <p class="text-base font-bold mb-1">No matching questions</p>
-          <p class="text-sm t-muted mb-5">Reset the filters to return to the full 330-question bank.</p>
+          <p id="emptyStateText" class="text-sm t-muted mb-5">Reset the filters to return to the full 330-question bank.</p>
           <button id="resetFiltersBtn" class="btn btn-primary px-5 py-2.5 text-sm">RESET FILTERS</button>
         </div>
       </div>
@@ -408,9 +406,9 @@
     </div>
 
     <footer class="mt-8 pt-3 hair-t flex flex-col sm:flex-row items-center justify-between gap-2 lbl">
-      <span>HU1006-1 · INTRODUCTION TO INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
+      <span id="footerLeft">HU1006-1 · INTELLECTUAL PROPERTY RIGHTS · UNITS 1, 2 &amp; 3</span>
       <span id="usageBadge" class="num hidden"><span id="activePart" class="hidden"><span class="w-1.5 h-1.5 rounded-full inline-block mr-1" style="background: var(--ok)"></span><span id="onlineNow">0</span> ONLINE</span><span id="usageSep" class="hidden"> · </span><span id="visitsPart" class="hidden"><span id="totalVisits">0</span> VISITS</span></span>
-      <span>330 QUESTIONS · OFFLINE-READY</span>
+      <span id="footerRight">330 QUESTIONS · OFFLINE-READY</span>
     </footer>
   </main>
 
@@ -553,7 +551,7 @@
       <div class="px-5 py-4 hair-b flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold">SHARE THE QUIZ</h3>
-          <p class="lbl">HU1006-1 IPR · 330 MCQs</p>
+          <p id="shareSub" class="lbl">HU1006-1 IPR · 330 MCQs</p>
         </div>
         <button id="closeShareModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
@@ -596,7 +594,7 @@
       <div class="px-5 py-4 hair-b flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold">PERFORMANCE SCORECARD</h2>
-          <p class="lbl">HU1006-1 IPR QUIZ</p>
+          <p id="scoreSub" class="lbl">HU1006-1 IPR QUIZ</p>
         </div>
         <button id="closeModalBtn" class="btn btn-ghost w-8 h-8 num">✕</button>
       </div>
@@ -657,6 +655,31 @@
         <button id="cancelImportBtn" class="btn btn-ghost px-4 py-2 text-xs">CANCEL</button>
         <button id="confirmImportBtn" class="btn btn-primary px-4 py-2 text-xs">IMPORT</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Subject chooser -->
+  <div id="subjectGate" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" style="background: rgba(16,17,20,0.85)">
+    <div class="panel rounded-xl max-w-md w-full p-6 row-in">
+      <h2 class="text-lg font-bold mb-1">Choose a subject</h2>
+      <p class="lbl mb-5">PICK A QUESTION BANK — YOU CAN SWITCH ANYTIME FROM THE HEADER</p>
+      <div class="space-y-2.5" id="subjectCards">
+        <button data-subject="ipr" class="w-full text-left rounded-lg p-4" style="background: var(--panel-2); border: 1px solid var(--line)">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-sm font-bold">IPR — Intellectual Property Rights</span>
+            <span class="chip px-2 py-0.5 shrink-0">HU1006-1</span>
+          </div>
+          <p class="lbl">330 QUESTIONS · UNITS 1–3 · TRIPS, PATENTS, TRADEMARKS &amp; IT LAW</p>
+        </button>
+        <button data-subject="scr" class="w-full text-left rounded-lg p-4" style="background: var(--panel-2); border: 1px solid var(--line)">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-sm font-bold">Social Connect and Responsibility</span>
+            <span class="chip px-2 py-0.5 shrink-0">SCR</span>
+          </div>
+          <p class="lbl">242 QUESTIONS · UNITS 1–3 · VILLAGES, PANCHAYATS, SCHEMES &amp; CSR</p>
+        </button>
+      </div>
+      <button id="gateCloseBtn" class="hidden btn btn-quiet w-full py-2 mt-4 num text-xs">CANCEL</button>
     </div>
   </div>
 
@@ -1005,29 +1028,292 @@
       [330, 3, "Which of the following is a preventive measure against cybercrimes?", ["Regularly updating software and systems", "Using outdated software", "Sharing passwords with others", "Ignoring security alerts"], 0]
     ];
 
+    // ================= SOCIAL CONNECT AND RESPONSIBILITY BANK =================
+    // Units 1-3, 242 questions, transcribed from the course MCQ PDFs.
+    const SCR_BANK = [
+    // ---- SOCIAL CONNECT AND RESPONSIBILITY: UNIT 1 (1-114) ----
+    [1, 1, "Which of the following is not a feature of a village?", ["Less population", "Less diversity", "Impersonal relationship", "Predominance of primary sector and allied activities"], 2],
+    [2, 1, "Which among the following is not a form of diversity in India?", ["Geographical diversity", "Linguistic diversity", "Religious diversity", "None of the above"], 3],
+    [3, 1, "Caste is not a/an ...", ["Endogamous system", "Hereditary system", "Hierarchical system", "Exogamous system"], 3],
+    [4, 1, "Marriage of one man with several sisters is called ...", ["Monogamous marriage", "Sororal polygyny", "Non-Sororal polygyny", "Levirate"], 1],
+    [5, 1, "The Hindu Marriage Act was enacted in the year ...", ["1945", "1955", "1965", "1975"], 1],
+    [6, 1, "'History of Human Marriage' is written by ...", ["Malinowski", "Westermarck", "A.R. Desai", "S.C. Dube"], 1],
+    [7, 1, "More women and less men may lead to ...", ["Polygamy", "Polygyny", "Polyandry", "None of the above"], 1],
+    [8, 1, "Which among the following is not an endogamous group?", ["Caste", "Varna", "Gotra", "Religion"], 2],
+    [9, 1, "Kinship relations established through blood is called ...", ["Affinal", "Conjugal", "Consanguineous", "None of the above"], 2],
+    [10, 1, "Marriage of high caste man with a low caste woman is called ...", ["Hypogamy", "Hypergamy", "Monogamy", "Endogamy"], 0],
+    [11, 1, "When a man marries the sister of his deceased wife is called ...", ["Exogamy", "Endogamy", "Sororate", "Levirate"], 2],
+    [12, 1, "Which of the following factors may bring changes in marriage system?", ["Traditional values", "Customs", "Folkways", "Modern education"], 3],
+    [13, 1, "Private property in land introduced in India during ...", ["Ancient period", "Medieval period", "British period", "After Independence"], 2],
+    [14, 1, "Fragmentation of land may not lead to ...", ["Less yielding", "Poverty", "Higher production", "Growth of indebtedness"], 2],
+    [15, 1, "The example of non-cultivating owners of land is ...", ["Absentee landlord", "Farmers", "Peasants", "None of the above"], 0],
+    [16, 1, "The full form of OBC is ...", ["Other Backward Class", "Other Backward Caste", "Over Backward Class", "Over Backward Caste"], 0],
+    [17, 1, "Common territory is a feature of ...", ["SC", "ST", "OBC", "All of the above"], 1],
+    [18, 1, "Geographical isolation is a problem for ...", ["Caste", "Class", "Tribe", "Religion"], 2],
+    [19, 1, "Which of the following statement is NOT correct about Pradhan Mantri Kaushal Vikas Yojana?", ["It was launched in March 2015.", "It will be implemented by the ministry of skill development and entrepreneurship.", "It will provide training to 300 million youths.", "It will focus on the class X and class XII students."], 2],
+    [20, 1, "Launching of Sansad Adarsh Gram Yojana is related to the ...", ["Vallabh Bhai Patel", "Deen Dayal Upadhyay", "Mahatma Gandhi", "Jai Prakash Narayan"], 3],
+    [21, 1, "Jawahar Gram Samriddhi Yojana was launched in ...", ["1999", "2001", "1996", "1995"], 1],
+    [22, 1, "'TRYSEM' a Programme made for the ...", ["Employment to Rural youths", "Employment to Urban youths", "Development of nutrition intake in the food of poor of the country.", "Providing road connectivity to the villages"], 0],
+    [23, 1, "When National Horticulture Mission was launched?", ["2001", "2010", "2005", "2007"], 2],
+    [24, 1, "A scientific distinction between rural and urban community can be made on the basis of ...", ["density of population", "area covered", "occupation followed by people.", "None of these"], 0],
+    [25, 1, "Industrialization weakens the ...", ["Role of religion in social life", "Father's authority in the family", "Caste system", "All of these"], 3],
+    [26, 1, "Unlike village community, urban society lacks in ...", ["Secondary social control", "Social tolerance", "Self-sufficiency", "None of these"], 2],
+    [27, 1, "... is a self-contained unit where members share a sense of belonging and a common territorial base.", ["Society", "Community", "Association", "None of these"], 1],
+    [28, 1, "... is the term used to refer the relationship between human beings and their physical environment.", ["Human physiology", "Human ecology", "Human environment", "None of these"], 1],
+    [29, 1, "The change in village community may be seen in ...", ["Caste system", "Jajmani system", "Family system", "All of these"], 3],
+    [30, 1, "Why did villages in India tend to have more autonomy than villages in surrounding countries?", ["Villages in India were recognized as independent social units, each with their own council of leaders", "Each village in India had its own army, which meant that villages had more political autonomy", "Villages in India had higher income which meant that villages had more economic autonomy", "None of these"], 0],
+    [31, 1, "Why are the villages in India witnessing a change in their overall economic activities?", ["Bigger families and less sources of income", "Small agricultural lands with less productivity", "After getting educated, the younger generation does not want to stay in the villages", "All of these"], 3],
+    [32, 1, "In India, which of the following year the Department of Ministry for Women and Child development was formed?", ["1983", "1985", "1987", "1991"], 1],
+    [33, 1, "Which of the following factors responsible for contributing in social change?", ["Cultural pluralism", "Outstanding leadership", "Technological development", "All of these"], 3],
+    [34, 1, "There were several evil social practices like sati, child marriage, ban on widow remarriage, practice of polygamy, etc. which was a matter of debate during ...", ["17th Century", "18th Century", "19th Century", "20th Century"], 2],
+    [35, 1, "Schedule V and VI of the Indian constitution are related to ...", ["Decide state boundaries between the states", "Decide the powers and responsibilities of Panchayati Raj", "Protection of rights of tribals", "Protection of minorities in the country"], 2],
+    [36, 1, "Which one of the following is not the basis of community?", ["Common locality", "Community sentiment", "Common political ideology", "Common way of life"], 2],
+    [37, 1, "Which among the following is the distinctive characteristic of human society?", ["Capacity to propagate offspring's", "Aggressive behaviour", "Culture", "Self or We feeling"], 2],
+    [38, 1, "... is a socially defined position in a group or society.", ["Role", "Interaction", "Status", "Deviance"], 2],
+    [39, 1, "Farming is the chief occupation of the people belonging to ...", ["The pastoral classes", "The agricultural classes", "The commercial classes", "None of the above"], 1],
+    [40, 1, "In an agrarian society, who are living by tilling the lands of others on a crop sharing basis?", ["Cultivators", "Share croppers", "Overseers", "Seasonal peasants"], 1],
+    [41, 1, "Patriarchal society means ...", ["a society dominated by men", "a society dominated by women", "a society where there is equality between men and women", "None of these"], 0],
+    [42, 1, "The Equal Remuneration Act, of ______ provides that equal wages should be paid to equal work.", ["1977", "1976", "1986", "2021"], 1],
+    [43, 1, "The National Average of child sex ratio (number of girl children per thousand boys) in the country as per Census 2011 was ...", ["961", "944", "914", "1020"], 2],
+    [44, 1, "... are those laws that deal with family-related matters such as marriage, divorce, adoption, inheritance, etc.", ["Family Laws", "Law of Inheritance", "Religious Laws", "State Laws"], 0],
+    [45, 1, "Deforestation may reduce the chances of ...", ["Rainfall", "Soil Erosion", "Landslides", "All of these"], 0],
+    [46, 1, "What is the main significance of sustainable development?", ["to preserve the natural resources for the needs of the future generation", "to exploit the available resource for rapid improvement", "to increase the cost of available natural resources", "to increase the reservoirs of natural resources"], 0],
+    [47, 1, "Which of the following is not a natural resource?", ["Water", "Electricity", "Air", "Soil"], 1],
+    [48, 1, "Which sector is the backbone of Indian economy?", ["Agriculture sector", "Industrial sector", "Financial Sector", "Tourism Sector"], 0],
+    [49, 1, "Which among the following does not belong to welfare schemes for the farmers?", ["Kisan Credit Card Scheme", "SHG Bank Linkage Programme", "National Agricultural Insurance Scheme", "Employee Referral Scheme"], 3],
+    [50, 1, "When was On Farm Water Management Scheme launched?", ["July 2000", "March 2002", "March 2004", "January 2004"], 2],
+    [51, 1, "Which of the following is the major source of fresh water which is available in India?", ["Ocean Water", "River Water", "Pond Water", "Ground Water"], 3],
+    [52, 1, "The rank of India in terms of water availability per person in the world is ...", ["130", "131", "132", "133"], 2],
+    [53, 1, "Ground water is accessed by ...", ["Drilling/Digging Wells", "Drip Irrigation", "Bamboo Irrigation", "None of these"], 0],
+    [54, 1, "Which is not a source of Fresh Water?", ["Glaciers and ice sheets", "Oceans", "Rivers", "Surface run-off water"], 1],
+    [55, 1, "Which of the following is/are not causes of water scarcity?", ["Growing Population", "Growing water intensive crops", "Expansion of irrigation facilities", "Water harvesting techniques"], 3],
+    [56, 1, "The Ministry of Water Resources estimates total water demand rising to in 2025 is ...", ["1093 BCM", "3003 BCM", "4053 BCM", "5083 BCM"], 0],
+    [57, 1, "Which Policy stipulates water allocation priorities?", ["Jal Kranti Abhiyan", "National mission for Ganga clean", "National water policy", "Jal Shakti mission"], 2],
+    [58, 1, "The Water (Prevention and Control of Pollution) Act was enacted in the year ...", ["1979", "1974", "2004", "1994"], 1],
+    [59, 1, "The rapid reduction in groundwater table in several regions in India is primarily the result of ...", ["Climate change", "Over exploitation of the ground water for irrigation", "Ground water use for domestic purposes", "Lack of artificial recharge of ground water"], 1],
+    [60, 1, "What is 'virtual water'?", ["Wastewater generated from domestic activities", "The volume of water used in the production of goods and services", "Water used for irrigation", "None of these"], 1],
+    [61, 1, "A major portion of the rural population consists of ... income groups.", ["Low", "Medium", "High", "None of these"], 0],
+    [62, 1, "Many companies are now turning their attention to ... markets", ["Urban", "Rural", "Global", "None of these"], 1],
+    [63, 1, "For rural marketing ... pricing is more suitable.", ["Penetration", "Skimming", "Going", "None of these"], 0],
+    [64, 1, "Marketing research is a part of ... stage of rural marketing strategy.", ["Execution", "Planning", "Feedback", "Implementation"], 1],
+    [65, 1, "White revolution relates to ...", ["Agriculture", "Dairy (Milk) farming", "Aquaculture", "Mineral resources"], 1],
+    [66, 1, "Green Revolution relates to ...", ["Agriculture", "Dairy (Milk) farming", "Aquaculture", "Mineral resources"], 0],
+    [67, 1, "Blue revolution relates to ...", ["Aquaculture", "Agriculture", "Milk production", "Bee Keeping"], 0],
+    [68, 1, "Consider the following statements: 1) The Accelerated Irrigation Benefits Programme was launched during 1996-97 to provide loan assistance to poor farmers. 2) The Command Area Development Programme was launched in 1974-75 for the development of water-use efficiency. Which of these statements is/are correct?", ["1 only", "Both 1 and 2", "2 only", "None of these"], 1],
+    [69, 1, "Unnat Bharat Abhiyan is the flagship programme of the ...", ["Ministry of Women and Child Welfare", "Ministry of Human Resource Development (MHRD)", "Ministry of Agriculture", "Ministry of Rural Development"], 1],
+    [70, 1, "How many higher educational institutions have been identified for the implementation of Unnat Bharat Abhiyan?", ["720", "750", "710", "950"], 1],
+    [71, 1, "Which of the following is the 'National Coordinating Institute' for the implementation of Unnat Bharat Abhiyan?", ["IIT Chennai", "IIT Bombay", "IISc Bangalore", "IIT Delhi"], 3],
+    [72, 1, "The Unnat Bharat Abhiyan is focused to promote development of rural areas based on ...", ["Gandhian vision of 'rural republics' using local resources and decentralized eco-friendly technologies", "Gandhian vision of religious tolerance and grama swaraj", "Gandhian principle separation of politics from the influence of religion", "All of these"], 0],
+    [73, 1, "Unnat Bharat Abhiyan has an intention to ...", ["To build strong base of rural education in higher educational institutions", "To leverage knowledge and resources of premier educational and research institute in rural development", "To inform the students about government schemes and programmes for rural development", "None of these"], 1],
+    [74, 1, "Unnat Bharat Abhiyan focus on intervention in the following areas of rural development: 1. Human Resource Development 2. Material/Economic Development", ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], 2],
+    [75, 1, "One of the following is not a characteristic of rural lifestyle.", ["Lower population density", "Better job opportunity in MNCs and higher level of income", "A smaller choice when it comes to shopping, medical services, etc.", "All of these"], 1],
+    [76, 1, "'Pongal' and 'Baisakhi' are the harvest festival of the following states respectively.", ["Punjab and Karnataka", "Tamil Nadu and Karnataka", "Tamil Nadu and Punjab", "Punjab and Tamil Nadu"], 2],
+    [77, 1, "'Geographical isolation' is one of the ...", ["Chronic health issues observed in rural areas of India", "One of the disparities faced by the rural people in India", "Method of punishment to the social offenders during traditional village life", "None of these"], 1],
+    [78, 1, "One of the following is the basic unit of society.", ["Family", "Non Governmental Organizations", "Religious units", "Social clubs"], 0],
+    [79, 1, "'Coresidentiality' means ...", ["that the residences are located in the same locality in the rural area", "that they have joint ownership of property", "that members of a family live under the same roof", "that they eat together using a common kitchen"], 2],
+    [80, 1, "'Commensality' implies ...", ["that the residences are located in the same locality in the rural area", "that they have joint ownership of property", "that members of a family live under the same roof", "that they eat together using a common kitchen"], 3],
+    [81, 1, "'Co-parcenary' means ...", ["that the residences are located in the same locality in the rural area", "that they have joint ownership of property", "that members of a family live under the same roof", "that they eat together using a common kitchen"], 1],
+    [82, 1, "'Linear Settlement' means ...", ["the houses are strung out, each surrounded by its own compound. However, there is little to physically demarcate where one village ends and another begins.", "a tight cluster of houses is surrounded by the fields of the villagers.", "simply a scattering of homesteads or clusters of two or three houses. In this case also physical demarcation of villages is not clear.", "None of these"], 0],
+    [83, 1, "The biological and psychological function of a family include: 1. Reproduction 2. Division of Labour 3. Love and Affection 4. Selection of Life mate", ["1 only", "Both 1 and 2", "Both 1 and 3", "All of these"], 2],
+    [84, 1, "Which of the following is not a social and economic function of a family? 1. Status establishment 2. Division of Labour 3. Love and Affection 4. Selection of Life mate", ["1 only", "Both 1 and 2", "4 only", "3 only"], 2],
+    [85, 1, "Which of the following are the characteristics of caste system?", ["Restricted Food habits", "Reinforcement by Religious Beliefs", "Caste Associations", "All of these"], 3],
+    [86, 1, "Caste and Gender are ...", ["Not related", "Highly correlated", "Caste has no influence on gender behaviour", "None of these"], 1],
+    [87, 1, "Chastity of Women strongly related to ...", ["Caste status", "Social behaviour of women", "Religious practices", "None of these"], 0],
+    [88, 1, "Rural Value System is primarily ...", ["Individualistic", "Communitarian and relational", "Self oriented", "All of these"], 1],
+    [89, 1, "One of the following is the reward of Rural Value System.", ["Economic dominance", "Political Status in the society", "Emotional Support", "None of these"], 2],
+    [90, 1, "Which of the following underpins the existence of human society and civilization?", ["Regular source of income", "Socio-economic status", "Muscle and Money power", "Nature"], 3],
+    [91, 1, "Which one of the following is a type of resource based on the sources of its origin?", ["Potential Resources", "Biotic and Abiotic resources", "Community Resources", "All of these"], 1],
+    [92, 1, "Who stated 'Soul of India lives in her villages'?", ["Bala Gangadhara Tilak", "Mahatma Gandhiji", "Sardar Vallabha Bhai Patel", "None of these"], 1],
+    [93, 1, "Gandhiji emphasised that all social property should be held in trust. This related to ...", ["Trusteeship", "Panchayat Raj System", "Democratic Decentralization", "All of these"], 0],
+    [94, 1, "Which of the following related with development of Rural Road infrastructure?", ["Pradhan Mantri Kisan Samman Yojana (PMKSY)", "Pradhan Mantri Awaas Yojana - Gramin (PMAY - G)", "Pradhan Mantri Gram Sadak Yojana (PMGSY)", "All of these"], 2],
+    [95, 1, "The Deendayal Upadhyaya Gram Jyoti Yojana (DDUGJY) was launched in ...", ["2021", "2015", "2020", "2019"], 1],
+    [96, 1, "The Pradhan Mantri Ujjwala Yojana (PMUY) aims to provide ...", ["clean cooking fuel to rural poor", "Electricity connection to rural households", "Supply of pure and clear drinking water rural households", "All of these"], 0],
+    [97, 1, "Which one of the following is instrumental in Indian Green Revolution?", ["Former Prime Minister Smt. Indira Gandhi", "Shri M S Swaminathan", "Shri Varghese Kurian", "None of these"], 1],
+    [98, 1, "Paramparagat Krishi Vikas Yojana (PKVY) was launched in 2015 by the Prime Minister Sri Narendra Modi regime to promote ...", ["Cultivation of commercial crops", "Dairy farming", "Organic farming", "None of these"], 2],
+    [99, 1, "Which of the following is/are determinants of Rural Livelihood? 1. Gender 2. Caste 3. Inherited livelihood 4. Education and migration", ["1 and 2 only", "1, 2, and 4 only", "2, 3, and 4 only", "All of these"], 3],
+    [100, 1, "Which of the following is/are not a factor determining the Rural Livelihood Diversification? 1. Age 2. Consumption habits and preferences 3. Access to the Credit facility and ability to borrow 4. Dependency Ratio", ["2 only", "1 and 3 only", "1, 2, and 4 only", "1, 3, and 4 only"], 0],
+    [101, 1, "'De Jure Possession' with respect to the ownership of land means ...", ["Possession in the eyes of law with legal title to the land ownership", "Mere occupation and use of land and property", "Ownership of the land for being in possession for relatively longer period", "All of these"], 0],
+    [102, 1, "The formal ownership rights/presumptive titling is based on legal documents such as ...", ["Sale Deed", "Tax Receipts", "Record of Rights", "All of these"], 3],
+    [103, 1, "Which of the following Act aims at 'digitization' of land records?", ["'Draft Model of Land Title Act, 2019' by NITI Aayog.", "National Sample Survey Report, 2019", "Land Redistribution and Reforms Policy, 2007", "Forest Rights Act, 2006"], 0],
+    [104, 1, "Which of the following grants equal rights to the women of Hindu community to the ancestral property?", ["Hindu Marriage and Succession Act, 2005", "Hindu Succession (Amendment) Act, 2005", "Draft Model of Land Titles Act, 2019", "Land Redistribution and Reforms Policy, 2007"], 1],
+    [105, 1, "The percentage amount of water locked up in glaciers is ... of the water on earth.", ["5%", "3%", "2%", "97%"], 2],
+    [106, 1, "Which of the following is not a water management method?", ["Desiltation", "Artificial rains and feeding", "Afforestation", "All of these"], 1],
+    [107, 1, "The Water (Prevention and Control of Pollution) Act was enacted in ... to provide for the prevention and control of water pollution, and for the maintaining or restoring of wholesomeness of water in the country.", ["1974", "1997", "2003", "2021"], 0],
+    [108, 1, "Animal husbandry refers ...", ["to livestock raising and selective breeding", "to aquaculture", "Commercial exploitation of animals", "None of these"], 0],
+    [109, 1, "Apiculture and Pisciculture related to the following respectively.", ["Fish Farming and Bee Farming", "Bee Farming and Fish Farming", "Bee Farming and Dairy Farming", "Poultry Farming and Fish Farming"], 1],
+    [110, 1, "JAM Trinity for rural non-farm livelihood promotion means ...", ["Job, Achievement and Money", "Jan Dhan, Aadhar and Mobile", "Jan Dhan, Account and Money", "None of these"], 1],
+    [111, 1, "'Skill India' campaign was launched in ...", ["2020", "2015", "2018", "2022"], 1],
+    [112, 1, "NRLM means ...", ["National Rural Labour Mission", "National Rural Livelihood Mission", "National Rural Legislative Mission", "None of these"], 1],
+    [113, 1, "Rural marketing is nowadays understood through the axes of 4A's which are ...", ["Availability, Affordability, Acceptability, and Awareness", "Availability, Affordability, Acceptability, and Ability", "Availability, Affordability, Ability, and Awareness", "Availability, Ability, Acceptability, and Awareness"], 0],
+    [114, 1, "Which of the following is/are the challenges of Rural Marketing?", ["Dispersed markets", "Lack of communication and transport facilities", "Prevalence of spurious brands and seasonal demand", "All of these"], 3],
+    // ---- SOCIAL CONNECT AND RESPONSIBILITY: UNIT 2 (115-216) ----
+    [115, 2, "Which of the following are the objectives of the Beti Bachao Beti Padhao scheme? 1. Prevent female infanticide 2. Prevent child marriages 3. Ensure protection of a girl child 4. Ensure education of a girl child", ["1,3,4", "2,3,4", "3 and 4", "All"], 3],
+    [116, 2, "Which festival was organized on the theme of Beti Bachao Beti Padhao?", ["Kala Mahotsava", "Mala Utsav", "Jana Utsav", "Kala Utsav"], 3],
+    [117, 2, "Which of the following is a nodal ministry for Beti Bachao Beti Padhao scheme?", ["Ministry of Home Affairs", "Ministry of Health and Family Welfare", "Ministry of Women and Child Development", "Niti Ayog"], 2],
+    [118, 2, "Who gave the slogan 'Beti Bachao Beti Padhao'?", ["Women and Child Development Minister Smriti Irani", "Prime Minister Sri Narendra Modi", "Home Minister Amit Shah", "None of these"], 1],
+    [119, 2, "When did 'Beti Bachao Beti Padhao abhiyan' start?", ["22 January 2016", "22 January 2015", "22 January 2018", "22 January 2022"], 1],
+    [120, 2, "Which is the National Girl Child Day?", ["12 January", "24 January", "14 January", "10 January"], 1],
+    [121, 2, "'Beti Bachao Beti Padhao' launched in ...", ["Rajasthan", "Haryana", "Punjab", "Karnataka"], 1],
+    [122, 2, "Who designed the logo of 'Beti Bachao Beti Padhao' abhiyan?", ["Sri Narendra Modi", "Dr Manmohan Singh", "Shri A J Raghuvendra", "None of these"], 2],
+    [123, 2, "Customary Village Councils (CVCs) are ...", ["State sponsored organizations for local administration", "Privately managed administrative bodies with government financial support", "Traditional, non-state and unofficial local bodies participating in rural administration", "None of these"], 2],
+    [124, 2, "'Khap Panchayat' is an example of ...", ["Traditional and non-official local institution participating in village administration", "Government sponsored traditional private establishments of village administration", "A form of government approved judicial institutions functioning in Indian village administration", "None of these"], 0],
+    [125, 2, "One of the following started promoting Self Help Groups (SHGs) since 1992 with primary focus on empowerment of women and marginalized sections of the society.", ["Reserve Bank of India (RBI)", "Regional Rural Banks", "National Bank for Agriculture and Rural Development (NABARD)", "Village Cooperative Societies"], 2],
+    [126, 2, "Which of the following problems are faced by the Self Help Groups (SHGs)?", ["Inadequate financial assistance", "Poor financial management", "Lack of stability and unity", "All of these"], 3],
+    [127, 2, "Which of the following committee connected with matters relating to Panchayat Raj system?", ["Balwant Rai Mehta Committee", "Ashok Mehta Committee", "G V K Rao Committee", "All of these"], 3],
+    [128, 2, "Which of the following Constitutional Amendment Act provides for the establishment of Panchayats and Grama Sabha as the foundation of Panchayat Raj System?", ["73rd Constitutional Amendment Act, 1990", "74th Constitutional Amendment Act, 1992", "73rd Constitutional Amendment Act, 1992", "74th Constitutional Amendment Act, 1994"], 2],
+    [129, 2, "Panchayat Raj is a ...", ["Three-tier system", "Two-tier system", "Single layer system", "None of these"], 0],
+    [130, 2, "Not less than ... of the total number of seats to be reserved for women, further not less than ... of the total number of offices for chairperson at all levels of the panchayat to be reserved for women.", ["One-third; One-third", "One-third and two-third", "Two-third; One-third", "One-third; one-fourth"], 0],
+    [131, 2, "Which of the Articles of Indian Constitution makes provisions for disqualifications from the panchayats membership?", ["Article 243B", "Article 243F", "Article 243J", "Article 243K"], 1],
+    [132, 2, "Minimum age prescribed to contest in Panchayat elections is ...", ["25 years", "30 years", "21 years", "18 years"], 2],
+    [133, 2, "Article ... enshrines the provisions with respect to elections of the Panchayats.", ["Article 243O", "Article 243F", "Article 243J", "Article 243K"], 0],
+    [134, 2, "Article ... bars the courts to interfere in the Panchayat Matters.", ["Article 243O", "Article 243F", "Article 243J", "Article 243K"], 0],
+    [135, 2, "PESA Act means ...", ["Panchayat Extension and Stipulated Activities Act.", "Panchayats Extension to Scheduled Area Act.", "People Empowerment and Skill Augmentation Act", "None of these"], 1],
+    [136, 2, "Who is recognized as 'Father of Rural Development' in India?", ["S K Dey", "Rabindranath Tagore", "Raja Ram Mohan Roy", "Sardar Vallabha Bhai Patel"], 0],
+    [137, 2, "What is the Swachh Bharat Cess (SBC) rate that shall be levied and collected in accordance with the provisions of Chapter VI of the Finance Act, 2015?", ["1.5% of the value of taxable service", "0.75% of the value of taxable service", "0.5% of the value of taxable service", "0.25% of the value of taxable service"], 2],
+    [138, 2, "Which one of the following committees is not connected with Panchayat Raj system?", ["Drafting Committee", "Balwant Rai Mehta Committee", "Ashok Mehta Committee", "GVK Rao Committee"], 0],
+    [139, 2, "Balwant Rai Mehta Committee for Panchayat Raj was appointed in the year ...", ["1968", "1947", "1950", "1957"], 3],
+    [140, 2, "Who is called as the 'Father of Panchayat Raj System' in India?", ["L M Singhvi", "Ashok Mehta", "Balwant Rai Mehta", "G V K Rao"], 2],
+    [141, 2, "Which is the primary and permanent body of Panchayat Raj system?", ["Standing Committee", "Gram Sabha", "Khap Panchayat", "None of these"], 1],
+    [142, 2, "Who holds a record book of details like the map of the land, the crops that are grown there, the owner's name, etc.", ["District Collector", "Patwari (Land Measurer)", "Panchayat President", "None of these"], 1],
+    [143, 2, "Sarva Shiksha Abhiyan (SSA) is a comprehensive and integrated flagship programme of Government of India to attain ...", ["Quality Higher Education", "Proficiency in Technical Education", "Skill and Expertise in Medical Education", "Universal Elementary Education (UEE)"], 3],
+    [144, 2, "Right to Education Act (RTE) came into force on ...", ["1 April 2010", "22 April 2010", "11 April 2010", "1 April 2018"], 0],
+    [145, 2, "'Padhe Bharat Badhe Bharat' is a nation-wide sub-programme of ...", ["Holistic Education", "New Education Policy (NEP)", "National Education Policy (NEP)", "Sarva Siksha Abhiyan"], 3],
+    [146, 2, "The NIPUN Bharat Mission was launched as part of ...", ["Sarva Shiksha Abhiyan in 2021", "Samagra Shiksha Abhiyan in 2021", "National Education Policy (NEP) in 2021", "None of these"], 1],
+    [147, 2, "A government of India initiative launched by the then Prime Minister Dr. Manmohan Singh to create a literate society through a variety of teaching-learning programmes for the non-literate and neo-literate of 15 years and above is called as ...", ["Samagra Shiksha Abhiyan", "Sarva Shiksha Abhiyan", "Madhyamika Shiksha Abhiyan", "Saakshar Bharat"], 3],
+    [148, 2, "Who was made as the brand ambassador of 'Beti Bachao Beti Padhao' initiative?", ["Olympian Sakshi Mallik", "Olympian Nirav Chopra", "Olympian Vijendra Kumar", "Olympian Abhinav Bindra"], 0],
+    [149, 2, "Who started 'Selfie With Daughter' initiative?", ["Narendra Modi", "Dr Manmohan Singh", "Sunil Jaglan", "Smt. Smriti Irani"], 2],
+    [150, 2, "Indian healthcare has evolved over the past three decades and is currently at a very critical juncture to achieve the 3As of healthcare; where 3As mean:", ["Affordability, Accountability, Accuracy", "Accessibility, Availability, Accountability", "Affordability, Accessibility and Availability", "Accessibility, Authenticity, Accountability"], 2],
+    [151, 2, "'Ayushman Bharat' initiative aiming at achieving Universal Health Coverage was launched in the year ...", ["2021", "2015", "2018", "2022"], 2],
+    [152, 2, "National Health Protection Mission will have a defined benefit cover of ... per family per year", ["Rs. 3 lakhs", "Rs. 10 lakhs", "Rs. 5 lakhs", "Rs. 1.5 lakhs"], 2],
+    [153, 2, "India's largest National Health Protection Scheme has been implemented under the name ...", ["Samman Bharat", "Ayushman Bharat", "Adarsh Bharat", "Nirmaan Bharat"], 1],
+    [154, 2, "Who will head the Ayushman Bharat National Health Protection Mission Council (AB-NHPMC) formed at national level to implement the scheme?", ["Prime Minister", "Minister of Health and Family Welfare", "Minister of Ayush", "Chairman of NITI Ayog"], 1],
+    [155, 2, "The states and UTs are required to set up SHA for the implementation of the scheme. What does SHA stand for?", ["State Health Agency", "Society Health Agency", "Strategic Health Agency", "Social Health Agency"], 0],
+    [156, 2, "The Ayushman Bharat aims to target about ... beneficiaries under the scheme.", ["100 crore", "10.74 crore", "10.47 crore", "10.65 crore"], 1],
+    [157, 2, "The government has partnered with which entity to make the process cashless?", ["Paytm", "Reliance", "NITI Ayog", "None of these"], 2],
+    [158, 2, "Under the Ayushman Bharat programme, government has announced two major initiatives namely National Health Protection Scheme and Health and Wellness Centre as the two flagship programme with the aim to build New India by ...", ["2022", "2021", "2030", "2047"], 0],
+    [159, 2, "With reference to 'Ayushman Bharat' initiative, which of the following statement is correct? 1. Under the Ayushman Bharat programme, government has announced two major initiatives namely National Health Protection Scheme and Health and Wellness Centre as the two flagship programme with the aim to build New India. 2. The expenses incurred in this scheme are shared between the Centre and the States in 60:40 ratio.", ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], 2],
+    [160, 2, "Which of the following is linked with 'Ayushman Bharat' yojana?", ["ABHA", "ASHA", "USHA", "None of these"], 0],
+    [161, 2, "ABHA stands for ... in Ayushman Bharat.", ["All Body Health Assessment", "Ayushman Bharat Health Account", "Ayushman Bharat Health Assessment", "Agreement of Body and Health Assessment"], 1],
+    [162, 2, "Who is eligible for ABHA ID card?", ["All Indian Citizens", "Citizens with annual income below Rs. 5 lakhs", "Citizens with BPL Card facility", "SC, ST and EWS of the society"], 0],
+    [163, 2, "NDHM means ...", ["National Direct Health Medication", "National Digital Health Monitoring", "National Doctors and Health Mentors", "National Digital Health Mission"], 3],
+    [164, 2, "With reference to Ayushman Bharat Pradhan Mantri Jana Arogya Yojana (AB-PMJAY) consider the following statements: 1. It has been launched to achieve Universal Health Coverage. 2. It is the world's largest health insurance scheme fully financed by the government and the cost of implementation is shared between the Centre and the State at 60:40 ratio. 3. It is applicable to the people aged 60 and above only.", ["1 only", "1 and 2 only", "1 and 3 only", "2 and 3 only"], 1],
+    [165, 2, "When was the 'Swachh Bharat Abhiyan' initiated?", ["2016", "2015", "2018", "2014"], 3],
+    [166, 2, "'Swachh Bharat Mission' (Clean India Campaign) aims at: 1. Eliminate open defecation 2. Solid Waste Management", ["1 only", "2 only", "Neither 1 nor 2", "Both 1 and 2"], 3],
+    [167, 2, "'Swachh Bharat Abhiyan' is a restructured version of ...", ["'Nirmal Bharat Abhiyan', 2009", "Clean India Campaign, 2009", "Clean City Campaign, 2009", "None of these"], 0],
+    [168, 2, "Mahatma Gandhi's 150th birth anniversary celebrated on ...", ["2 October 2019", "2 October 2020", "2 October 2021", "2 October 2018"], 0],
+    [169, 2, "The 'Swachh Bharat Abhiyan' tagline 'Ek Kadam Swachhata Ki Aur' is given by ...", ["Shri Anant Khasbardar of Kolhapur, Maharashtra", "Sri Narendra Modi", "M S Swaminathan", "Ms. Bhagyasri Sheth of Rajkot, Gujarat"], 3],
+    [170, 2, "Who among the following has designed the logo of 'Swachh Bharat Abhiyan'?", ["Shri Anant Khasbardar of Kolhapur, Maharashtra", "Sri Narendra Modi", "M S Swaminathan", "Ms. Bhagyasri Sheth of Rajkot, Gujarat"], 0],
+    [171, 2, "What is the budget amount fixed for Swachh Bharat Mission - Urban 2.0 which will be effective from 2021 to 2026?", ["100 crores", "10.4 thousand crores", "75.1 thousand crores", "1.41 lakh crores"], 3],
+    [172, 2, "Which one of the following as a civil servant led the 'Swachh Bharat Mission'?", ["Hari Chandana Dasari", "Parameswaran Iyer", "Renu Raj", "Kunwar Bai Yadav"], 1],
+    [173, 2, "At a rally in Champaran the Prime Minister called the campaign 'satyagraha se swachhagrah' in reference to Gandhi Champaran Satyagrah launched on ...", ["13 April 1919", "10 April 1916", "12 March 1931", "None of these"], 3],
+    [174, 2, "In which place 'Clean India Mission' (Swachh Bharat Abhiyan) was officially launched?", ["Patna, Bihar", "Rajghat, New Delhi", "Lucknow, UP", "Kurukshetra, Haryana"], 1],
+    [175, 2, "How many sub missions are there in 'Swachh Bharat Abhiyan'?", ["Two", "Four", "Six", "Three"], 0],
+    [176, 2, "When was the Nirmal Bharat Abhiyan launched?", ["2013", "2009", "2020", "2012"], 3],
+    [177, 2, "Which of the following is/are objectives of 'Swachh Bharat Abhiyan'?", ["To eliminate open defecation", "Eradication of manual scavenging", "Effective solid waste management", "All of these"], 3],
+    [178, 2, "Which is the twitter hashtag used for 'Swachh Bharat Mission'?", ["#MyIncredible India", "#MyCleanIndia", "#MyNeatIndia", "#MYSmartIndia"], 1],
+    [179, 2, "On which day does India observe the World Toilet Day?", ["14 August", "19 November", "13 February", "15 September"], 1],
+    [180, 2, "Which is the first city in our country free of manual scavenging?", ["Alwar", "Bharuch", "Trichy", "Jaipur"], 0],
+    [181, 2, "Which is the cleanest village of India?", ["Mawlynnong", "Punsari", "Dharani", "Ballia"], 0],
+    [182, 2, "What is the tagline of Swachh Bharat Abhiyan?", ["One India, Clean India", "Swachh Bharat Mera Bharat", "Ek Kadam Swachhata Ki Ore", "None of these"], 2],
+    [183, 2, "Which of the following committee recommended for Panchayat Raj system in India?", ["Drafting Committee", "Balwant Rai Mehta Committee", "Ashok Mehta Committee", "None of these"], 1],
+    [184, 2, "Which of the following system is established on the basis of the direct election?", ["Panchayat Raj", "Block Committee", "Zilla Parishad", "All of these"], 0],
+    [185, 2, "Which of the following Article of Indian Constitution is related to Panchayati Raj?", ["Article 324", "Article 326", "Article 194", "Article 243"], 3],
+    [186, 2, "What was the main purpose behind bringing the Panchayati Raj system to India?", ["Decentralization of the political power to the common public in villages", "Prevent the criminalization of politics", "Development of villages", "To reduce election expenses"], 0],
+    [187, 2, "Which schedule was added to the constitution by the 73rd Constitutional Amendment?", ["8 Schedule", "11 Schedule", "12 Schedule", "10 Schedule"], 1],
+    [188, 2, "Which statement is not correct regarding 'Gram Sabha'?", ["It is a body consisting of persons registered in the electoral rolls of a village comprised within the area of the Panchayat level", "It is a village assembly consisting of all the registered voters in the area of the Panchayat", "Its power is determined by the central government", "Its powers and functions at the village level are like state legislature at the state level"], 2],
+    [189, 2, "Which statement is true about Panchayati Raj? 1. Its powers have been determined by the State Legislature. 2. Minimum age should be 21 years to contest the election at the panchayat level. 3. Election of the Panchayati Raj institutions is conducted under the guidance of the State Election Commission. 4. It is a three-tier system with panchayats at the lower level, panchayats samiti at intermediary or mandal level and Zilla Parishad at district level.", ["1 only", "2 and 4 only", "1 and 3 only", "All of these are true"], 3],
+    [190, 2, "How many posts are reserved for women at all levels in the Panchayati Raj system?", ["One-third", "One-fourth", "Two-third", "There is no reservation for women in Panchayat Raj system."], 0],
+    [191, 2, "'Swachha Bharat Swachha Vidyalaya' (SBSV) campaign with the objective of cleanliness in schools is run by the Ministry of ...", ["Environment and Forest", "Human Resource Development", "Agriculture", "Urban Development"], 1],
+    [192, 2, "What is the primary goal and focus of Swachha Bharat Mission?", ["Clean India", "Digital India", "Smart India", "Skill India"], 0],
+    [193, 2, "When was the 'Skill India' or 'National Skills Development Mission of India' launched?", ["15 July 2018", "15 August 2016", "15 July 2015", "None of these"], 2],
+    [194, 2, "Which of the following country entered into a partnership in Skill India programme?", ["Bhutan", "Russia", "USA", "UK"], 3],
+    [195, 2, "SANKALP means ...", ["Skill Awareness and Knowledge Awareness for Loan Processing Programme", "Skill Acquisition and Knowledge Awareness for Livelihood Promotion Programme", "Social Acquisition and Knowledge Acquisition for Livelihood Promotion Programme", "None of these"], 1],
+    [196, 2, "Skill India programmes are managed by ...", ["National Skills Development Corporation of India (NSDC)", "Urban Development Corporation of India", "Labour Unions", "None of these"], 0],
+    [197, 2, "Skill India Mission is associated with the Ministry of ...", ["Labour and Family Welfare", "Human Resource Development", "Skill Development and Entrepreneurship", "NITI Ayog"], 2],
+    [198, 2, "Which of the following is an initiative of Skill India Mission?", ["Food for Life Programme", "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)", "Right to Education", "Gramin Sadak Yojana"], 1],
+    [199, 2, "Consider the following statements about NRLM: 1. It promotes the Self-employment and Organization of the rural poor. 2. It is supported by the World Bank with a credit of $1 Billion.", ["1 only", "2 only", "Both 1 and 2", "None of these"], 2],
+    [200, 2, "NRLM - Ajeevaka is launched by the Ministry of ...", ["Labour and Family Welfare", "Rural Development", "Urban Development", "Human Resource Development"], 1],
+    [201, 2, "This is a platform for sharing of experiences of SHGs and extends mutual support to improve the overall performance.", ["Cluster Level Forum", "Community Level Forum", "Common Leave Facility", "None of these"], 0],
+    [202, 2, "NRLM follows ...", ["Supply Based Production Strategy", "Demand Driven Strategy", "Income Driven Strategy", "None of these"], 1],
+    [203, 2, "The World Bank (IBRD) in its World Development Report (2014) termed it as a 'stellar example of rural development'. Which one of the following initiative of the Central Government is termed as a 'stellar example of rural development' by the World Bank in its World Development Report, 2014?", ["NRLM", "Rural Livelihood Mission", "NREGA, 2005", "None of these"], 2],
+    [204, 2, "NREGA aims to enhance livelihood security in rural areas by providing at least ... days of wage employment in a financial year to at least one member of every household whose adult members volunteer to do unskilled manual work.", ["180", "200", "150", "100"], 3],
+    [205, 2, "Under MNREGA scheme, who is mainly responsible as key functionary in implementing the schemes/works at village level?", ["Village Secretary", "Gram Rozgar Sahayak", "Gramin Vikas Adhikari", "None of these"], 1],
+    [206, 2, "Which is the first state to employ the differently-abled in MNREGA?", ["Kerala", "Tamil Nadu", "Gujarat", "Karnataka"], 0],
+    [207, 2, "For how many years the registration of job card under MNREGA is valid?", ["Five", "Four", "Ten", "For life time"], 0],
+    [208, 2, "Who selects the Social Audit Committee under MNREGA?", ["Members of Zilla Panchayat", "District Collector", "Grama Sabha", "Minister for Rural Development"], 2],
+    [209, 2, "Union Government increased workdays from 100 days to 150 days per year under MGNREGA in which state?", ["Karnataka", "Tamil Nadu", "Kerala", "Bihar"], 1],
+    [210, 2, "In the cash benefits transferred last year under the Direct Benefits Transfer Scheme, the largest head under which DBT transfers were made was ...", ["MNREGA", "LPG Subsidy", "Fertilizer Subsidy", "Compensation to farmers for the loss due to flood, drought, and other calamities, etc."], 0],
+    [211, 2, "Which of the following is/are true regarding Pradhan Mantri Awaas Yojana - Gramin? 1. Cost of unit assistance to be shared between Central and State Governments in the ratio 75:25 in plain areas. 2. The beneficiary will be entitled to 90 days of unskilled labour from MGNREGA.", ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"], 2],
+    [212, 2, "The NDA Government has decided to increase the number of workdays under MGNREGA from 100 days to ... days in drought-affected areas.", ["120", "200", "150", "280"], 2],
+    [213, 2, "National Mission for a Green India is merged with ...", ["National River Conservation Scheme", "Swachh Bharat Abhiyan", "National Afforestation Programme", "MNREGA"], 2],
+    [214, 2, "Consider the following statements: 1. MGNREGS fulfills the constitutional rights in India. 2. MGNREGA is to be implemented mainly by gram panchayats. 3. The places where the recent unseasonal rain and hailstorms have affected crops the government will increase the number of work days under the Mahatma Gandhi National Rural Employment Guarantee Scheme from 100 to 200 days per year. Which of these above statements are correct?", ["1 only", "1 and 3 only", "2 and 3 only", "1 and 2 only"], 2],
+    [215, 2, "Which of the following can help in the development of human resource?", ["Skill development", "Improving literacy and access to information", "Training", "All of these"], 3],
+    [216, 2, "Rural development aims at: 1. Improving rural health facilities 2. Reducing poverty 3. Development of rural infrastructure", ["1 only", "2 only", "1 and 3 only", "1, 2, and 3"], 3],
+    // ---- SOCIAL CONNECT AND RESPONSIBILITY: UNIT 3 (217-242) ----
+    [217, 3, "Regulation that arises to ensure that firm takes responsibility for the social cost of their products or production process stem from the government legislation of business in order to ...", ["Protect companies from each other", "Protect companies from unfair business practices", "Protect the interest of the society", "Protect the business from unfair consumers' demand"], 2],
+    [218, 3, "The defenders of the sustainability approach of the Corporate Social Responsibility (CSR) point out that: 1. All economic activities exist within the biosphere that support life. 2. The success of the business is judged only against profitability. 3. People have a strong ethical duty to cause no harm and only a prima facie duty to prevent harm. 4. The sole responsibility of the business is to fulfill the economic functions they were deserved to serve and the customer service is the most important purpose of the business. Choose the most appropriate answer given below.", ["2 only", "4 only", "1, 3 and 4 only", "1 only"], 3],
+    [219, 3, "Which of the following are the parts of the Corporate Social Responsibility (CSR) to consumers? 1. Reasonable chances and proper system for accomplishment and promotion. 2. To supply goods at reasonable prices even when there is sellers market (i.e., the market where the demand is more and supply is less). 3. Improving the efficiency of the business operation. 4. To provide an opportunity of being heard and redress genuine grievances.", ["1 only", "2 only", "2 and 4 only", "1, 3 and 4 only"], 2],
+    [220, 3, "With reference to Corporate Social Responsibility (CSR) which of the following statements is/are true? 1. Companies (Corporate Social Responsibility) Rules, 2014 introduces mandatory CSR. 2. Under section 135 of the Companies Act, 2013 every company having a net-worth atleast Rs. 500 crore, turnover of Rs. 1000 crore or more, or a minimum net profit of Rs. 5 crore during the immediately preceding financial year has to make CSR expenditure. 3. Companies covered under this will have to spend atleast 1% of their annual net profit in the activities under CSR.", ["1 and 3 only", "1 and 2 only", "2 and 3 only", "1, 2 and 3"], 1],
+    [221, 3, "As per Carrol Model, the four levels of Corporate Social Responsibility (CSR) are ...", ["Physical, economic, legal, ethical", "Philanthropic, economic, legal, ethical", "Physical, economic, social, legal", "Philanthropic, economic, social, legal"], 1],
+    [222, 3, "With reference to the Corporate Social Responsibility (CSR) which of the following statements is/are true? 1. Companies Act, 2014 includes mandatory CSR. 2. Companies covered under this act have to spend atleast 1% of their annual net profit on activities under CSR.", ["Both 1 and 2", "1 only", "Neither 1 nor 2", "2 only"], 2],
+    [223, 3, "Select the correct sequence of the following CSR eligibility criteria and spending as per the provisions of the Indian Companies Act, 2013. 1. Positive net worth of Rs. 500 crores or more. 2. 2% of the average profit to be spent on activities under CSR. 3. Net profit of Rs. 5 crore or more in a given financial year. 4. Turnover of Rs. 1000 crore or more. 5. Penal action for non-compliance.", ["2, 4, 1, 3, and 5", "1, 4, 3, 2 and 5", "1, 4, 2, 3 and 5", "1, 2, 4, 3 and 5"], 1],
+    [224, 3, "Corporate Social Responsibility is the continuing commitment by the business to behave ethically and contribute to: 1. Political awareness, social security and inclusion. 2. Public health, education and literacy. 3. Maintaining ecological balances and protecting environment. 4. Gender diversity, profiteering and market controlling. 5. Rendering, sponsoring, and donating to social and charitable activities. Choose the correct answer from the options given below.", ["1, 2, 3, and 5 only", "1 and 4 only", "2, 3, and 5 only", "1, 3, and 5 only"], 0],
+    [225, 3, "Corporate Social Responsibility (CSR) means ...", ["Dealing with complications of social life", "Corporate life having social responsibility", "Compliance of ecological and social responsibility of the companies and organizations", "All of these"], 2],
+    [226, 3, "... depends on a product's perceived performance in delivering value relative to a buyer's expectations.", ["Customer's satisfaction", "Product quality", "Customer loyalty", "Product Image branding"], 0],
+    [227, 3, "A Corporate company makes donations to charitable institutions; builds recreational facilities for employees and their families, supports educational institutions, orphanage, promotion of performing arts, and other activities. In CSR this dimension is known as ...", ["Legal responsibility", "Economic responsibility", "Philanthropic responsibility", "Ethical responsibility"], 2],
+    [228, 3, "What is meant by the phrase CSR?", ["Company Social Responsibility", "Corporate Society Responsibility", "Company Society Responsibility", "Corporate Social Responsibility"], 3],
+    [229, 3, "What is the enlightened self-interest model of CSR?", ["That it is in an organization's own best interest to put itself first rather than its ethics", "That it is in an organization's best interest to consider what a shareholder would want", "That it is in an organization's own best interest to follow the legislation and abide by the law", "That it is in an organization's own best interest to act in an ethical way"], 3],
+    [230, 3, "What is Triple Bottom Line?", ["A management strategy which states all the attention should be on profits", "An accounting tool that looks at cost, profit and loss", "An accounting tool that looks at the impact on people, planet and profits", "A management strategy which focuses on corporate social responsibility"], 2],
+    [231, 3, "Which of the following would most effectively act as the primary objective of a business enterprise/organization?", ["To make a profit", "To procure resources", "To communicate with shareholders/stakeholders", "To mediate between the organization and the environment"], 0],
+    [232, 3, "Which of the following does the term Corporate Social Responsibility relate to?", ["Ethical conduct", "Environmental practice", "Community investment", "All of these"], 3],
+    [233, 3, "Who are Organizational Stakeholders?", ["Government", "Employees", "Customers", "All of these"], 3],
+    [234, 3, "Which of the following is related to the concept of business ethics?", ["Right to Information Act", "Food Act", "Building regulations", "All of these"], 0],
+    [235, 3, "A high commitment to environmental issues include all the following except ...", ["Risk analysis", "Stakeholder analysis", "Strategic sustainability auditing", "Green Washing"], 3],
+    [236, 3, "The acronym CSR stands for ...", ["Corporate Social Responsibility", "Corporate Search and Reuse", "Corporate Sensitive Reliability", "Corporate Social Reality"], 0],
+    [237, 3, "Which of the following is not an underlying principle of Corporate Governance Combined Code of Practice?", ["Openness", "Acceptability", "Integrity", "Accountability"], 1],
+    [238, 3, "What is the minimum amount of average net profit that companies should invest under CSR activities?", ["0.002", "0.02", "0.005", "0.05"], 1],
+    [239, 3, "Which clause of the Companies Act, 2013 makes Corporate Social Responsibility (CSR) mandatory?", ["153", "125", "135", "150"], 2],
+    [240, 3, "What should be the net worth of the companies to be under the purview of Companies Act, 2013?", ["Rs. 500 crore", "Rs. 1000 Crore", "Rs. 5 Crore", "Rs. 100 Crore"], 0],
+    [241, 3, "What concern does Corporate Social Responsibility (CSR) address?", ["Ethical and regulatory guidelines", "Moral and Ethical", "Monetary and Profit", "Social and Environmental"], 3],
+    [242, 3, "Who is popularly recognised as the 'Father of Corporate Social Responsibility' in India being instrumental in framing and issuing the CSR guidelines to Public Sector Understanding (PSE)?", ["Former Prime Minister Dr Manmohan Singh", "V K Kurian", "Bhaskar Chatterjee", "M S Swaminathan"], 2]
+
+    ];
+
+
+    // ================= SUBJECTS =================
+    const SUBJECTS = {
+      ipr: { key: 'ipr', code: 'HU1006-1', name: 'Intellectual Property Rights', short: 'IPR', title: 'IPR Question Bank', storageKey: 'ipr_quiz_state_v3', bank: QUESTION_BANK },
+      scr: { key: 'scr', code: 'SCR', name: 'Social Connect and Responsibility', short: 'SCR', title: 'Social Connect & Responsibility', storageKey: 'ipr_scr_state_v1', bank: SCR_BANK }
+    };
+    let CURRENT = null;
+    function bank() { return CURRENT.bank; }
+
     // ================= STATE & PERSISTENCE =================
-    const STORAGE_KEY = 'ipr_quiz_state_v3';
     const LEGACY_KEY = 'ozwin_ipr_quiz_mobile_v2';
 
-    let state = {
-      filter: 'all',
-      mode: 'practice',
-      shuffleOptions: true,
-      shuffleQuestions: false,
-      searchQuery: '',
-      rangeStart: 1,
-      rangeEnd: 330,
-      currentIndex: 0,
-      answers: {},
-      bookmarks: [],
-      optionOrderMap: {},
-      streak: 0,
-      darkMode: false,
-      soundEnabled: true,
-      sessions: [],
-      activeSessionId: null,
-      swipeHintSeen: false
-    };
+    function defaultState() {
+      return {
+        filter: 'all',
+        mode: 'practice',
+        shuffleOptions: true,
+        shuffleQuestions: false,
+        searchQuery: '',
+        rangeStart: 1,
+        rangeEnd: 330,
+        currentIndex: 0,
+        answers: {},
+        bookmarks: [],
+        optionOrderMap: {},
+        streak: 0,
+        darkMode: false,
+        soundEnabled: true,
+        sessions: [],
+        activeSessionId: null,
+        swipeHintSeen: false
+      };
+    }
+
+    let state = defaultState();
 
     let filteredQuestions = [];
     let toastTimer = null;
@@ -1037,13 +1323,15 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(CURRENT.storageKey);
         if (raw) {
-          state = { ...state, ...JSON.parse(raw) };
-        } else {
+          state = { ...defaultState(), ...JSON.parse(raw) };
+        } else if (CURRENT.key === 'ipr') {
           const legacy = localStorage.getItem(LEGACY_KEY);
-          if (legacy) state = { ...state, ...JSON.parse(legacy) };
+          if (legacy) state = { ...defaultState(), ...JSON.parse(legacy) };
           else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.darkMode = true;
+        } else {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) state.darkMode = true;
         }
         if (!Array.isArray(state.sessions)) state.sessions = [];
       } catch (e) {
@@ -1053,7 +1341,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(CURRENT.storageKey, JSON.stringify(state));
       } catch (e) {
         console.warn('Storage write skipped:', e);
       }
@@ -1072,56 +1360,170 @@
     // ================= SOUND ENGINE (Web Audio) =================
     const SoundFX = {
       ctx: null,
+      master: null,
+      clickStep: 0,
       init() {
         if (!this.ctx) {
-          try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
-          catch (e) { this.ctx = null; }
+          try {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            // soft limiter so layered sounds never crackle
+            this.master = this.ctx.createDynamicsCompressor();
+            this.master.threshold.value = -16;
+            this.master.knee.value = 12;
+            this.master.ratio.value = 5;
+            this.master.attack.value = 0.003;
+            this.master.release.value = 0.12;
+            this.master.connect(this.ctx.destination);
+          } catch (e) { this.ctx = null; }
         }
         if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
       },
-      tone(freq, delay, dur, type = 'sine', vol = 0.14, slideTo = null) {
-        if (!state.soundEnabled || !this.ctx) return;
+      out() { return this.master || (this.ctx ? this.ctx.destination : null); },
+      // Core oscillator voice with envelope + optional slide, vibrato and harmonic layer
+      tone(freq, delay, dur, type = 'sine', vol = 0.14, slideTo = null, opts = {}) {
+        if (!state.soundEnabled || !this.ctx || !this.out()) return;
         const t0 = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, t0);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+        if (opts.vibrato) {
+          const lfo = this.ctx.createOscillator();
+          const lfoGain = this.ctx.createGain();
+          lfo.frequency.value = opts.vibrato;
+          lfoGain.gain.value = opts.vibratoDepth || 4;
+          lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+          lfo.start(t0); lfo.stop(t0 + dur + 0.1);
+        }
+        const attack = opts.attack || 0.012;
         gain.gain.setValueAtTime(0.0001, t0);
-        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + attack);
         gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.connect(gain); gain.connect(this.out());
         osc.start(t0); osc.stop(t0 + dur + 0.05);
       },
-      click() { this.tone(620, 0, 0.06, 'triangle', 0.07); },
-      toggle() { this.tone(880, 0, 0.07, 'sine', 0.09); },
-      pop() { this.tone(720, 0, 0.08, 'sine', 0.12, 1250); },
-      correct() {
-        [523.25, 659.25, 783.99].forEach((f, i) => this.tone(f, i * 0.07, 0.14, 'sine', 0.13));
-        this.tone(1567.98, 0.22, 0.2, 'triangle', 0.06);
+      // Band-passed noise burst — whoosh / tactile textures
+      noise(delay, dur, opts = {}) {
+        if (!state.soundEnabled || !this.ctx || !this.out()) return;
+        const vol = opts.vol || 0.08;
+        const from = opts.from || 400;
+        const to = opts.to || 2000;
+        const t0 = this.ctx.currentTime + delay;
+        const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = opts.q || 1.2;
+        bp.frequency.setValueAtTime(from, t0);
+        bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(bp); bp.connect(gain); gain.connect(this.out());
+        src.start(t0); src.stop(t0 + dur + 0.05);
       },
-      wrong() {
-        this.tone(196, 0, 0.22, 'sawtooth', 0.1, 130);
-        this.tone(98, 0.05, 0.28, 'sine', 0.12);
+      // Every click walks a pentatonic pool + micro-detune, so no two clicks sound alike
+      CLICK_POOL: [523.25, 587.33, 659.25, 783.99, 880],
+      click() {
+        const base = this.CLICK_POOL[this.clickStep % this.CLICK_POOL.length];
+        this.clickStep++;
+        const detune = 1 + (Math.random() * 0.012 - 0.006);
+        this.tone(base * detune, 0, 0.055, 'triangle', 0.06);
+        this.tone(base * 2 * detune, 0.005, 0.04, 'sine', 0.02);
+        this.tone(170, 0, 0.035, 'sine', 0.05); // tactile thump
+        this.noise(0, 0.03, { vol: 0.012, from: 3000, to: 6000, q: 0.8 });
       },
-      streak() {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i * 0.06, 0.16, 'triangle', 0.12));
+      toggle() { // theme / sound switches
+        this.tone(660, 0, 0.06, 'sine', 0.08);
+        this.tone(990, 0.055, 0.09, 'sine', 0.08);
+      },
+      pop() { // confirmation "ding"
+        this.tone(720, 0, 0.08, 'sine', 0.11, 1250);
+        this.tone(1440, 0.02, 0.09, 'triangle', 0.04);
+      },
+      tab(unit) { // unit filter chips — each unit gets its own note
+        const notes = { 1: 523.25, 2: 587.33, 3: 659.25, all: 783.99, saved: 880, missed: 466.16 };
+        const f = notes[unit] || notes.all;
+        this.tone(f, 0, 0.07, 'triangle', 0.08);
+        this.tone(f * 1.5, 0.04, 0.09, 'sine', 0.05);
+        this.noise(0, 0.035, { vol: 0.015, from: 2500, to: 5500, q: 0.8 });
+      },
+      save() { // bookmark added — sparkle up
+        [659.25, 830.61, 1046.5].forEach((f, i) => this.tone(f, i * 0.045, 0.1, 'triangle', 0.09));
+        this.noise(0.02, 0.06, { vol: 0.018, from: 4000, to: 8000, q: 0.7 });
+      },
+      unsave() { // bookmark removed
+        [830.61, 659.25, 523.25].forEach((f, i) => this.tone(f, i * 0.045, 0.09, 'sine', 0.07));
+      },
+      modalOpen() {
+        this.noise(0, 0.09, { vol: 0.03, from: 500, to: 2600, q: 1 });
+        [523.25, 783.99].forEach((f, i) => this.tone(f, i * 0.05, 0.11, 'sine', 0.07));
+      },
+      modalClose() {
+        this.noise(0, 0.08, { vol: 0.025, from: 2200, to: 500, q: 1 });
+        this.tone(523.25, 0, 0.07, 'sine', 0.05, 392);
+      },
+      sessionStart() {
+        [440, 554.37, 659.25].forEach((f, i) => this.tone(f, i * 0.07, 0.13, 'triangle', 0.1));
+        this.tone(880, 0.22, 0.22, 'sine', 0.08);
+      },
+      sessionExit() {
+        [659.25, 493.88].forEach((f, i) => this.tone(f, i * 0.08, 0.12, 'sine', 0.08));
+      },
+      exportData() {
+        [587.33, 783.99, 1174.66].forEach((f, i) => this.tone(f, i * 0.06, 0.12, 'sine', 0.09));
+        this.noise(0.05, 0.08, { vol: 0.02, from: 1500, to: 5000, q: 0.9 });
+      },
+      importDone() {
+        [392, 523.25, 659.25, 1046.5].forEach((f, i) => this.tone(f, i * 0.07, 0.16, 'triangle', 0.1));
+      },
+      share() {
+        [523.25, 659.25, 880].forEach((f, i) => this.tone(f, i * 0.055, 0.1, 'sine', 0.08));
+        this.tone(1046.5, 0.17, 0.18, 'triangle', 0.06);
+      },
+      select() { // subject chosen in the gate
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, i * 0.05, 0.14, 'triangle', 0.1));
+        this.noise(0, 0.08, { vol: 0.02, from: 800, to: 3200, q: 0.9 });
+      },
+      correct() { // two-note rising "ka-ding!" with sparkle
+        this.tone(783.99, 0, 0.09, 'triangle', 0.12);
+        this.tone(1046.5, 0.09, 0.22, 'sine', 0.14);
+        this.tone(2093, 0.095, 0.14, 'sine', 0.035);
+        this.tone(523.25, 0, 0.09, 'sine', 0.06);
+      },
+      wrong() { // soft double thud, no harsh buzz
+        this.tone(220, 0, 0.12, 'sine', 0.1, 175);
+        this.tone(165, 0.13, 0.16, 'sine', 0.1, 130);
+        this.noise(0, 0.05, { vol: 0.012, from: 300, to: 150, q: 0.7 });
+      },
+      streak(n = 3) { // arpeggio climbs as the streak grows
+        const shift = Math.pow(2, Math.min(n, 8) / 12);
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f * shift, i * 0.055, 0.15, 'triangle', 0.11));
+        this.tone(1567.98 * shift, 0.22, 0.2, 'sine', 0.05);
       },
       swipe(dir = 'next') {
-        if (!state.soundEnabled || !this.ctx) return;
-        const lo = 659.25, hi = 880;
+        if (!state.soundEnabled || !this.ctx || !this.out()) return;
         if (dir === 'next') {
-          this.tone(lo, 0, 0.08, 'triangle', 0.10);
-          this.tone(hi, 0.075, 0.13, 'triangle', 0.11);
+          this.noise(0, 0.12, { vol: 0.045, from: 600, to: 2800, q: 1.4 });
+          this.tone(587.33, 0.03, 0.07, 'triangle', 0.06);
+          this.tone(880, 0.09, 0.1, 'triangle', 0.07);
         } else {
-          this.tone(hi, 0, 0.08, 'triangle', 0.10);
-          this.tone(lo, 0.075, 0.13, 'triangle', 0.11);
+          this.noise(0, 0.12, { vol: 0.04, from: 2600, to: 600, q: 1.4 });
+          this.tone(880, 0.03, 0.07, 'triangle', 0.06);
+          this.tone(587.33, 0.09, 0.1, 'triangle', 0.07);
         }
       },
-      finish() {
+      finish() { // little fanfare
         const seq = [392, 523.25, 659.25, 783.99, 1046.5];
-        seq.forEach((f, i) => this.tone(f, i * 0.11, 0.3, 'sine', 0.13));
-        [523.25, 659.25, 783.99].forEach(f => this.tone(f, 0.6, 0.8, 'triangle', 0.05));
+        seq.forEach((f, i) => this.tone(f, i * 0.1, 0.28, 'sine', 0.12));
+        [523.25, 659.25, 783.99].forEach(f => this.tone(f, 0.55, 0.75, 'triangle', 0.05, null, { attack: 0.05 }));
+        this.noise(0.55, 0.35, { vol: 0.02, from: 900, to: 4500, q: 0.8 });
       }
     };
 
@@ -1132,7 +1534,7 @@
     }
 
     function getQuestionById(id) {
-      return QUESTION_BANK.find(q => q[0] === id) || null;
+      return bank().find(q => q[0] === id) || null;
     }
 
     function applyTheme() {
@@ -1152,7 +1554,7 @@
         const unit = params.get('unit');
         if (challenger) {
           const unitLabel = unit && unit !== 'all' ? ` (Unit ${unit})` : ' (All Units)';
-          const scorePart = score ? `Beat their score of ${score}${unitLabel}!` : 'Try to ace the 330-question bank!';
+          const scorePart = score ? `Beat their score of ${score}${unitLabel}!` : `Try to ace the ${bank().length}-question bank!`;
           document.getElementById('challengeBannerText').textContent = `Challenge from ${challenger}: ${scorePart}`;
           document.getElementById('challengeBanner').classList.remove('hidden');
         }
@@ -1246,6 +1648,7 @@
       state.activeSessionId = null;
       currentSession = null;
       saveState();
+      SoundFX.sessionExit();
       updateSessionBanner();
       updateStatsUI();
       renderQuestion();
@@ -1268,7 +1671,7 @@
 
     // ================= FILTERS =================
     function rebuildFilteredQuestions(preserveQuestionId = null) {
-      let list = QUESTION_BANK.filter(q => {
+      let list = bank().filter(q => {
         const [id, unit, text, opts, correctIdx] = q;
         if (id < state.rangeStart || id > state.rangeEnd) return false;
         if (state.filter === '1' && unit !== 1) return false;
@@ -1312,7 +1715,7 @@
     function updateStatsUI() {
       let correct = 0;
       let wrong = 0;
-      QUESTION_BANK.forEach(q => {
+      bank().forEach(q => {
         const ans = state.answers[q[0]];
         if (ans !== undefined) { if (ans === q[4]) correct++; else wrong++; }
       });
@@ -1491,7 +1894,7 @@
           state.streak++;
           SoundFX.correct();
           if (state.streak > 0 && state.streak % 5 === 0) {
-            SoundFX.streak();
+            SoundFX.streak(state.streak);
             showToast(`${state.streak} in a row — keep going`);
           }
         } else {
@@ -1591,14 +1994,14 @@
     function openResultsModal() {
       let totalCorrect = 0;
       let totalWrong = 0;
-      const unitStats = {
-        1: { name: 'Unit 1 (Qs 1–100)', attempted: 0, correct: 0 },
-        2: { name: 'Unit 2 (Qs 101–230)', attempted: 0, correct: 0 },
-        3: { name: 'Unit 3 (Qs 231–330)', attempted: 0, correct: 0 }
-      };
+      const unitStats = {};
+      [1, 2, 3].forEach(u => {
+        const ids = bank().filter(q => q[1] === u).map(q => q[0]);
+        unitStats[u] = { name: `Unit ${u} (Qs ${ids[0]}–${ids[ids.length - 1]})`, attempted: 0, correct: 0 };
+      });
       const attemptedItems = [];
 
-      QUESTION_BANK.forEach(q => {
+      bank().forEach(q => {
         const [id, unit, text, opts, correctIdx] = q;
         const ans = state.answers[id];
         if (ans !== undefined) {
@@ -1613,7 +2016,7 @@
       const attemptedCount = totalCorrect + totalWrong;
       const pct = attemptedCount > 0 ? Math.round((totalCorrect / attemptedCount) * 100) : 0;
 
-      document.getElementById('resAttempted').textContent = `${attemptedCount}/330`;
+      document.getElementById('resAttempted').textContent = `${attemptedCount}/${bank().length}`;
       countUp(document.getElementById('resCorrect'), totalCorrect);
       countUp(document.getElementById('resWrong'), totalWrong);
       countUp(document.getElementById('resPercent'), pct, '%');
@@ -1678,8 +2081,12 @@
     function isDateLikeOption(text) {
       const t = String(text).trim().toLowerCase();
       if (!t) return false;
-      if (/^\d{3,4}\s*(ad|ce|bc)?$/.test(t)) return true;
-      if (/^[\d\s\/\-.,]+$/.test(t) && /\d/.test(t)) return true;
+      // explicit era-suffixed years: 961 AD, 50 BC, 1857 CE
+      if (/^\d{1,4}\s*(?:a\.?d\.?|b\.?c\.?e?\.?|c\.?e\.?)$/.test(t)) return true;
+      // bare 4-digit year in a plausible range
+      if (/^\d{4}$/.test(t)) { const y = +t; return y >= 1000 && y <= 2100; }
+      // numeric/separator strings only count when they contain a 4-digit year part (15/08/1947, 1947-08-15)
+      if (/^[\d\s\/\-.,]+$/.test(t) && /\d/.test(t)) return /(?:^|[\s\/\-.,])\d{4}(?:[\s\/\-.,]|$)/.test(t);
       const months = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
       const noMonths = t.replace(new RegExp('\\b' + months + '\\b', 'g'), '#');
       if (noMonths !== t && /^[\d\s\/\-.,#]+$/.test(noMonths) && /\d/.test(noMonths)) return true;
@@ -1694,7 +2101,9 @@
 
     function isDatesOnlyQuestion(q) {
       const opts = q[3];
-      return opts.length > 0 && opts.filter(isDateLikeOption).length >= Math.max(3, opts.length - 1);
+      const eraHint = /centur|\ba\.?\s*d\.?\b|\bb\.?\s*c\.?\b/i.test(String(q[2] || ''));
+      const hits = opts.filter(o => isDateLikeOption(o) || (eraHint && /^\d{1,4}$/.test(String(o).trim()))).length;
+      return opts.length > 0 && hits >= Math.max(3, opts.length - 1);
     }
 
     function isNumberLikeOption(text) {
@@ -1715,7 +2124,7 @@
     }
 
     function sessionPoolFor(units) {
-      return QUESTION_BANK.filter(q => {
+      return bank().filter(q => {
         if (!units.includes(q[1])) return false;
         if (sessionDraft.datesOnly && sessionDraft.numbersOnly) return isDatesOnlyQuestion(q) || isNumbersOnlyQuestion(q);
         if (sessionDraft.datesOnly) return isDatesOnlyQuestion(q);
@@ -1767,7 +2176,7 @@
       let pool = sessionPoolFor(sessionDraft.units);
       if (sessionDraft.scope === 'range') {
         const rs = parseInt(document.getElementById('sessionRangeStart').value, 10) || 1;
-        const re = parseInt(document.getElementById('sessionRangeEnd').value, 10) || 330;
+        const re = parseInt(document.getElementById('sessionRangeEnd').value, 10) || bank().length;
         pool = pool.filter(q => q[0] >= Math.min(rs, re) && q[0] <= Math.max(rs, re));
       }
       let ids = pool.map(q => q[0]);
@@ -1809,7 +2218,7 @@
       }
       const name = document.getElementById('sessionNameInput').value.trim() || defaultSessionName();
       const rs = sessionDraft.scope === 'range' ? (parseInt(document.getElementById('sessionRangeStart').value, 10) || 1) : null;
-      const re = sessionDraft.scope === 'range' ? (parseInt(document.getElementById('sessionRangeEnd').value, 10) || 330) : null;
+      const re = sessionDraft.scope === 'range' ? (parseInt(document.getElementById('sessionRangeEnd').value, 10) || bank().length) : null;
 
       const session = {
         id: 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
@@ -1833,7 +2242,7 @@
       };
       state.sessions.push(session);
       saveState();
-      SoundFX.pop();
+      SoundFX.sessionStart();
       document.getElementById('sessionsModal').classList.add('hidden');
       document.getElementById('sessionNameInput').value = '';
       showToast(`"${name}" — ${ids.length} questions. Go!`);
@@ -1969,7 +2378,7 @@
     function openShareModal() {
       document.getElementById('shareUrlInput').value = getCleanBaseUrl();
       let correct = 0, attempted = 0;
-      QUESTION_BANK.forEach(q => {
+      bank().forEach(q => {
         if (state.answers[q[0]] !== undefined) {
           attempted++;
           if (state.answers[q[0]] === q[4]) correct++;
@@ -1997,7 +2406,7 @@
     async function shareViaWebOrClipboard(shareUrl, shareText) {
       if (navigator.share) {
         try {
-          await navigator.share({ title: 'HU1006-1 IPR Interactive Quiz', text: shareText, url: shareUrl });
+          await navigator.share({ title: `${CURRENT.code} ${CURRENT.short} Interactive Quiz`, text: shareText, url: shareUrl });
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -2012,7 +2421,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'IPR_Quiz_HU1006.html';
+      a.download = `${CURRENT.short}_Quiz_${CURRENT.code}.html`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2027,6 +2436,8 @@
       const payload = {
         app: EXPORT_MARKER,
         schema: 1,
+        subject: CURRENT.key,
+        subjectName: `${CURRENT.code} ${CURRENT.name}`,
         exportedAt: new Date().toISOString(),
         state: state
       };
@@ -2054,7 +2465,7 @@
         if (/^\d+$/.test(k) && v >= 0 && v <= 3) clean.answers[k] = v;
       });
       clean.bookmarks = Array.isArray(s.bookmarks)
-        ? s.bookmarks.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 330)
+        ? s.bookmarks.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= bank().length)
         : [];
       clean.optionOrderMap = typeof s.optionOrderMap === 'object' && s.optionOrderMap ? s.optionOrderMap : {};
       clean.sessions = Array.isArray(s.sessions) ? s.sessions.filter(x => x && Array.isArray(x.questionIds)) : [];
@@ -2066,7 +2477,7 @@
       clean.shuffleQuestions = s.shuffleQuestions === true;
       clean.searchQuery = typeof s.searchQuery === 'string' ? s.searchQuery : '';
       clean.rangeStart = Number.isInteger(s.rangeStart) ? s.rangeStart : 1;
-      clean.rangeEnd = Number.isInteger(s.rangeEnd) ? s.rangeEnd : 330;
+      clean.rangeEnd = Number.isInteger(s.rangeEnd) ? s.rangeEnd : bank().length;
       clean.currentIndex = Number.isInteger(s.currentIndex) ? s.currentIndex : 0;
       clean.darkMode = s.darkMode === true;
       clean.soundEnabled = s.soundEnabled !== false;
@@ -2101,14 +2512,19 @@
         const answered = Object.keys(clean.answers).length;
         const running = clean.sessions.length;
         document.getElementById('importSummary').textContent =
-          `${answered} answered questions · ${clean.bookmarks.length} saved · ${running} session${running === 1 ? '' : 's'} · exported ${parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString() : 'unknown date'}`;
+          `${parsed.subjectName ? parsed.subjectName + ' · ' : ''}${answered} answered questions · ${clean.bookmarks.length} saved · ${running} session${running === 1 ? '' : 's'} · exported ${parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString() : 'unknown date'}`;
         const confirmBtn = document.getElementById('confirmImportBtn');
         const old = confirmBtn.cloneNode(true);
         confirmBtn.parentNode.replaceChild(old, confirmBtn);
         old.addEventListener('click', () => {
+          if (parsed.subject && SUBJECTS[parsed.subject] && parsed.subject !== CURRENT.key) {
+            CURRENT = SUBJECTS[parsed.subject];
+            try { localStorage.setItem('ipr_active_subject', parsed.subject); } catch (e) {}
+            applySubjectUI();
+          }
           applyImportedState(clean);
           document.getElementById('importModal').classList.add('hidden');
-          SoundFX.pop();
+          SoundFX.importDone();
           showToast(`Data imported — ${answered} answers restored`);
         });
         document.getElementById('importModal').classList.remove('hidden');
@@ -2142,17 +2558,21 @@
         document.getElementById('toolsDrawer').classList.toggle('hidden');
       });
 
-      document.querySelectorAll('.filter-btn').forEach(btn => {
+      document.getElementById('switchSubjectBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.click();
+        showSubjectGate();
+      });
+      document.querySelectorAll('#subjectCards button[data-subject]').forEach(btn => {
         btn.addEventListener('click', () => {
-          SoundFX.init(); SoundFX.click();
-          if (currentSession) exitSession(false);
-          state.filter = btn.dataset.filter;
-          state.currentIndex = 0;
-          rebuildFilteredQuestions();
-          saveState();
-          updateStatsUI();
-          renderQuestion();
+          SoundFX.init(); SoundFX.select();
+          setSubject(btn.dataset.subject);
         });
+      });
+      document.getElementById('gateCloseBtn').addEventListener('click', () => {
+        if (CURRENT) document.getElementById('subjectGate').classList.add('hidden');
+      });
+      document.getElementById('subjectGate').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget && CURRENT) e.currentTarget.classList.add('hidden');
       });
 
       document.getElementById('modePracticeBtn').addEventListener('click', () => {
@@ -2191,9 +2611,9 @@
 
       document.getElementById('applyRangeBtn').addEventListener('click', () => {
         const s = parseInt(document.getElementById('rangeStart').value, 10) || 1;
-        const e2 = parseInt(document.getElementById('rangeEnd').value, 10) || 330;
-        state.rangeStart = Math.max(1, Math.min(330, s));
-        state.rangeEnd = Math.max(state.rangeStart, Math.min(330, e2));
+        const e2 = parseInt(document.getElementById('rangeEnd').value, 10) || bank().length;
+        state.rangeStart = Math.max(1, Math.min(bank().length, s));
+        state.rangeEnd = Math.max(state.rangeStart, Math.min(bank().length, e2));
         document.getElementById('rangeStart').value = state.rangeStart;
         document.getElementById('rangeEnd').value = state.rangeEnd;
         state.currentIndex = 0;
@@ -2210,11 +2630,11 @@
         SoundFX.init();
         if (idx >= 0) {
           state.bookmarks.splice(idx, 1);
-          SoundFX.click();
+          SoundFX.unsave();
           showToast('Removed from Saved');
         } else {
           state.bookmarks.push(qId);
-          SoundFX.pop();
+          SoundFX.save();
           showToast('Question saved');
         }
         saveState();
@@ -2285,17 +2705,20 @@
       });
 
       document.getElementById('openGridModalMobile').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.modalOpen();
         document.getElementById('gridModal').classList.remove('hidden');
       });
       document.getElementById('closeGridModalBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.modalClose();
         document.getElementById('gridModal').classList.add('hidden');
       });
 
       document.getElementById('openSessionsBtn').addEventListener('click', () => {
-        SoundFX.init(); SoundFX.pop();
+        SoundFX.init(); SoundFX.modalOpen();
         openSessionsModal();
       });
       document.getElementById('closeSessionsModalBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.modalClose();
         document.getElementById('sessionsModal').classList.add('hidden');
       });
       document.getElementById('sessionsTabCreate').addEventListener('click', () => switchSessionsTab('create'));
@@ -2303,21 +2726,22 @@
 
       document.querySelectorAll('.unit-chip').forEach(chip => {
         chip.addEventListener('click', () => {
-          SoundFX.init(); SoundFX.click();
+          SoundFX.init();
           const u = Number(chip.dataset.unit);
+          SoundFX.tab(u);
           if (sessionDraft.units.includes(u)) sessionDraft.units = sessionDraft.units.filter(x => x !== u);
           else sessionDraft.units.push(u);
           updateDraftUI();
         });
       });
       document.getElementById('datesOnlyChip').addEventListener('click', () => {
-        SoundFX.init(); SoundFX.click();
+        SoundFX.init(); SoundFX.tab('all');
         sessionDraft.datesOnly = !sessionDraft.datesOnly;
         if (sessionDraft.datesOnly) sessionDraft.numbersOnly = false;
         updateDraftUI();
       });
       document.getElementById('numbersOnlyChip').addEventListener('click', () => {
-        SoundFX.init(); SoundFX.click();
+        SoundFX.init(); SoundFX.tab('missed');
         sessionDraft.numbersOnly = !sessionDraft.numbersOnly;
         if (sessionDraft.numbersOnly) sessionDraft.datesOnly = false;
         updateDraftUI();
@@ -2360,22 +2784,23 @@
       });
 
       document.getElementById('openShareModalBtn').addEventListener('click', () => {
-        SoundFX.init(); SoundFX.click();
+        SoundFX.init(); SoundFX.share();
         openShareModal();
       });
       document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.modalClose();
         document.getElementById('shareModal').classList.add('hidden');
       });
       document.getElementById('copyBaseLinkBtn').addEventListener('click', () => {
         copyTextToClipboard(getCleanBaseUrl(), 'Quiz link copied — ready to send');
       });
       document.getElementById('nativeShareBtn').addEventListener('click', () => {
-        shareViaWebOrClipboard(getCleanBaseUrl(), 'Test yourself on all 330 HU1006-1 IPR questions (Units 1, 2 & 3)!');
+        shareViaWebOrClipboard(getCleanBaseUrl(), `Test yourself on all ${bank().length} ${CURRENT.code} ${CURRENT.short} questions (Units 1, 2 & 3)!`);
       });
       document.getElementById('shareChallengeBtn').addEventListener('click', () => {
         const name = document.getElementById('challengerNameInput').value.trim() || 'a friend';
         let correct = 0, attempted = 0;
-        QUESTION_BANK.forEach(q => {
+        bank().forEach(q => {
           if (state.answers[q[0]] !== undefined) {
             attempted++;
             if (state.answers[q[0]] === q[4]) correct++;
@@ -2386,16 +2811,17 @@
         if (attempted > 0) challengeUrl.searchParams.set('score', `${correct}/${attempted}`);
         if (['1', '2', '3'].includes(state.filter)) challengeUrl.searchParams.set('unit', state.filter);
         const msg = attempted > 0
-          ? `${name} scored ${correct}/${attempted} on the HU1006-1 IPR Quiz! Can you beat it?`
-          : `${name} challenged you to the HU1006-1 IPR 330-Question Quiz!`;
+          ? `${name} scored ${correct}/${attempted} on the ${CURRENT.code} ${CURRENT.short} Quiz! Can you beat it?`
+          : `${name} challenged you to the ${CURRENT.code} ${CURRENT.short} ${bank().length}-Question Quiz!`;
         shareViaWebOrClipboard(challengeUrl.toString(), msg);
       });
       document.getElementById('downloadHtmlBtn').addEventListener('click', downloadStandaloneHtml);
 
-      document.getElementById('headerScoreBtn').addEventListener('click', openResultsModal);
-      document.getElementById('viewResultsBtn').addEventListener('click', openResultsModal);
-      document.getElementById('openScorecardDesktop').addEventListener('click', openResultsModal);
-      document.getElementById('openScorecardMobile').addEventListener('click', openResultsModal);
+      const openScore = () => { SoundFX.init(); SoundFX.modalOpen(); openResultsModal(); };
+      document.getElementById('headerScoreBtn').addEventListener('click', openScore);
+      document.getElementById('viewResultsBtn').addEventListener('click', openScore);
+      document.getElementById('openScorecardDesktop').addEventListener('click', openScore);
+      document.getElementById('openScorecardMobile').addEventListener('click', openScore);
       document.getElementById('closeModalBtn').addEventListener('click', () => {
         document.getElementById('resultsModal').classList.add('hidden');
       });
@@ -2431,7 +2857,7 @@
       });
 
       document.getElementById('exportDataBtn').addEventListener('click', () => {
-        SoundFX.init(); SoundFX.click();
+        SoundFX.init(); SoundFX.exportData();
         exportData();
       });
       document.getElementById('importDataBtn').addEventListener('click', () => {
@@ -2498,6 +2924,83 @@
       setIndex(target);
       saveState();
       renderQuestion();
+    }
+
+    // ================= SUBJECT SELECTION =================
+    function showSubjectGate() {
+      const gate = document.getElementById('subjectGate');
+      document.getElementById('gateCloseBtn').classList.toggle('hidden', !CURRENT);
+      gate.classList.remove('hidden');
+    }
+
+    function applySubjectUI() {
+      const b = bank();
+      document.title = `${CURRENT.title} — ${CURRENT.code} | ${b.length} MCQs`;
+      document.getElementById('subjectCount').textContent = b.length;
+      document.getElementById('headerTitle').textContent = CURRENT.title;
+      document.getElementById('headerSubtitle').textContent = `${CURRENT.code} · UNITS 1–3`;
+      const counts = {};
+      b.forEach(q => { counts[q[1]] = (counts[q[1]] || 0) + 1; });
+      let html = `<button data-filter="all" class="filter-btn chip shrink-0 px-3 py-1.5">ALL ${b.length}</button>`;
+      [1, 2, 3].forEach(u => {
+        html += `<button data-filter="${u}" class="filter-btn chip shrink-0 px-3 py-1.5">UNIT ${u} · ${counts[u] || 0}</button>`;
+      });
+      html += `<button data-filter="bookmarked" class="filter-btn chip shrink-0 px-3 py-1.5">SAVED <span id="savedCountBadge" class="num">0</span></button>`;
+      html += `<button data-filter="missed" class="filter-btn chip shrink-0 px-3 py-1.5">MISSED <span id="missedCountBadge" class="num">0</span></button>`;
+      const tabs = document.getElementById('unitTabs');
+      tabs.innerHTML = html;
+      tabs.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.init();
+          const f = btn.dataset.filter;
+          SoundFX.tab(f === 'bookmarked' ? 'saved' : f);
+          if (currentSession) exitSession(false);
+          state.filter = btn.dataset.filter;
+          state.currentIndex = 0;
+          rebuildFilteredQuestions();
+          saveState();
+          updateStatsUI();
+          renderQuestion();
+        });
+      });
+      const max = b.length;
+      document.getElementById('rangeLabel').textContent = `CUSTOM RANGE (1–${max})`;
+      const rs = document.getElementById('rangeStart');
+      const re = document.getElementById('rangeEnd');
+      rs.max = max;
+      re.max = max;
+      re.placeholder = String(max);
+      ['sessionCountInput', 'sessionRangeStart', 'sessionRangeEnd'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.max = max;
+      });
+      document.getElementById('emptyStateText').textContent = `Reset the filters to return to the full ${max}-question bank.`;
+      document.getElementById('footerLeft').textContent = `${CURRENT.code} · ${CURRENT.name.toUpperCase()} · UNITS 1, 2 & 3`;
+      document.getElementById('footerRight').textContent = `${b.length} QUESTIONS · OFFLINE-READY`;
+      document.getElementById('shareSub').textContent = `${CURRENT.code} ${CURRENT.short} · ${b.length} MCQs`;
+      document.getElementById('scoreSub').textContent = `${CURRENT.code} ${CURRENT.short} QUIZ`;
+    }
+
+    function setSubject(key) {
+      if (!SUBJECTS[key]) return;
+      if (CURRENT && CURRENT.key !== key) saveState();
+      const changed = !CURRENT || CURRENT.key !== key;
+      if (changed) {
+        CURRENT = SUBJECTS[key];
+        try { localStorage.setItem('ipr_active_subject', key); } catch (e) {}
+        state = defaultState();
+        loadState();
+        if (state.rangeEnd > bank().length) state.rangeEnd = bank().length;
+        currentSession = getActiveSession();
+        applySubjectUI();
+        applyTheme();
+        applySoundUI();
+        rebuildFilteredQuestions();
+        updateStatsUI();
+        updateSessionBanner();
+        renderQuestion();
+      }
+      document.getElementById('subjectGate').classList.add('hidden');
     }
 
     // ================= SWIPE HINT (first visit, touch only) =================
@@ -2601,19 +3104,16 @@
 
     // ================= BOOT =================
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      applyTheme();
-      applySoundUI();
-      checkChallengeParams();
-      rebuildFilteredQuestions();
       bindEvents();
-      updateStatsUI();
-      if (state.activeSessionId) {
-        currentSession = getActiveSession();
-        updateSessionBanner();
+      let saved = null;
+      try { saved = localStorage.getItem('ipr_active_subject'); } catch (e) {}
+      if (saved && SUBJECTS[saved]) {
+        setSubject(saved);
+        checkChallengeParams();
+        maybeShowSwipeHint();
+      } else {
+        showSubjectGate();
       }
-      renderQuestion();
-      maybeShowSwipeHint();
       startUsageTracking();
     });
   </script>
