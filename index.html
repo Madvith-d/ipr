@@ -476,7 +476,8 @@
             <label class="lbl block mb-1.5">QUESTION TYPES</label>
             <button type="button" id="datesOnlyChip" class="px-3.5 py-2 rounded-lg">DATES ONLY</button>
             <button type="button" id="numbersOnlyChip" class="px-3.5 py-2 rounded-lg">NUMBERS</button>
-            <p class="lbl mt-1.5">DATES ONLY: every option is a date. NUMBERS: every option is a number or quantity — terms, periods, percentages, fines — with no dates.</p>
+            <button type="button" id="savedOnlyChip" class="px-3.5 py-2 rounded-lg">SAVED ONLY</button>
+            <p class="lbl mt-1.5">DATES ONLY: every option is a date. NUMBERS: every option is a number or quantity — terms, periods, percentages, fines — with no dates. SAVED ONLY: practice just the questions you bookmarked (SAVE on a card).</p>
           </div>
           <p class="lbl mt-1.5" id="sessionPoolInfo">POOL: 0 QUESTIONS</p>
         </div>
@@ -1319,7 +1320,7 @@
     let toastTimer = null;
     let currentSession = null;
 
-    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true, datesOnly: false, numbersOnly: false };
+    let sessionDraft = { units: [1, 2, 3], scope: 'all', mode: 'practice', shuffle: true, datesOnly: false, numbersOnly: false, savedOnly: false };
 
     function loadState() {
       try {
@@ -2126,6 +2127,7 @@
     function sessionPoolFor(units) {
       return bank().filter(q => {
         if (!units.includes(q[1])) return false;
+        if (sessionDraft.savedOnly && !state.bookmarks.includes(q[0])) return false;
         if (sessionDraft.datesOnly && sessionDraft.numbersOnly) return isDatesOnlyQuestion(q) || isNumbersOnlyQuestion(q);
         if (sessionDraft.datesOnly) return isDatesOnlyQuestion(q);
         if (sessionDraft.numbersOnly) return isNumbersOnlyQuestion(q);
@@ -2165,10 +2167,15 @@
       document.getElementById('numbersOnlyChip').className = sessionDraft.numbersOnly
         ? 'chip chip-on px-3.5 py-2 rounded-lg'
         : 'chip px-3.5 py-2 rounded-lg';
+      document.getElementById('savedOnlyChip').className = sessionDraft.savedOnly
+        ? 'chip chip-on px-3.5 py-2 rounded-lg'
+        : 'chip px-3.5 py-2 rounded-lg';
       const pool = sessionPoolFor(sessionDraft.units);
-      const kindLabel = sessionDraft.datesOnly && sessionDraft.numbersOnly ? ' · DATES + NUMBERS'
-        : sessionDraft.datesOnly ? ' · DATES ONLY'
-        : sessionDraft.numbersOnly ? ' · NUMBERS' : '';
+      const parts = [];
+      if (sessionDraft.datesOnly) parts.push('DATES');
+      if (sessionDraft.numbersOnly) parts.push('NUMBERS');
+      if (sessionDraft.savedOnly) parts.push('SAVED');
+      const kindLabel = parts.length ? ' · ' + parts.join(' + ') : '';
       document.getElementById('sessionPoolInfo').textContent = `POOL: ${pool.length} QUESTIONS ACROSS SELECTED UNITS${kindLabel}`;
     }
 
@@ -2199,7 +2206,7 @@
     function defaultSessionName() {
       const unitsLabel = sessionDraft.units.length === 3 ? 'All Units' : sessionDraft.units.map(u => `U${u}`).join('+');
       const scopeLabel = sessionDraft.scope === 'count' ? 'Quick Drill' : sessionDraft.scope === 'range' ? 'Range Drill' : 'Full Run';
-      const kind = sessionDraft.datesOnly ? 'Dates ' : sessionDraft.numbersOnly ? 'Numbers ' : '';
+      const kind = sessionDraft.savedOnly ? 'Saved ' : sessionDraft.datesOnly ? 'Dates ' : sessionDraft.numbersOnly ? 'Numbers ' : '';
       return `${unitsLabel} ${kind}${scopeLabel}`;
     }
 
@@ -2226,6 +2233,7 @@
         units: [...sessionDraft.units],
         datesOnly: sessionDraft.datesOnly,
         numbersOnly: sessionDraft.numbersOnly,
+        savedOnly: sessionDraft.savedOnly,
         scope: sessionDraft.scope,
         count: sessionDraft.scope === 'count' ? ids.length : null,
         rangeStart: rs,
@@ -2280,7 +2288,7 @@
                   ${isActive ? '<span class="chip px-2 py-0.5 t-alert" style="border-color: var(--sel)">LIVE</span>' : ''}
                 </div>
                 <p class="lbl mt-1">
-                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS${s.datesOnly ? ' · DATES' : ''}${s.numbersOnly ? ' · NUMBERS' : ''}
+                  ${s.units.map(u => `U${u}`).join(' ')} · ${s.mode.toUpperCase()} · ${total} QS${s.datesOnly ? ' · DATES' : ''}${s.numbersOnly ? ' · NUMBERS' : ''}${s.savedOnly ? ' · SAVED' : ''}
                   ${s.scope === 'count' ? ` (RANDOM ${s.count})` : s.scope === 'range' ? ` (Q${s.rangeStart}–${s.rangeEnd})` : ' (ALL)'}
                 </p>
               </div>
@@ -2744,6 +2752,11 @@
         SoundFX.init(); SoundFX.tab('missed');
         sessionDraft.numbersOnly = !sessionDraft.numbersOnly;
         if (sessionDraft.numbersOnly) sessionDraft.datesOnly = false;
+        updateDraftUI();
+      });
+      document.getElementById('savedOnlyChip').addEventListener('click', () => {
+        SoundFX.init(); SoundFX.tab('saved');
+        sessionDraft.savedOnly = !sessionDraft.savedOnly;
         updateDraftUI();
       });
       document.querySelectorAll('.scope-chip').forEach(chip => {
