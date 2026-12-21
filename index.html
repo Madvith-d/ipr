@@ -312,6 +312,7 @@
         <div class="flex items-center gap-2">
           <button id="viewResultsBtn" class="btn btn-ok px-3 py-1.5 num text-xs">SCORECARD</button>
           <button id="exportDataBtn" class="btn btn-ghost px-3 py-1.5 num text-xs">EXPORT DATA</button>
+          <button id="exportSavedPdfBtn" class="btn btn-ghost px-3 py-1.5 num text-xs">SAVED → PDF</button>
           <button id="importDataBtn" class="btn btn-ghost px-3 py-1.5 num text-xs">IMPORT DATA</button>
           <input type="file" id="importFileInput" accept="application/json,.json" class="hidden" />
           <button id="resetProgressBtn" class="btn btn-err px-3 py-1.5 num text-xs">RESET ALL</button>
@@ -2440,6 +2441,87 @@
     // ================= EXPORT / IMPORT =================
     const EXPORT_MARKER = 'ipr-quiz-hu1006';
 
+    function exportSavedPdf() {
+      const saved = state.bookmarks.slice().sort((a, b) => a - b).map(getQuestionById).filter(Boolean);
+      if (saved.length === 0) {
+        SoundFX.wrong();
+        showToast('No saved questions yet — hit SAVE on a question card first');
+        return;
+      }
+      const labels = ['A', 'B', 'C', 'D'];
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const itemHtml = saved.map(q => {
+        const [id, unit, text, options, correctIdx] = q;
+        const opts = options.map((o, i) => `
+              <div class="opt${i === correctIdx ? ' correct' : ''}">
+                <span class="key">${labels[i]}</span>
+                <span class="txt">${esc(o)}</span>
+                ${i === correctIdx ? '<span class="mark">&#10003; ANSWER</span>' : ''}
+              </div>`).join('');
+        return `
+            <div class="q">
+              <div class="qhead"><span class="qnum">Q#${String(id).padStart(3, '0')}</span><span class="qunit">UNIT ${unit}</span></div>
+              <p class="qtext">${esc(text)}</p>
+              <div class="opts">${opts}
+              </div>
+            </div>`;
+      }).join('\n');
+      const docHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>${esc(CURRENT.code)} ${esc(CURRENT.short)} — Saved Questions (${saved.length})</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #111; margin: 0; line-height: 1.45; }
+  .head { border-bottom: 3px solid #111; padding-bottom: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .head h1 { font-size: 17px; margin: 0; letter-spacing: 0.5px; text-transform: uppercase; }
+  .head .sub { font-family: 'Courier New', monospace; font-size: 10.5px; color: #444; }
+  .legend { font-family: 'Courier New', monospace; font-size: 10px; color: #444; margin-bottom: 14px; }
+  .legend b { background: #e6f4ea; border: 1.5px solid #137333; padding: 0 4px; border-radius: 3px; color: #137333; font-size: 9.5px; }
+  .q { border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; margin-bottom: 11px; break-inside: avoid; page-break-inside: avoid; }
+  .qhead { display: flex; justify-content: space-between; font-family: 'Courier New', monospace; font-size: 10px; color: #666; margin-bottom: 4px; }
+  .qtext { margin: 0 0 8px; font-size: 13.5px; font-weight: bold; }
+  .opts { display: flex; flex-direction: column; gap: 5px; }
+  .opt { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; padding: 4px 7px; border: 1px solid transparent; border-radius: 4px; }
+  .opt .key { font-family: 'Courier New', monospace; font-weight: bold; font-size: 11px; }
+  .opt .txt { flex: 1; }
+  .opt.correct { background: #e6f4ea; border: 1.5px solid #137333; border-radius: 4px; font-weight: bold; }
+  .opt.correct .key { color: #137333; }
+  .opt .mark { font-family: 'Courier New', monospace; font-size: 9.5px; font-weight: bold; color: #137333; white-space: nowrap; }
+  .foot { margin-top: 16px; border-top: 1px solid #ccc; padding-top: 6px; font-family: 'Courier New', monospace; font-size: 9.5px; color: #777; display: flex; justify-content: space-between; }
+  @media print { .noprint { display: none; } }
+  .hint { font-family: 'Courier New', monospace; font-size: 10px; color: #444; background: #f4f4f4; border: 1px solid #ddd; border-radius: 4px; padding: 6px 8px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>${esc(CURRENT.name)} — Saved Questions</h1>
+    <span class="sub">${esc(CURRENT.code)} &middot; ${saved.length} QUESTION${saved.length === 1 ? '' : 'S'} &middot; ${new Date().toLocaleDateString()}</span>
+  </div>
+  <p class="hint noprint">In the print dialog, choose <b>&ldquo;Save as PDF&rdquo;</b> as the destination to get your PDF.</p>
+  <div class="legend">CORRECT ANSWER IS <b>HIGHLIGHTED</b></div>
+  ${itemHtml}
+  <div class="foot"><span>${esc(CURRENT.code)} ${esc(CURRENT.short)} &middot; SAVED QUESTION EXPORT</span><span>GENERATED ${new Date().toLocaleString()}</span></div>
+</body>
+</html>`;
+      const frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      document.body.appendChild(frame);
+      const fdoc = frame.contentDocument || frame.contentWindow.document;
+      fdoc.open(); fdoc.write(docHtml); fdoc.close();
+      const doPrint = () => {
+        try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) {}
+        setTimeout(() => frame.remove(), 60000); // keep iframe while user may re-print
+      };
+      if (fdoc.readyState === 'complete') setTimeout(doPrint, 250);
+      else frame.onload = () => setTimeout(doPrint, 250);
+      SoundFX.exportData();
+      showToast(`PDF-ready sheet: ${saved.length} saved questions`);
+    }
+
     function exportData() {
       const payload = {
         app: EXPORT_MARKER,
@@ -2872,6 +2954,10 @@
       document.getElementById('exportDataBtn').addEventListener('click', () => {
         SoundFX.init(); SoundFX.exportData();
         exportData();
+      });
+      document.getElementById('exportSavedPdfBtn').addEventListener('click', () => {
+        SoundFX.init();
+        exportSavedPdf();
       });
       document.getElementById('importDataBtn').addEventListener('click', () => {
         SoundFX.init(); SoundFX.click();
